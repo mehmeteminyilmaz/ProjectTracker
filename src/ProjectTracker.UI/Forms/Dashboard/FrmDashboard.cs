@@ -47,6 +47,18 @@ namespace ProjectTracker.UI.Forms.Dashboard
 
             // Setup event handlers
             SetupEventHandlers();
+
+            // Apply flat dark theme styling to topbar & sidebar buttons (FIX-1)
+            SetupDarkChromeButtons();
+
+            // Add Gemini AI Assistant button to sidebar
+            SetupAIAssistantButton();
+
+            // Load real pending invitation badge count (FIX-2)
+            _ = LoadNotificationCountAsync();
+
+            // Wire global search bar (FIX-2)
+            txtSearch.KeyDown += TxtSearch_KeyDown;
             
             // Setup role-based access control
             SetupRoleBasedAccess();
@@ -526,6 +538,140 @@ namespace ProjectTracker.UI.Forms.Dashboard
         private void btnDashboard_Click_1(object sender, EventArgs e)
         {
 
+        }
+
+        private SimpleButton? _btnAI;
+
+        /// <summary>
+        /// Üst bar ve sol menü butonlarına koyu tema düz (flat) görünüm uygular (FIX-1)
+        /// </summary>
+        private void SetupDarkChromeButtons()
+        {
+            var chromeButtons = new[]
+            {
+                btnDashboard, btnProjects, btnTasks, btnTeam,
+                btnReports, btnAnalytics, btnSettings,
+                btnNotification, btnUser, btnMinimize, btnClose
+            };
+
+            foreach (var btn in chromeButtons)
+            {
+                btn.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+                btn.Appearance.BackColor = Color.Transparent;
+                btn.Appearance.BorderColor = Color.Transparent;
+                btn.Appearance.Options.UseBackColor = true;
+                btn.Appearance.Options.UseBorderColor = true;
+                btn.AppearanceHovered.BackColor = ColorPalette.BackgroundSlateMedium;
+                btn.AppearanceHovered.Options.UseBackColor = true;
+                btn.AppearancePressed.BackColor = ColorPalette.BorderSlate;
+                btn.AppearancePressed.Options.UseBackColor = true;
+                btn.Cursor = Cursors.Hand;
+            }
+
+            btnUser.Appearance.ForeColor = ColorPalette.TextPrimary;
+            btnUser.Appearance.Options.UseForeColor = true;
+            lblNotificationBadge.ForeColor = Color.White;
+            lblNotificationBadge.Appearance.ForeColor = Color.White;
+            lblNotificationBadge.Appearance.Options.UseForeColor = true;
+            lblLogoTitle.Appearance.ForeColor = ColorPalette.TextPrimary;
+            lblLogoTitle.Appearance.Options.UseForeColor = true;
+            lblLogo.Appearance.ForeColor = ColorPalette.AccentRoyalBlue;
+            lblLogo.Appearance.Options.UseForeColor = true;
+        }
+
+        /// <summary>
+        /// Sol menüye Gemini AI Asistan butonunu ekler (AI-5)
+        /// </summary>
+        private void SetupAIAssistantButton()
+        {
+            _btnAI = new SimpleButton
+            {
+                Name = "btnAI",
+                Text = "✨",
+                ToolTip = "Yapay Zeka Asistanı (Gemini)",
+                Location = new Point(8, 380),
+                Size = new Size(40, 40),
+                ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder,
+                Cursor = Cursors.Hand
+            };
+            _btnAI.Appearance.BackColor = Color.Transparent;
+            _btnAI.Appearance.BorderColor = Color.Transparent;
+            _btnAI.Appearance.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular);
+            _btnAI.Appearance.ForeColor = ColorPalette.AccentSkyBlue;
+            _btnAI.Appearance.Options.UseBackColor = true;
+            _btnAI.Appearance.Options.UseBorderColor = true;
+            _btnAI.Appearance.Options.UseFont = true;
+            _btnAI.Appearance.Options.UseForeColor = true;
+            _btnAI.AppearanceHovered.BackColor = ColorPalette.BackgroundSlateMedium;
+            _btnAI.AppearanceHovered.Options.UseBackColor = true;
+            _btnAI.Click += (s, e) =>
+            {
+                var aiContent = _serviceProvider.GetRequiredService<Content.AIAsistanContent>();
+                LoadContent(aiContent);
+                UpdateSidebarSelection(_btnAI);
+            };
+            _btnAI.MouseEnter += SidebarButton_MouseEnter;
+            _btnAI.MouseLeave += SidebarButton_MouseLeave;
+            pnlSidebar.Controls.Add(_btnAI);
+        }
+
+        /// <summary>
+        /// Gerçek bekleyen davet sayısını bildirim rozetine yükler (FIX-2)
+        /// </summary>
+        private async System.Threading.Tasks.Task LoadNotificationCountAsync()
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(SessionManager.CurrentUser?.Email))
+                {
+                    lblNotificationBadge.Visible = false;
+                    return;
+                }
+
+                var invitationService = _serviceProvider.GetRequiredService<IInvitationService>();
+                var pending = await invitationService.GetUserPendingInvitationsAsync(SessionManager.CurrentUser.Email);
+                var count = pending.Count();
+
+                lblNotificationBadge.Text = count > 9 ? "9+" : count.ToString();
+                lblNotificationBadge.Visible = count > 0;
+            }
+            catch
+            {
+                lblNotificationBadge.Visible = false;
+            }
+        }
+
+        /// <summary>
+        /// Üst arama çubuğunda Enter'a basıldığında ilgili modülde arama yapar (FIX-2)
+        /// </summary>
+        private void TxtSearch_KeyDown(object? sender, KeyEventArgs e)
+        {
+            if (e.KeyCode != Keys.Enter) return;
+            e.SuppressKeyPress = true;
+
+            var query = txtSearch.Text.Trim();
+            if (string.IsNullOrWhiteSpace(query)) return;
+
+            // Açık olan içeriğin içindeki ilk TextEdit (txtSearch) alanına sorguyu aktar
+            if (_currentContent != null)
+            {
+                var innerSearch = _currentContent.Controls.Find("txtSearch", true).OfType<TextEdit>().FirstOrDefault();
+                if (innerSearch != null)
+                {
+                    innerSearch.Text = query;
+                    return;
+                }
+            }
+
+            // Ana paneldeyse Projeler ekranını açıp aramayı aktar
+            var projectsContent = _serviceProvider.GetRequiredService<Content.ProjectsContent>();
+            LoadContent(projectsContent);
+            UpdateSidebarSelection(btnProjects);
+            var projSearch = projectsContent.Controls.Find("txtSearch", true).OfType<TextEdit>().FirstOrDefault();
+            if (projSearch != null)
+            {
+                projSearch.Text = query;
+            }
         }
     }
 }

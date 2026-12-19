@@ -141,15 +141,16 @@ namespace ProjectTracker.UI.Forms.Dashboard
             btnUser.Appearance.BackColor = Color.Transparent;
             btnUser.Appearance.BorderColor = Color.Transparent;
             btnUser.Appearance.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnUser.Appearance.ForeColor = Color.FromArgb(30, 41, 59);
+            btnUser.Appearance.ForeColor = Color.FromArgb(248, 250, 252);
             btnUser.Appearance.Options.UseBackColor = true;
             btnUser.Appearance.Options.UseBorderColor = true;
             btnUser.Appearance.Options.UseFont = true;
             btnUser.Appearance.Options.UseForeColor = true;
+            btnUser.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             btnUser.ImageOptions.ImageToTextAlignment = DevExpress.XtraEditors.ImageAlignToText.LeftCenter;
-            btnUser.Location = new Point(1070, 13);
+            btnUser.Location = new Point(1062, 13);
             btnUser.Name = "btnUser";
-            btnUser.Size = new Size(120, 32);
+            btnUser.Size = new Size(128, 32);
             btnUser.TabIndex = 6;
             btnUser.Text = "👤 Yönetici";
             // 
@@ -167,7 +168,8 @@ namespace ProjectTracker.UI.Forms.Dashboard
             lblNotificationBadge.Name = "lblNotificationBadge";
             lblNotificationBadge.Size = new Size(16, 16);
             lblNotificationBadge.TabIndex = 5;
-            lblNotificationBadge.Text = "3";
+            lblNotificationBadge.Text = "0";
+            lblNotificationBadge.Visible = false;
             // 
             // btnNotification
             // 
