@@ -107,6 +107,11 @@ namespace ProjectTracker.UI
             services.AddTransient<IGitHubAnalyticsService, GitHubAnalyticsService>();
 
             // ============================================
+            // AI ASSISTANT SERVICE (Quota-Aware Gemini Free Tier)
+            // ============================================
+            services.AddSingleton<IAIService, GeminiAIService>();
+
+            // ============================================
             // BACKGROUND SERVICES 
             // ============================================
             services.AddHostedService<Business.BackgroundServices.SnapshotBackgroundService>();
@@ -130,6 +135,7 @@ namespace ProjectTracker.UI
             services.AddTransient<Forms.Dashboard.Content.ReportsContent>();
             services.AddTransient<Forms.Dashboard.Content.UserSettingsContent>();
             services.AddTransient<Forms.Dashboard.Content.GitHubContent>();
+            services.AddTransient<Forms.Dashboard.Content.AIAsistanContent>();
         }
     }
 }

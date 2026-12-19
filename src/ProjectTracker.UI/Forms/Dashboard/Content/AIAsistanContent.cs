@@ -1,0 +1,374 @@
+using DevExpress.XtraEditors;
+using ProjectTracker.Business.Interfaces;
+using ProjectTracker.UI.Helpers;
+using System;
+using System.Drawing;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace ProjectTracker.UI.Forms.Dashboard.Content
+{
+    /// <summary>
+    /// Kota korumalı Google Gemini ücretsiz katman (Free Tier) yapay zeka asistan ekranı.
+    /// </summary>
+    public class AIAsistanContent : UserControl
+    {
+        private readonly IAIService _aiService;
+        private readonly IProjectService _projectService;
+        private readonly ITaskService _taskService;
+
+        private LabelControl _lblQuota = null!;
+        private TextEdit _txtApiKey = null!;
+        private ComboBoxEdit _cmbModel = null!;
+        private TextEdit _txtPrompt = null!;
+        private MemoEdit _memoOutput = null!;
+        private SimpleButton _btnAsk = null!;
+        private SimpleButton _btnRisk = null!;
+        private SimpleButton _btnSuggest = null!;
+        private SimpleButton _btnSaveKey = null!;
+        private SimpleButton _btnClearCache = null!;
+
+        public AIAsistanContent(
+            IAIService aiService,
+            IProjectService projectService,
+            ITaskService taskService)
+        {
+            _aiService = aiService;
+            _projectService = projectService;
+            _taskService = taskService;
+
+            BuildUI();
+            RefreshQuotaLabel();
+        }
+
+        private void BuildUI()
+        {
+            BackColor = ColorPalette.BackgroundDeepNavy;
+            ForeColor = ColorPalette.TextPrimary;
+            Padding = new Padding(4);
+
+            // Header
+            var lblTitle = new LabelControl
+            {
+                Text = "✨ Yapay Zeka Asistanı (Gemini Ücretsiz Katman)",
+                Location = new Point(0, 4),
+                AutoSizeMode = LabelAutoSizeMode.None,
+                Size = new Size(760, 32)
+            };
+            lblTitle.Appearance.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            lblTitle.Appearance.ForeColor = ColorPalette.TextPrimary;
+            Controls.Add(lblTitle);
+
+            var lblSubtitle = new LabelControl
+            {
+                Text = "Kota korumalı proje analizi, risk raporu ve otomatik alt görev önerileri",
+                Location = new Point(0, 38),
+                AutoSizeMode = LabelAutoSizeMode.None,
+                Size = new Size(760, 20)
+            };
+            lblSubtitle.Appearance.Font = new Font("Segoe UI", 9.5F);
+            lblSubtitle.Appearance.ForeColor = ColorPalette.TextSecondary;
+            Controls.Add(lblSubtitle);
+
+            _lblQuota = new LabelControl
+            {
+                Text = "",
+                Location = new Point(0, 62),
+                AutoSizeMode = LabelAutoSizeMode.None,
+                Size = new Size(920, 20)
+            };
+            _lblQuota.Appearance.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            _lblQuota.Appearance.ForeColor = ColorPalette.AccentSkyBlue;
+            Controls.Add(_lblQuota);
+
+            // API Key Panel
+            var pnlConfig = new PanelControl
+            {
+                Location = new Point(0, 92),
+                Size = new Size(1120, 64),
+                BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
+            };
+            pnlConfig.Appearance.BackColor = ColorPalette.BackgroundSlateDark;
+            pnlConfig.Appearance.Options.UseBackColor = true;
+            Controls.Add(pnlConfig);
+
+            var lblKey = new LabelControl
+            {
+                Text = "Gemini API Anahtarı:",
+                Location = new Point(16, 22),
+                ForeColor = ColorPalette.TextSecondary
+            };
+            pnlConfig.Controls.Add(lblKey);
+
+            _txtApiKey = new TextEdit
+            {
+                Location = new Point(148, 18),
+                Size = new Size(410, 26)
+            };
+            _txtApiKey.Properties.PasswordChar = '*';
+            _txtApiKey.Properties.NullText = "aistudio.google.com/apikey adresinden ücretsiz alın...";
+            FormStyleHelper.ApplyTextEditStyle(_txtApiKey);
+            pnlConfig.Controls.Add(_txtApiKey);
+
+            var lblModel = new LabelControl
+            {
+                Text = "Model:",
+                Location = new Point(575, 22),
+                ForeColor = ColorPalette.TextSecondary
+            };
+            pnlConfig.Controls.Add(lblModel);
+
+            _cmbModel = new ComboBoxEdit
+            {
+                Location = new Point(622, 18),
+                Size = new Size(185, 26)
+            };
+            _cmbModel.Properties.Items.AddRange(new object[]
+            {
+                "gemini-2.0-flash",
+                "gemini-1.5-flash",
+                "gemini-2.5-flash"
+            });
+            _cmbModel.Text = _aiService.GetQuotaStatus().Model;
+            _cmbModel.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            FormStyleHelper.ApplyComboBoxStyle(_cmbModel);
+            pnlConfig.Controls.Add(_cmbModel);
+
+            _btnSaveKey = CreateButton("Anahtarı Kaydet", new Point(822, 16), new Size(135, 30), ColorPalette.AccentRoyalBlue);
+            _btnSaveKey.Click += BtnSaveKey_Click;
+            pnlConfig.Controls.Add(_btnSaveKey);
+
+            _btnClearCache = CreateButton("Önbelleği Temizle", new Point(968, 16), new Size(135, 30), ColorPalette.BorderSlate);
+            _btnClearCache.Click += (s, e) =>
+            {
+                _aiService.ClearCache();
+                RefreshQuotaLabel();
+                FormStyleHelper.ShowInfo("Yapay zeka yanıt önbelleği temizlendi.");
+            };
+            pnlConfig.Controls.Add(_btnClearCache);
+
+            // Action & Prompt Panel
+            var pnlPrompt = new PanelControl
+            {
+                Location = new Point(0, 170),
+                Size = new Size(1120, 108),
+                BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
+            };
+            pnlPrompt.Appearance.BackColor = ColorPalette.BackgroundSlateDark;
+            pnlPrompt.Appearance.Options.UseBackColor = true;
+            Controls.Add(pnlPrompt);
+
+            _txtPrompt = new TextEdit
+            {
+                Location = new Point(16, 16),
+                Size = new Size(920, 32)
+            };
+            _txtPrompt.Properties.NullText = "Sorunuzu veya görev önerisi istediğiniz proje fikrini yazın... (Örn: Hangi görevler öncelikli?)";
+            _txtPrompt.KeyDown += async (s, e) =>
+            {
+                if (e.KeyCode == Keys.Enter)
+                {
+                    e.SuppressKeyPress = true;
+                    await RunAskAsync();
+                }
+            };
+            FormStyleHelper.ApplyTextEditStyle(_txtPrompt);
+            pnlPrompt.Controls.Add(_txtPrompt);
+
+            _btnAsk = CreateButton("Gönder", new Point(950, 16), new Size(154, 32), ColorPalette.AccentRoyalBlue);
+            _btnAsk.Click += async (s, e) => await RunAskAsync();
+            pnlPrompt.Controls.Add(_btnAsk);
+
+            _btnRisk = CreateButton("⚠️ Risk Analizi Oluştur", new Point(16, 60), new Size(210, 34), ColorPalette.WarningOrange);
+            _btnRisk.Click += async (s, e) => await RunRiskAnalysisAsync();
+            pnlPrompt.Controls.Add(_btnRisk);
+
+            _btnSuggest = CreateButton("📋 Görev Önerisi Al", new Point(240, 60), new Size(200, 34), ColorPalette.SuccessGreen);
+            _btnSuggest.Click += async (s, e) => await RunTaskSuggestionAsync();
+            pnlPrompt.Controls.Add(_btnSuggest);
+
+            var lblTip = new LabelControl
+            {
+                Text = "💡 Aynı sorular önbellekten yanıtlanır ve ücretsiz kotanızdan düşmez.",
+                Location = new Point(460, 69),
+                ForeColor = ColorPalette.TextTertiary
+            };
+            pnlPrompt.Controls.Add(lblTip);
+
+            // Output Area
+            _memoOutput = new MemoEdit
+            {
+                Location = new Point(0, 294),
+                Size = new Size(1120, 370),
+                Properties = { ReadOnly = true }
+            };
+            _memoOutput.Properties.Appearance.Font = new Font("Segoe UI", 10F);
+            _memoOutput.Text =
+                "Merhaba! Ben Project Tracker Yapay Zeka Asistanıyım.\r\n\r\n" +
+                "• Yukarıdan ücretsiz Gemini API anahtarınızı kaydedin (https://aistudio.google.com/apikey).\r\n" +
+                "• 'Risk Analizi Oluştur' butonuyla veritabanındaki projelerinizi analiz ettirin.\r\n" +
+                "• Bir proje fikri yazıp 'Görev Önerisi Al' butonuna tıklayın.\r\n" +
+                "• Ya da doğrudan Türkçe sorularınızı yazıp 'Gönder' deyin.";
+            FormStyleHelper.ApplyMemoEditStyle(_memoOutput);
+            Controls.Add(_memoOutput);
+        }
+
+        private SimpleButton CreateButton(string text, Point loc, Size size, Color bg)
+        {
+            var btn = new SimpleButton
+            {
+                Text = text,
+                Location = loc,
+                Size = size,
+                ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder,
+                Cursor = Cursors.Hand
+            };
+            btn.Appearance.BackColor = bg;
+            btn.Appearance.ForeColor = Color.White;
+            btn.Appearance.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btn.Appearance.Options.UseBackColor = true;
+            btn.Appearance.Options.UseForeColor = true;
+            btn.Appearance.Options.UseFont = true;
+            return btn;
+        }
+
+        private void BtnSaveKey_Click(object? sender, EventArgs e)
+        {
+            var key = _txtApiKey.Text.Trim();
+            var model = _cmbModel.Text.Trim();
+
+            _aiService.UpdateSettings(key, model);
+            PersistAISettings(key, model);
+            RefreshQuotaLabel();
+            FormStyleHelper.ShowSuccess("Gemini AI ayarları kaydedildi.");
+        }
+
+        private void PersistAISettings(string apiKey, string model)
+        {
+            try
+            {
+                var path = Path.Combine(AppContext.BaseDirectory, "appsettings.json");
+                if (!File.Exists(path)) return;
+
+                var node = JsonNode.Parse(File.ReadAllText(path)) as JsonObject ?? new JsonObject();
+                var aiNode = node["AI"] as JsonObject ?? new JsonObject();
+                if (!string.IsNullOrWhiteSpace(apiKey))
+                    aiNode["ApiKey"] = apiKey;
+                aiNode["Model"] = model;
+                node["AI"] = aiNode;
+
+                File.WriteAllText(path, node.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
+            }
+            catch
+            {
+                // Çalışma zamanı ayarı zaten bellekte güncellendi
+            }
+        }
+
+        private async Task RunAskAsync()
+        {
+            var question = _txtPrompt.Text.Trim();
+            if (string.IsNullOrWhiteSpace(question))
+            {
+                FormStyleHelper.ShowWarning("Lütfen bir soru yazın.");
+                return;
+            }
+
+            await ExecuteAICallAsync(async () =>
+            {
+                var context = await BuildProjectSummaryContextAsync();
+                return await _aiService.AskAsync(question, context);
+            });
+        }
+
+        private async Task RunRiskAnalysisAsync()
+        {
+            await ExecuteAICallAsync(async () =>
+            {
+                var context = await BuildProjectSummaryContextAsync();
+                return await _aiService.AnalyzeRisksAsync(context);
+            });
+        }
+
+        private async Task RunTaskSuggestionAsync()
+        {
+            var idea = _txtPrompt.Text.Trim();
+            if (string.IsNullOrWhiteSpace(idea))
+            {
+                FormStyleHelper.ShowWarning("Lütfen üst kutuya görev önerisi istediğiniz proje adını veya fikrini yazın.");
+                return;
+            }
+
+            await ExecuteAICallAsync(() => _aiService.SuggestTasksAsync(idea, idea));
+        }
+
+        private async Task ExecuteAICallAsync(Func<Task<ProjectTracker.Business.DTOs.AI.AIResponseDto>> call)
+        {
+            SetBusy(true);
+            _memoOutput.Text = "Gemini yanıtı hazırlanıyor...";
+            try
+            {
+                var res = await call();
+                if (res.Success)
+                {
+                    var badge = res.FromCache ? "[ÖNBELLEKTEN — Kota Harcanmadı]\r\n\r\n" : "[CANLI GEMINI YANITI]\r\n\r\n";
+                    _memoOutput.Text = badge + res.Content;
+                }
+                else
+                {
+                    _memoOutput.Text = $"⚠️ {res.ErrorMessage}";
+                }
+            }
+            catch (Exception ex)
+            {
+                _memoOutput.Text = $"⚠️ Hata: {ex.Message}";
+            }
+            finally
+            {
+                SetBusy(false);
+                RefreshQuotaLabel();
+            }
+        }
+
+        private async Task<string> BuildProjectSummaryContextAsync()
+        {
+            var projects = (await _projectService.GetAllAsync()).Take(10).ToList();
+            var tasks = (await _taskService.GetAllTasksAsync()).Take(25).ToList();
+
+            var sb = new StringBuilder();
+            sb.AppendLine($"Toplam Proje: {projects.Count}, Toplam Görev: {tasks.Count}");
+            foreach (var p in projects)
+            {
+                sb.AppendLine($"- Proje: {p.ProjectName} | Durum: {TurkishTextHelper.TranslateStatus(p.Status.ToString())} | İlerleme: %{p.CompletionPercentage:0} | Bütçe: {p.Budget ?? 0}");
+            }
+            sb.AppendLine("Öne Çıkan Görevler:");
+            foreach (var t in tasks.Take(12))
+            {
+                sb.AppendLine($"- {t.TaskName} | Durum: {TurkishTextHelper.TranslateStatus(t.Status)} | Öncelik: {TurkishTextHelper.TranslatePriority(t.Priority)}");
+            }
+            return sb.ToString();
+        }
+
+        private void SetBusy(bool busy)
+        {
+            _btnAsk.Enabled = !busy;
+            _btnRisk.Enabled = !busy;
+            _btnSuggest.Enabled = !busy;
+            Cursor = busy ? Cursors.WaitCursor : Cursors.Default;
+        }
+
+        private void RefreshQuotaLabel()
+        {
+            var q = _aiService.GetQuotaStatus();
+            var keyStatus = q.IsConfigured ? "Bağlı" : "API Anahtarı Yok";
+            _lblQuota.Text =
+                $"Durum: {keyStatus}  |  Model: {q.Model}  |  Kalan Dakikalık Kota: {q.RemainingRequestsThisMinute}/{q.MaxRequestsPerMinute}  |  Önbellek: {q.CacheEntryCount} kayıt";
+            _lblQuota.Appearance.ForeColor = q.IsConfigured ? ColorPalette.SuccessGreen : ColorPalette.WarningOrange;
+        }
+    }
+}
