@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<base href="/ProjectTracker/">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProjectTracker - Proje Yönetim Sistemi</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">📊</span>
+                <span class="logo-text">ProjectTracker</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features">Özellikler</a>
+                <a href="#download">İndir</a>
+                <a href="#setup">Kurulum</a>
+                <a href="accept-invite.html" class="btn-nav">Davet Kabul</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Projelerinizi <span class="gradient-text">Akıllıca</span> Yönetin</h1>
+                <p class="hero-subtitle">
+                    Takımınızla birlikte projeleri planlayın, görevleri takip edin ve 
+                    GitHub entegrasyonu ile geliştirme sürecinizi optimize edin.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#download" class="btn btn-primary">
+                        <span>⬇️</span> Hemen İndir
+                    </a>
+                    <a href="#features" class="btn btn-secondary">
+                        <span>✨</span> Özellikleri Keşfet
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">📁</span>
+                        <span class="stat-label">Proje Yönetimi</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">✅</span>
+                        <span class="stat-label">Görev Takibi</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">👥</span>
+                        <span class="stat-label">Takım İşbirliği</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">📈</span>
+                        <span class="stat-label">GitHub Analytics</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="app-preview">
+                    <div class="preview-header">
+                        <div class="preview-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span class="preview-title">ProjectTracker Dashboard</span>
+                    </div>
+                    <div class="preview-content">
+                        <div class="preview-sidebar"></div>
+                        <div class="preview-main">
+                            <div class="preview-card"></div>
+                            <div class="preview-card"></div>
+                            <div class="preview-card small"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Güçlü Özellikler</h2>
+            <p class="section-subtitle">Proje yönetimini kolaylaştıran her şey tek bir yerde</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Dashboard</h3>
+                    <p>Tüm projelerinizi ve görevlerinizi tek bir ekranda görüntüleyin. Anlık istatistikler ve grafiklerle durumu takip edin.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📁</div>
+                    <h3>Proje Yönetimi</h3>
+                    <p>Projelerinizi oluşturun, düzenleyin ve takip edin. Durum, öncelik ve ilerleme bilgilerini kolayca yönetin.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✅</div>
+                    <h3>Görev Takibi</h3>
+                    <p>Görevleri atayın, durumlarını güncelleyin. Kanban görünümü ile iş akışınızı görselleştirin.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Takım Yönetimi</h3>
+                    <p>Takımlar oluşturun, üyeleri davet edin. Rol bazlı yetkilendirme ile güvenli işbirliği sağlayın.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>GitHub Entegrasyonu</h3>
+                    <p>Repository'lerinizi bağlayın, commit'leri takip edin. Contributor leaderboard ile performansı ölçün.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📧</div>
+                    <h3>E-posta Bildirimleri</h3>
+                    <p>Görev atamaları ve davetler için otomatik e-posta bildirimleri alın.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="download">
+        <div class="container">
+            <h2 class="section-title">Hemen İndirin</h2>
+            <p class="section-subtitle">Windows için ücretsiz indirin ve kullanmaya başlayın</p>
+            
+            <div class="download-card">
+                <div class="download-info">
+                    <div class="download-icon">🖥️</div>
+                    <div class="download-details">
+                        <h3>ProjectTracker for Windows</h3>
+                        <p>Windows 10/11 (64-bit) • .NET 8.0 Runtime gerekli</p>
+                        <span class="version-badge">v1.0.0</span>
+                    </div>
+                </div>
+                <a href="https://github.com/mehmeteminyilmaz/ProjectTracker/releases/tag/v1.0.0" class="btn btn-download"></a>
+                    <span>⬇️</span> İndir (Setup.exe)
+                </a>
+            </div>
+
+            <div class="requirements">
+                <h4>Sistem Gereksinimleri</h4>
+                <ul>
+                    <li>✅ Windows 10 veya Windows 11 (64-bit)</li>
+                    <li>✅ .NET 8.0 Runtime</li>
+                    <li>✅ SQL Server (LocalDB veya Express)</li>
+                    <li>✅ 4 GB RAM (8 GB önerilen)</li>
+                    <li>✅ 500 MB disk alanı</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Setup Section -->
+    <section id="setup" class="setup">
+        <div class="container">
+            <h2 class="section-title">Kurulum Adımları</h2>
+            <p class="section-subtitle">Birkaç dakikada kurulumu tamamlayın</p>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Setup Dosyasını İndirin</h3>
+                        <p>GitHub Releases sayfasından <strong>ProjectTrackerSetup.exe</strong> dosyasını indirin.</p>
+                        <div class="step-links">
+                            <a href="https://github.com/mehmeteminyilmaz/ProjectTracker/releases/tag/v1.0.0" target="_blank" class="step-link">
+                                ⬇️ v1.0.0 İndir
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Kurulum Sihirbazını Çalıştırın</h3>
+                        <p>İndirilen <code>ProjectTrackerSetup.exe</code> dosyasını çalıştırın ve <strong>Next → Next → Install</strong> diyerek kurulumu tamamlayın.</p>
+                        <p class="step-note">💡 Kurulum otomatik olarak gerekli dosyaları yükler.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>SQL Server Kurulumu</h3>
+                        <p>Eğer SQL Server yüklü değilse, aşağıdaki seçeneklerden birini kurun:</p>
+                        <div class="step-links">
+                            <a href="https://www.microsoft.com/sql-server/sql-server-downloads" target="_blank" class="step-link">
+                                🗄️ SQL Server Express (Ücretsiz)
+                            </a>
+                        </div>
+                        <p class="step-note">💡 LocalDB veya SQL Server Express yeterlidir.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Veritabanı Bağlantısını Ayarlayın</h3>
+                        <p>Uygulama klasöründeki <code>appsettings.json</code> dosyasını açın ve SQL Server adresinizi girin:</p>
+                        <div class="code-block">
+<pre>{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=.;Database=ProjectTrackerDb;Trusted_Connection=True;TrustServerCertificate=True;"
+  }
+}</pre>
+                        </div>
+                        <p class="step-note">💡 <code>Server=.</code> yerel sunucu, <code>Server=.\SQLEXPRESS</code> SQL Express için kullanılır.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Uygulamayı Başlatın ve Giriş Yapın</h3>
+                        <p>Masaüstündeki kısayoldan uygulamayı açın. Veritabanı ve tablolar <strong>otomatik oluşturulur</strong>.</p>
+                        <div class="code-block">
+                            <code>Kullanıcı Adı: admin</code><br>
+                            <code>Şifre: admin123</code>
+                        </div>
+                        <div class="step-success">
+                            🎉 Tebrikler! ProjectTracker kullanıma hazır.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">ProjectTracker</span>
+                    <p>Modern proje yönetim sistemi</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#features">Özellikler</a>
+                    <a href="#download">İndir</a>
+                    <a href="#setup">Kurulum</a>
+                    <a href="https://github.com/mehmeteminyilmaz/projecttracker" target="_blank">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 ProjectTracker. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/main.js"></script>
+</body>
+</html>
