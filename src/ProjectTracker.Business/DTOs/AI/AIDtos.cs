@@ -20,7 +20,7 @@ namespace ProjectTracker.Business.DTOs.AI
     public class AIQuotaStatusDto
     {
         public bool IsConfigured { get; set; }
-        public string Model { get; set; } = "gemini-2.0-flash";
+        public string Model { get; set; } = "gemini-3.5-flash-lite";
         public int UsedRequestsThisMinute { get; set; }
         public int MaxRequestsPerMinute { get; set; } = 10;
         public int RemainingRequestsThisMinute => Math.Max(0, MaxRequestsPerMinute - UsedRequestsThisMinute);

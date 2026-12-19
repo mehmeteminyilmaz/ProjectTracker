@@ -104,6 +104,31 @@ namespace ProjectTracker.Tests.Services
         }
 
         [Fact]
+        public async Task GetAvailableModelsAsync_ShouldFilterAndPrioritizeFlashLiteModels()
+        {
+            var json = @"{
+              ""models"": [
+                { ""name"": ""models/gemini-embedding-001"", ""supportedGenerationMethods"": [""embedContent""] },
+                { ""name"": ""models/gemini-3.6-flash"", ""supportedGenerationMethods"": [""generateContent""] },
+                { ""name"": ""models/gemini-3.5-flash-lite"", ""supportedGenerationMethods"": [""generateContent""] },
+                { ""name"": ""models/gemini-3.5-pro"", ""supportedGenerationMethods"": [""generateContent""] }
+              ]
+            }";
+            var handler = new FakeHttpMessageHandler(_ => new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(json, Encoding.UTF8, "application/json")
+            });
+            var service = new GeminiAIService(BuildConfig(), new HttpClient(handler));
+
+            var models = await service.GetAvailableModelsAsync();
+
+            models.Should().HaveCount(3);
+            models[0].Should().Be("gemini-3.5-flash-lite");
+            models[1].Should().Be("gemini-3.6-flash");
+            models[2].Should().Be("gemini-3.5-pro");
+        }
+
+        [Fact]
         public async Task UpdateSettings_ShouldUpdateConfiguredStatusAndModel()
         {
             var service = new GeminiAIService(BuildConfig(apiKey: ""));

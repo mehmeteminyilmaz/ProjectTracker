@@ -48,7 +48,7 @@ namespace ProjectTracker.Business.Services
             _httpClient = httpClient;
             _apiKey = (configuration["AI:ApiKey"] ?? string.Empty).Trim();
             _model = string.IsNullOrWhiteSpace(configuration["AI:Model"])
-                ? "gemini-2.0-flash"
+                ? "gemini-3.5-flash-lite"
                 : configuration["AI:Model"]!.Trim();
 
             _maxRequestsPerMinute = ParsePositiveInt(configuration["AI:MaxRequestsPerMinute"], 10);
@@ -126,6 +126,72 @@ namespace ProjectTracker.Business.Services
                     CooldownSecondsRemaining = cooldownLeft,
                     CacheEntryCount = _cache.Count
                 };
+            }
+        }
+
+        public async Task<List<string>> GetAvailableModelsAsync()
+        {
+            string currentApiKey;
+            lock (_quotaLock)
+            {
+                currentApiKey = _apiKey;
+            }
+
+            if (string.IsNullOrWhiteSpace(currentApiKey))
+            {
+                return new List<string>();
+            }
+
+            try
+            {
+                var endpoint = $"https://generativelanguage.googleapis.com/v1beta/models?key={Uri.EscapeDataString(currentApiKey)}";
+                using var response = await _httpClient.GetAsync(endpoint);
+                if (!response.IsSuccessStatusCode)
+                {
+                    return new List<string>();
+                }
+
+                var body = await response.Content.ReadAsStringAsync();
+                using var doc = JsonDocument.Parse(body);
+                if (!doc.RootElement.TryGetProperty("models", out var modelsElement))
+                {
+                    return new List<string>();
+                }
+
+                var excludedTokens = new[] { "embedding", "imagen", "veo", "tts", "audio", "aqa", "robotics", "computer-use" };
+                var result = new List<string>();
+
+                foreach (var modelObj in modelsElement.EnumerateArray())
+                {
+                    if (!modelObj.TryGetProperty("name", out var nameProp)) continue;
+                    var rawName = nameProp.GetString() ?? string.Empty;
+                    if (!rawName.StartsWith("models/gemini-", StringComparison.OrdinalIgnoreCase)) continue;
+
+                    if (modelObj.TryGetProperty("supportedGenerationMethods", out var methodsProp))
+                    {
+                        var supportsGenerate = methodsProp.EnumerateArray()
+                            .Any(m => string.Equals(m.GetString(), "generateContent", StringComparison.OrdinalIgnoreCase));
+                        if (!supportsGenerate) continue;
+                    }
+
+                    var shortName = rawName["models/".Length..];
+                    if (excludedTokens.Any(tok => shortName.Contains(tok, StringComparison.OrdinalIgnoreCase)))
+                        continue;
+
+                    result.Add(shortName);
+                }
+
+                // Flash-Lite ve Flash modellerini (ücretsiz katman için en uygun olanlar) üst sıraya al
+                return result
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .OrderBy(m => m.Contains("flash-lite", StringComparison.OrdinalIgnoreCase) ? 0
+                                : m.Contains("flash", StringComparison.OrdinalIgnoreCase) ? 1 : 2)
+                    .ThenByDescending(m => m, StringComparer.OrdinalIgnoreCase)
+                    .ToList();
+            }
+            catch
+            {
+                return new List<string>();
             }
         }
 

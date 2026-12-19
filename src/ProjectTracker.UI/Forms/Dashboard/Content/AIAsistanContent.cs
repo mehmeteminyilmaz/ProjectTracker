@@ -108,7 +108,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             _txtApiKey = new TextEdit
             {
                 Location = new Point(148, 18),
-                Size = new Size(410, 26)
+                Size = new Size(340, 26)
             };
             _txtApiKey.Properties.PasswordChar = '*';
             _txtApiKey.Properties.NullText = "aistudio.google.com/apikey adresinden ücretsiz alın...";
@@ -118,32 +118,39 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             var lblModel = new LabelControl
             {
                 Text = "Model:",
-                Location = new Point(575, 22),
+                Location = new Point(500, 22),
                 ForeColor = ColorPalette.TextSecondary
             };
             pnlConfig.Controls.Add(lblModel);
 
             _cmbModel = new ComboBoxEdit
             {
-                Location = new Point(622, 18),
-                Size = new Size(185, 26)
+                Location = new Point(545, 18),
+                Size = new Size(195, 26)
             };
             _cmbModel.Properties.Items.AddRange(new object[]
             {
-                "gemini-2.0-flash",
-                "gemini-1.5-flash",
-                "gemini-2.5-flash"
+                "gemini-3.5-flash-lite",
+                "gemini-3.1-flash-lite",
+                "gemini-2.5-flash-lite",
+                "gemini-3.6-flash",
+                "gemini-3.8-flash"
             });
             _cmbModel.Text = _aiService.GetQuotaStatus().Model;
-            _cmbModel.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            _cmbModel.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.Standard;
             FormStyleHelper.ApplyComboBoxStyle(_cmbModel);
             pnlConfig.Controls.Add(_cmbModel);
 
-            _btnSaveKey = CreateButton("Anahtarı Kaydet", new Point(822, 16), new Size(135, 30), ColorPalette.AccentRoyalBlue);
+            var btnLoadModels = CreateButton("Modelleri Yenile", new Point(748, 16), new Size(118, 30), ColorPalette.BackgroundSlateLight);
+            btnLoadModels.ToolTip = "API anahtarınızla erişilebilen güncel Gemini modellerini Google'dan çeker";
+            btnLoadModels.Click += async (s, e) => await RefreshModelsFromApiAsync(showFeedback: true);
+            pnlConfig.Controls.Add(btnLoadModels);
+
+            _btnSaveKey = CreateButton("Anahtarı Kaydet", new Point(874, 16), new Size(118, 30), ColorPalette.AccentRoyalBlue);
             _btnSaveKey.Click += BtnSaveKey_Click;
             pnlConfig.Controls.Add(_btnSaveKey);
 
-            _btnClearCache = CreateButton("Önbelleği Temizle", new Point(968, 16), new Size(135, 30), ColorPalette.BorderSlate);
+            _btnClearCache = CreateButton("Önbellek Temizle", new Point(998, 16), new Size(112, 30), ColorPalette.BorderSlate);
             _btnClearCache.Click += (s, e) =>
             {
                 _aiService.ClearCache();
@@ -237,7 +244,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             return btn;
         }
 
-        private void BtnSaveKey_Click(object? sender, EventArgs e)
+        private async void BtnSaveKey_Click(object? sender, EventArgs e)
         {
             var key = _txtApiKey.Text.Trim();
             var model = _cmbModel.Text.Trim();
@@ -245,7 +252,56 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             _aiService.UpdateSettings(key, model);
             PersistAISettings(key, model);
             RefreshQuotaLabel();
-            FormStyleHelper.ShowSuccess("Gemini AI ayarları kaydedildi.");
+            await RefreshModelsFromApiAsync(showFeedback: false);
+            FormStyleHelper.ShowSuccess("Gemini AI ayarları kaydedildi ve güncel model listesi güncellendi.");
+        }
+
+        private async Task RefreshModelsFromApiAsync(bool showFeedback)
+        {
+            var key = _txtApiKey.Text.Trim();
+            if (!string.IsNullOrWhiteSpace(key))
+            {
+                _aiService.UpdateSettings(key, _cmbModel.Text.Trim());
+            }
+
+            if (!_aiService.GetQuotaStatus().IsConfigured)
+            {
+                if (showFeedback)
+                    FormStyleHelper.ShowWarning("Canlı modelleri çekmek için önce Gemini API anahtarınızı girin.");
+                return;
+            }
+
+            var models = await _aiService.GetAvailableModelsAsync();
+            if (models.Count == 0)
+            {
+                if (showFeedback)
+                    FormStyleHelper.ShowWarning("Google API'den model listesi alınamadı. API anahtarınızı ve internet bağlantınızı kontrol edin.");
+                return;
+            }
+
+            var previous = _cmbModel.Text.Trim();
+            _cmbModel.Properties.Items.Clear();
+            foreach (var m in models)
+            {
+                _cmbModel.Properties.Items.Add(m);
+            }
+
+            if (models.Contains(previous, StringComparer.OrdinalIgnoreCase))
+            {
+                _cmbModel.Text = previous;
+            }
+            else
+            {
+                _cmbModel.Text = models[0];
+                _aiService.UpdateSettings(_txtApiKey.Text.Trim(), models[0]);
+                PersistAISettings(_txtApiKey.Text.Trim(), models[0]);
+            }
+
+            RefreshQuotaLabel();
+            if (showFeedback)
+            {
+                FormStyleHelper.ShowSuccess($"{models.Count} güncel Gemini modeli başarıyla getirildi.");
+            }
         }
 
         private void PersistAISettings(string apiKey, string model)

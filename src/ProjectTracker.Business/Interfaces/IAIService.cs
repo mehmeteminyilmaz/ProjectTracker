@@ -28,6 +28,11 @@ namespace ProjectTracker.Business.Interfaces
         AIQuotaStatusDto GetQuotaStatus();
 
         /// <summary>
+        /// Kullanıcının API anahtarı ile erişilebilen güncel Gemini modellerini listeler
+        /// </summary>
+        Task<List<string>> GetAvailableModelsAsync();
+
+        /// <summary>
         /// Önbelleği temizler
         /// </summary>
         void ClearCache();
