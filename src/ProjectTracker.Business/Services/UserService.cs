@@ -51,34 +51,22 @@ namespace ProjectTracker.Business.Services
                 return null;
             }
 
-            System.Diagnostics.Debug.WriteLine($"✅ LOGIN: User found - Id:{user.UserId}, Username:{user.Username}");
-            System.Diagnostics.Debug.WriteLine($"📝 LOGIN: Password Hash: {user.PasswordHash.Substring(0, 20)}...");
-            System.Diagnostics.Debug.WriteLine($"🔑 LOGIN: Input Password: {loginDto.Password}");
-
-            // TEMPORARY: Use plain text for testing (replace hash with "admin123" in DB)
+            // Verify password strictly using BCrypt
             bool isValidPassword = false;
-            
-            // Try BCrypt first
             try
             {
-                if (user.PasswordHash.StartsWith("$2a$") || user.PasswordHash.StartsWith("$2b$"))
+                if (!string.IsNullOrEmpty(user.PasswordHash) &&
+                    (user.PasswordHash.StartsWith("$2a$") ||
+                     user.PasswordHash.StartsWith("$2b$") ||
+                     user.PasswordHash.StartsWith("$2y$")))
                 {
-                    System.Diagnostics.Debug.WriteLine($"🔐 LOGIN: Attempting BCrypt verification...");
                     isValidPassword = BCrypt.Net.BCrypt.Verify(loginDto.Password, user.PasswordHash);
-                    System.Diagnostics.Debug.WriteLine($"🔐 LOGIN: BCrypt result: {isValidPassword}");
-                }
-                else
-                {
-                    System.Diagnostics.Debug.WriteLine($"⚠️  LOGIN: Using plain text comparison (hash doesn't start with $2a$ or $2b$)");
-                    // Plain text comparison (TEMPORARY - NOT SECURE!)
-                    isValidPassword = user.PasswordHash == loginDto.Password;
                 }
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"❌ LOGIN: BCrypt exception: {ex.Message}");
-                // Fallback to plain text
-                isValidPassword = user.PasswordHash == loginDto.Password;
+                System.Diagnostics.Debug.WriteLine($"❌ LOGIN: BCrypt verification error: {ex.Message}");
+                isValidPassword = false;
             }
             
             if (!isValidPassword)
