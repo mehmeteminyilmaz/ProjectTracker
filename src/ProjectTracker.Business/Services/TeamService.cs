@@ -111,14 +111,19 @@ namespace ProjectTracker.Business.Services
             return teamDtos;
         }
 
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<int, int> _activeTeamByUser = new();
+
         /// <summary>
         /// Get the active team for the current user
         /// </summary>
         public async Task<TeamDto?> GetActiveTeamAsync()
         {
-            // TODO: Implement user preferences to store active team
-            // For now, return the first team
-            var teams = await GetUserTeamsAsync();
+            var teams = (await GetUserTeamsAsync()).ToList();
+            if (_activeTeamByUser.TryGetValue(CurrentUserId, out var savedTeamId))
+            {
+                var match = teams.FirstOrDefault(t => t.TeamId == savedTeamId);
+                if (match != null) return match;
+            }
             return teams.FirstOrDefault();
         }
 
@@ -296,8 +301,7 @@ namespace ProjectTracker.Business.Services
             if (member == null)
                 throw new InvalidOperationException("You are not a member of this team");
 
-            // TODO: Store active team in user preferences table
-            // For now, this is a placeholder
+            _activeTeamByUser[CurrentUserId] = teamId;
         }
 
         /// <summary>

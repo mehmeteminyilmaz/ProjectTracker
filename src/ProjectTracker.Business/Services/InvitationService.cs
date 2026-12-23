@@ -235,7 +235,28 @@ namespace ProjectTracker.Business.Services
             _unitOfWork.TeamInvitations.Update(invitation);
             await _unitOfWork.SaveChangesAsync();
 
-            // TODO: Send email notification
+            // Yeniden gönderilen davet için e-posta bildirimi (fire-and-forget)
+            if (_emailService != null)
+            {
+                var team = await _unitOfWork.Teams.GetByIdAsync(invitation.TeamId);
+                var inviter = await _unitOfWork.Users.GetByIdAsync(CurrentUserId);
+                var inviterName = inviter?.FullName ?? "Takım Yöneticisi";
+                var teamName = team?.TeamName ?? "Takım";
+                _ = System.Threading.Tasks.Task.Run(async () =>
+                {
+                    try
+                    {
+                        await _emailService.SendTeamInvitationEmailAsync(
+                            invitation.Email,
+                            teamName,
+                            inviterName,
+                            invitation.ProposedRole.ToString(),
+                            invitation.Token,
+                            invitation.ExpiresAt);
+                    }
+                    catch { /* E-posta hatası yeniden gönderme işlemini bozmasın */ }
+                });
+            }
 
             return true;
         }

@@ -210,39 +210,44 @@ namespace ProjectTracker.Business.Services
             if (project == null)
                 return 0;
 
-            // Simple risk calculation for MVP
-            // TODO: Implement advanced risk algorithm
+            // Gelişmiş risk skoru hesaplama (FIX-4)
             decimal riskScore = 0;
 
-            // Factor 1: Completion vs. Time remaining
-            if (project.EndDate.HasValue)
+            // Faktör 1: Kalan süreye göre beklenen ilerleme farkı
+            if (project.EndDate.HasValue && project.EndDate.Value > project.StartDate)
             {
                 var totalDays = (project.EndDate.Value - project.StartDate).TotalDays;
-                var elapsedDays = (DateTime.Now - project.StartDate).TotalDays;
+                var elapsedDays = Math.Clamp((DateTime.Now - project.StartDate).TotalDays, 0, totalDays);
                 var expectedCompletion = (decimal)(elapsedDays / totalDays * 100);
 
                 if (project.CompletionPercentage < expectedCompletion)
                 {
-                    riskScore += (expectedCompletion - project.CompletionPercentage);
+                    riskScore += (expectedCompletion - project.CompletionPercentage) * 0.6m;
                 }
             }
 
-            // Factor 2: Task completion rate
-            var tasks = await _unitOfWork.Tasks.FindAsync(t => t.ProjectId == projectId);
-            var taskCount = tasks.Count();
+            // Faktör 2: Görev tamamlama oranı, engellenen ve geciken görevler
+            var tasks = (await _unitOfWork.Tasks.FindAsync(t => t.ProjectId == projectId)).ToList();
+            var taskCount = tasks.Count;
             if (taskCount > 0)
             {
                 var completedCount = tasks.Count(t => t.Status == Core.Enums.TaskStatus.Completed);
-                var taskCompletionRate = (decimal)completedCount / taskCount * 100;
+                var blockedCount = tasks.Count(t => t.Status == Core.Enums.TaskStatus.Blocked);
+                var overdueCount = tasks.Count(t =>
+                    t.Status != Core.Enums.TaskStatus.Completed &&
+                    t.DueDate.HasValue &&
+                    t.DueDate.Value.Date < DateTime.Today);
 
+                var taskCompletionRate = (decimal)completedCount / taskCount * 100;
                 if (taskCompletionRate < 50)
-                {
-                    riskScore += 20;
-                }
+                    riskScore += 15;
+
+                riskScore += Math.Min(blockedCount * 12, 30);
+                riskScore += Math.Min(overdueCount * 10, 25);
             }
 
-            // Normalize to 0-100
-            riskScore = Math.Min(riskScore, 100);
+            // 0-100 aralığına normalize et
+            riskScore = Math.Clamp(Math.Round(riskScore, 2), 0, 100);
 
             // Update project risk score
             project.RiskScore = riskScore;
