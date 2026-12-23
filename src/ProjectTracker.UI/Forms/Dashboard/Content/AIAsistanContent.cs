@@ -30,8 +30,10 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         private SimpleButton _btnAsk = null!;
         private SimpleButton _btnRisk = null!;
         private SimpleButton _btnSuggest = null!;
+        private SimpleButton _btnAddSuggested = null!;
         private SimpleButton _btnSaveKey = null!;
         private SimpleButton _btnClearCache = null!;
+        private string _lastSuggestionText = string.Empty;
 
         public AIAsistanContent(
             IAIService aiService,
@@ -195,14 +197,20 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             _btnRisk.Click += async (s, e) => await RunRiskAnalysisAsync();
             pnlPrompt.Controls.Add(_btnRisk);
 
-            _btnSuggest = CreateButton("📋 Görev Önerisi Al", new Point(240, 60), new Size(200, 34), ColorPalette.SuccessGreen);
+            _btnSuggest = CreateButton("📋 Görev Önerisi Al", new Point(240, 60), new Size(190, 34), ColorPalette.SuccessGreen);
             _btnSuggest.Click += async (s, e) => await RunTaskSuggestionAsync();
             pnlPrompt.Controls.Add(_btnSuggest);
 
+            _btnAddSuggested = CreateButton("➕ Önerileri Projeye Ekle", new Point(442, 60), new Size(210, 34), ColorPalette.AccentBlueGlow);
+            _btnAddSuggested.ToolTip = "Gemini'nin önerdiği alt görevleri ilk aktif projeye gerçek görev olarak kaydeder";
+            _btnAddSuggested.Enabled = false;
+            _btnAddSuggested.Click += async (s, e) => await AddSuggestedTasksToProjectAsync();
+            pnlPrompt.Controls.Add(_btnAddSuggested);
+
             var lblTip = new LabelControl
             {
-                Text = "💡 Aynı sorular önbellekten yanıtlanır ve ücretsiz kotanızdan düşmez.",
-                Location = new Point(460, 69),
+                Text = "💡 Aynı sorular önbellekten yanıtlanır.",
+                Location = new Point(668, 69),
                 ForeColor = ColorPalette.TextTertiary
             };
             pnlPrompt.Controls.Add(lblTip);
@@ -306,23 +314,31 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
 
         private void PersistAISettings(string apiKey, string model)
         {
-            try
+            var targets = new[]
             {
-                var path = Path.Combine(AppContext.BaseDirectory, "appsettings.json");
-                if (!File.Exists(path)) return;
+                Path.Combine(AppContext.BaseDirectory, "appsettings.json"),
+                Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "appsettings.json"))
+            };
 
-                var node = JsonNode.Parse(File.ReadAllText(path)) as JsonObject ?? new JsonObject();
-                var aiNode = node["AI"] as JsonObject ?? new JsonObject();
-                if (!string.IsNullOrWhiteSpace(apiKey))
-                    aiNode["ApiKey"] = apiKey;
-                aiNode["Model"] = model;
-                node["AI"] = aiNode;
-
-                File.WriteAllText(path, node.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
-            }
-            catch
+            foreach (var path in targets.Distinct(StringComparer.OrdinalIgnoreCase))
             {
-                // Çalışma zamanı ayarı zaten bellekte güncellendi
+                try
+                {
+                    if (!File.Exists(path)) continue;
+
+                    var node = JsonNode.Parse(File.ReadAllText(path)) as JsonObject ?? new JsonObject();
+                    var aiNode = node["AI"] as JsonObject ?? new JsonObject();
+                    if (!string.IsNullOrWhiteSpace(apiKey))
+                        aiNode["ApiKey"] = apiKey;
+                    aiNode["Model"] = model;
+                    node["AI"] = aiNode;
+
+                    File.WriteAllText(path, node.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
+                }
+                catch
+                {
+                    // Çalışma zamanı ayarı zaten bellekte güncellendi
+                }
             }
         }
 
@@ -360,7 +376,99 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
                 return;
             }
 
-            await ExecuteAICallAsync(() => _aiService.SuggestTasksAsync(idea, idea));
+            await ExecuteAICallAsync(async () =>
+            {
+                var res = await _aiService.SuggestTasksAsync(idea, idea);
+                if (res.Success)
+                {
+                    _lastSuggestionText = res.Content;
+                    _btnAddSuggested.Enabled = true;
+                }
+                return res;
+            });
+        }
+
+        private async Task AddSuggestedTasksToProjectAsync()
+        {
+            if (string.IsNullOrWhiteSpace(_lastSuggestionText))
+            {
+                FormStyleHelper.ShowWarning("Önce 'Görev Önerisi Al' butonuna tıklayarak görev önerisi üretin.");
+                return;
+            }
+
+            var projects = (await _projectService.GetAllAsync()).ToList();
+            var targetProject = projects.FirstOrDefault();
+            if (targetProject == null)
+            {
+                FormStyleHelper.ShowWarning("Önce en az bir proje oluşturmalısınız.");
+                return;
+            }
+
+            var lines = _lastSuggestionText.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
+                .Where(l => l.TrimStart().StartsWith("-") || l.TrimStart().StartsWith("•"))
+                .Take(7)
+                .ToList();
+
+            if (lines.Count == 0)
+            {
+                FormStyleHelper.ShowWarning("Eklenebilir madde formatında görev bulunamadı.");
+                return;
+            }
+
+            if (!FormStyleHelper.ShowQuestion(
+                $"{lines.Count} önerilen görev '{targetProject.ProjectName}' projesine eklensin mi?"))
+            {
+                return;
+            }
+
+            SetBusy(true);
+            int added = 0;
+            try
+            {
+                foreach (var raw in lines)
+                {
+                    var clean = raw.TrimStart('-', '•', ' ', '*').Trim();
+                    var priority = clean.Contains("Kritik", StringComparison.OrdinalIgnoreCase) ? ProjectTracker.Core.Enums.Priority.Critical
+                                 : clean.Contains("Yüksek", StringComparison.OrdinalIgnoreCase) ? ProjectTracker.Core.Enums.Priority.High
+                                 : clean.Contains("Düşük", StringComparison.OrdinalIgnoreCase) ? ProjectTracker.Core.Enums.Priority.Low
+                                 : ProjectTracker.Core.Enums.Priority.Medium;
+
+                    var name = clean;
+                    var closeBracket = clean.IndexOf(']');
+                    if (closeBracket >= 0 && closeBracket + 1 < clean.Length)
+                        name = clean[(closeBracket + 1)..].Trim();
+                    var openParen = name.IndexOf("(Tahmini", StringComparison.OrdinalIgnoreCase);
+                    if (openParen > 0)
+                        name = name[..openParen].Trim();
+                    if (name.Length > 180)
+                        name = name[..180];
+                    if (string.IsNullOrWhiteSpace(name))
+                        continue;
+
+                    await _taskService.CreateTaskAsync(new ProjectTracker.Business.DTOs.CreateTaskDto
+                    {
+                        ProjectId = targetProject.ProjectId,
+                        TaskName = name,
+                        Description = "Gemini Yapay Zeka Asistanı tarafından önerildi.",
+                        Priority = priority,
+                        Status = ProjectTracker.Core.Enums.TaskStatus.Pending,
+                        StartDate = DateTime.Today,
+                        DueDate = DateTime.Today.AddDays(7)
+                    });
+                    added++;
+                }
+
+                _btnAddSuggested.Enabled = false;
+                FormStyleHelper.ShowSuccess($"{added} görev '{targetProject.ProjectName}' projesine başarıyla eklendi!");
+            }
+            catch (Exception ex)
+            {
+                FormStyleHelper.ShowError($"Görevler eklenirken hata oluştu: {ex.Message}");
+            }
+            finally
+            {
+                SetBusy(false);
+            }
         }
 
         private async Task ExecuteAICallAsync(Func<Task<ProjectTracker.Business.DTOs.AI.AIResponseDto>> call)
