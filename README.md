@@ -27,7 +27,6 @@ C# Windows Forms · DevExpress · Entity Framework Core 8.0 · ASP.NET Core Web 
 - [UI Tema Sistemi](#ui-tema-sistemi)
 - [Sürüm Notları](#sürüm-notları)
 - [Ek Dokümantasyon](#ek-dokümantasyon)
-- [Geliştirici](#geliştirici)
 - [Lisans](#lisans)
 
 ---
@@ -526,10 +525,10 @@ ProjectTracker/
 │   │   │   └── GitFileChangeRepository.cs
 │   │   │
 │   │   ├── Migrations/                        [EF Core Migrations]
-│   │   │   ├── 20251229_AddTeamManagementSystem.cs
-│   │   │   ├── 20260101_AddAdvancedAnalyticsTables.cs
-│   │   │   ├── 20260102_AddRoleEdit.cs
-│   │   │   ├── 20260103_GitHubIntegration.cs
+│   │   │   ├── AddTeamManagementSystem.cs
+│   │   │   ├── AddAdvancedAnalyticsTables.cs
+│   │   │   ├── AddRoleEdit.cs
+│   │   │   ├── GitHubIntegration.cs
 │   │   │   └── AppDbContextModelSnapshot.cs
 │   │   │
 │   │   └── UnitOfWork.cs                      # Unit of Work implementation
@@ -856,7 +855,7 @@ GET /api/invitations/validate?token=abc123def456
   "teamName": "Development Team",
   "invitedBy": "Mehmet Emin Yılmaz",
   "proposedRole": "Developer",
-  "expiresAt": "2026-01-12T00:00:00",
+  "expiresAt": "<ISO-8601>",
   "email": "user@example.com"
 }
 ```
@@ -872,7 +871,7 @@ Content-Type: application/json
   "teamName": "Development Team",
   "invitedByName": "Mehmet Emin Yılmaz",
   "proposedRole": "Developer",
-  "expiresAt": "2026-01-12T00:00:00"
+  "expiresAt": "<ISO-8601>"
 }
 ```
 
@@ -1069,7 +1068,7 @@ var statusColor = ColorPalette.GetProjectStatusColor(project.Status);
 
 ## Sürüm Notları
 
-### v1.2.0 (8 Ocak 2026) - Final Release
+### v1.2.0 - Final Release
 
 #### Yeni Özellikler
 - 14 servis için kapsamlı unit test kapsamı
@@ -1084,7 +1083,7 @@ var statusColor = ColorPalette.GetProjectStatusColor(project.Status);
 - Ekran görüntüleri güncellendi (24 adet)
 - README kapsamlı şekilde yenilendi
 
-### v1.1.0 (5 Ocak 2026) - Web API & Davet Sistemi
+### v1.1.0 - Web API & Davet Sistemi
 
 #### Yeni Özellikler
 - ASP.NET Core 8.0 Web API - Davet yönetimi için RESTful API
@@ -1100,7 +1099,7 @@ var statusColor = ColorPalette.GetProjectStatusColor(project.Status);
 - `EnsureCreated()` ile otomatik tablo oluşturma
 - Asenkron arka plan bildirim akışı
 
-### v1.0.0 (3 Ocak 2026) - İlk Sürüm
+### v1.0.0 - İlk Sürüm
 
 #### Temel Özellikler
 - Proje, görev ve takım yönetimi
@@ -1145,20 +1144,6 @@ var statusColor = ColorPalette.GetProjectStatusColor(project.Status);
 |-------|----------|
 | [docs/Reports/TEST_DOKUMANI.md](docs/Reports/TEST_DOKUMANI.md) | Unit test dokümantasyonu |
 | [docs/Reports/MALIYET_KESTIRIM.md](docs/Reports/MALIYET_KESTIRIM.md) | Maliyet kestirim raporu |
-
----
-
-## Geliştirici
-
-| Alan | Bilgi |
-|------|-------|
-| **Proje** | YMH 219 Nesne Tabanlı Programlama |
-| **Dönem** | 2024-2025 Güz |
-| **Üniversite** | Fırat Üniversitesi - Teknoloji Fakültesi |
-| **Bölüm** | Yazılım Mühendisliği |
-| **Öğrenci No** | 235541078 |
-| **Geliştirici** | Mehmet Emin Yılmaz |
-| **GitHub** | [@mehmeteminyilmaz](https://github.com/mehmeteminyilmaz) |
 
 ---
 
