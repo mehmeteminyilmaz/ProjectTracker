@@ -31,7 +31,7 @@ namespace ProjectTracker.Data.Repositories
         /// <summary>
         /// Gets a project by ID with related entities loaded
         /// </summary>
-        public override async Task<Core.Entities.Project> GetByIdAsync(int id)
+        public override async Task<Core.Entities.Project?> GetByIdAsync(int id)
         {
             return await _dbSet
                 .Include(p => p.CreatedByUser)

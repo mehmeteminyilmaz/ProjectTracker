@@ -33,7 +33,7 @@ namespace ProjectTracker.Data.Repositories
         /// <summary>
         /// Gets a task by ID with related entities loaded
         /// </summary>
-        public override async Task<Core.Entities.Task> GetByIdAsync(int id)
+        public override async Task<Core.Entities.Task?> GetByIdAsync(int id)
         {
             return await _context.Set<Core.Entities.Task>()
                 .Include(t => t.Project)
