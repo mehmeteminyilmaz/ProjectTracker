@@ -25,6 +25,8 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         private LabelControl _lblQuota = null!;
         private TextEdit _txtApiKey = null!;
         private ComboBoxEdit _cmbModel = null!;
+        private ComboBoxEdit _cmbTargetProject = null!;
+        private List<ProjectTracker.Business.DTOs.ProjectDto> _projects = new();
         private TextEdit _txtPrompt = null!;
         private MemoEdit _memoOutput = null!;
         private SimpleButton _btnAsk = null!;
@@ -46,6 +48,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
 
             BuildUI();
             RefreshQuotaLabel();
+            _ = LoadTargetProjectsAsync();
         }
 
         private void BuildUI()
@@ -93,6 +96,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             {
                 Location = new Point(0, 92),
                 Size = new Size(1120, 64),
+                Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
                 BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
             };
             pnlConfig.Appearance.BackColor = ColorPalette.BackgroundSlateDark;
@@ -166,6 +170,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             {
                 Location = new Point(0, 170),
                 Size = new Size(1120, 108),
+                Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
                 BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
             };
             pnlPrompt.Appearance.BackColor = ColorPalette.BackgroundSlateDark;
@@ -201,16 +206,34 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             _btnSuggest.Click += async (s, e) => await RunTaskSuggestionAsync();
             pnlPrompt.Controls.Add(_btnSuggest);
 
-            _btnAddSuggested = CreateButton("➕ Önerileri Projeye Ekle", new Point(442, 60), new Size(210, 34), ColorPalette.AccentBlueGlow);
-            _btnAddSuggested.ToolTip = "Gemini'nin önerdiği alt görevleri ilk aktif projeye gerçek görev olarak kaydeder";
+            _btnAddSuggested = CreateButton("➕ Önerileri Projeye Ekle", new Point(442, 60), new Size(200, 34), ColorPalette.AccentBlueGlow);
+            _btnAddSuggested.ToolTip = "Gemini'nin önerdiği alt görevleri seçilen projeye gerçek görev olarak kaydeder";
             _btnAddSuggested.Enabled = false;
             _btnAddSuggested.Click += async (s, e) => await AddSuggestedTasksToProjectAsync();
             pnlPrompt.Controls.Add(_btnAddSuggested);
 
+            var lblTarget = new LabelControl
+            {
+                Text = "Hedef:",
+                Location = new Point(656, 69),
+                ForeColor = ColorPalette.TextSecondary
+            };
+            pnlPrompt.Controls.Add(lblTarget);
+
+            _cmbTargetProject = new ComboBoxEdit
+            {
+                Location = new Point(700, 64),
+                Size = new Size(235, 26)
+            };
+            _cmbTargetProject.Properties.NullText = "Hedef proje seçin...";
+            _cmbTargetProject.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            FormStyleHelper.ApplyComboBoxStyle(_cmbTargetProject);
+            pnlPrompt.Controls.Add(_cmbTargetProject);
+
             var lblTip = new LabelControl
             {
-                Text = "💡 Aynı sorular önbellekten yanıtlanır.",
-                Location = new Point(668, 69),
+                Text = "💡 Önbellek aktif.",
+                Location = new Point(950, 69),
                 ForeColor = ColorPalette.TextTertiary
             };
             pnlPrompt.Controls.Add(lblTip);
@@ -220,6 +243,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             {
                 Location = new Point(0, 294),
                 Size = new Size(1120, 370),
+                Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
                 Properties = { ReadOnly = true }
             };
             _memoOutput.Properties.Appearance.Font = new Font("Segoe UI", 10F);
@@ -388,6 +412,27 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             });
         }
 
+        private async Task LoadTargetProjectsAsync()
+        {
+            try
+            {
+                _projects = (await _projectService.GetAllAsync()).ToList();
+                _cmbTargetProject.Properties.Items.Clear();
+                foreach (var p in _projects)
+                {
+                    _cmbTargetProject.Properties.Items.Add(p.ProjectName);
+                }
+                if (_projects.Count > 0)
+                {
+                    _cmbTargetProject.SelectedIndex = 0;
+                }
+            }
+            catch
+            {
+                // Proje listesi yüklenemezse kullanıcıya ekleme anında uyarı verilir
+            }
+        }
+
         private async Task AddSuggestedTasksToProjectAsync()
         {
             if (string.IsNullOrWhiteSpace(_lastSuggestionText))
@@ -396,8 +441,15 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
                 return;
             }
 
-            var projects = (await _projectService.GetAllAsync()).ToList();
-            var targetProject = projects.FirstOrDefault();
+            if (_projects.Count == 0)
+            {
+                _projects = (await _projectService.GetAllAsync()).ToList();
+            }
+
+            var selectedIndex = _cmbTargetProject.SelectedIndex;
+            var targetProject = (selectedIndex >= 0 && selectedIndex < _projects.Count)
+                ? _projects[selectedIndex]
+                : _projects.FirstOrDefault();
             if (targetProject == null)
             {
                 FormStyleHelper.ShowWarning("Önce en az bir proje oluşturmalısınız.");
