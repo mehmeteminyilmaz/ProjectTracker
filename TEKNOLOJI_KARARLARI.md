@@ -2,11 +2,9 @@
 
 Bu dokümanda ProjectTracker projesi için alınan teknoloji kararları ve proje detayları belirtilmiştir.
 
-**Son Güncelleme:** 5 Ocak 2026
-
 ---
 
-## 📋 İÇİNDEKİLER
+## İÇİNDEKİLER
 
 1. [Teknoloji Stack](#-teknoloji-stack)
 2. [Mimari Yaklaşım](#-mimari-yaklaşım)
@@ -27,7 +25,7 @@ Bu dokümanda ProjectTracker projesi için alınan teknoloji kararları ve proje
 
 ---
 
-## 🛠️ TEKNOLOJİ STACK
+## TEKNOLOJİ STACK
 
 ### Framework & Runtime
 
@@ -79,7 +77,7 @@ Bu dokümanda ProjectTracker projesi için alınan teknoloji kararları ve proje
 
 ---
 
-## 🌐 WEB API
+## WEB API
 
 ### Genel Bilgiler
 
@@ -88,7 +86,7 @@ Bu dokümanda ProjectTracker projesi için alınan teknoloji kararları ve proje
 | **Proje** | ProjectTracker.API |
 | **Framework** | ASP.NET Core 8.0 Minimal API |
 | **Hosting** | Plesk (Windows Server + IIS) |
-| **URL** | https://mehmeteminyilmaz.com/api |
+| **URL** | http://localhost:5000/api |
 | **Veritabanı** | SQL Server (Plesk) - Sadece Invitations tablosu |
 
 ### Neden Minimal API?
@@ -188,7 +186,7 @@ using (var scope = app.Services.CreateScope())
 
 ---
 
-## 📧 E-POSTA SİSTEMİ
+## E-POSTA SİSTEMİ
 
 ### Gmail SMTP Yapılandırması
 
@@ -238,7 +236,7 @@ public class EmailService
         var inviteUrl = $"{_invitationBaseUrl}?token={invitationToken}";
         
         var body = $@"
-        <h2>🎉 Takıma Davet Edildiniz!</h2>
+        <h2> Takıma Davet Edildiniz!</h2>
         <p><strong>{invitedByName}</strong> sizi <strong>{teamName}</strong> takımına davet etti.</p>
         <p>Atanan Rol: <strong>{proposedRole}</strong></p>
         <a href='{inviteUrl}'>Daveti Kabul Et</a>
@@ -286,7 +284,7 @@ public class RemoteInvitationService
 
 ---
 
-## 🌍 WEB SİTESİ (GitHub Pages)
+## WEB SİTESİ (GitHub Pages)
 
 ### Hosting Bilgileri
 
@@ -346,7 +344,7 @@ const response = await fetch(`${API_BASE_URL}/api/invitations/accept`, {
 
 ---
 
-## 🏗️ MİMARİ YAKLAŞIM
+## MİMARİ YAKLAŞIM
 
 ### Katmanlı Mimari (4 Katman)
 
@@ -405,7 +403,7 @@ UI → Business → Data → Core
 
 ---
 
-## 📁 PROJE YAPISI
+## PROJE YAPISI
 
 ```
 ProjectTracker/
@@ -554,7 +552,7 @@ ProjectTracker/
 
 ---
 
-## 🗄️ VERİTABANI YAPISI
+## VERİTABANI YAPISI
 
 ### Veritabanı Bilgileri
 
@@ -624,7 +622,7 @@ ProjectTracker/
 
 ---
 
-## 👥 KULLANICI ROLLERİ
+## KULLANICI ROLLERİ
 
 ### Rol Tanımları
 
@@ -639,17 +637,17 @@ ProjectTracker/
 
 | Özellik | Admin | ProjectManager | Developer | Pending |
 |---------|-------|----------------|-----------|---------|
-| Kullanıcı Yönetimi | ✅ | ❌ | ❌ | ❌ |
-| Tüm Projeleri Görme | ✅ | ❌ | ❌ | ❌ |
-| Proje Oluşturma | ✅ | ✅ | ❌ | ❌ |
-| Proje Düzenleme | ✅ | ✅ (kendi) | ❌ | ❌ |
-| Proje Silme | ✅ | ✅ (kendi) | ❌ | ❌ |
-| Görev Oluşturma | ✅ | ✅ | ❌ | ❌ |
-| Görev Güncelleme | ✅ | ✅ | ✅ (atanan) | ❌ |
-| Takım Oluşturma | ✅ | ✅ | ❌ | ❌ |
-| Takım Üyesi Ekleme | ✅ | ✅ (kendi takımı) | ❌ | ❌ |
-| Raporları Görme | ✅ | ✅ | ✅ (kendi) | ❌ |
-| Dashboard | ✅ | ✅ | ✅ | ❌ |
+| Kullanıcı Yönetimi | Evet | Hayır | Hayır | Hayır |
+| Tüm Projeleri Görme | Evet | Hayır | Hayır | Hayır |
+| Proje Oluşturma | Evet | Evet | Hayır | Hayır |
+| Proje Düzenleme | Evet | Evet (kendi) | Hayır | Hayır |
+| Proje Silme | Evet | Evet (kendi) | Hayır | Hayır |
+| Görev Oluşturma | Evet | Evet | Hayır | Hayır |
+| Görev Güncelleme | Evet | Evet | Evet (atanan) | Hayır |
+| Takım Oluşturma | Evet | Evet | Hayır | Hayır |
+| Takım Üyesi Ekleme | Evet | Evet (kendi takımı) | Hayır | Hayır |
+| Raporları Görme | Evet | Evet | Evet (kendi) | Hayır |
+| Dashboard | Evet | Evet | Evet | Hayır |
 
 ### Pending Rol Akışı
 
@@ -659,7 +657,7 @@ Kayıt → Pending Rol Atanır → FrmPendingWaitlist Gösterilir → Admin Onay
 
 ---
 
-## 🧠 AKILLI ALGORİTMALAR (Akademik Gereksinim)
+## AKILLI ALGORİTMALAR (Akademik Gereksinim)
 
 ### 1. Ağırlıklı Risk Skoru Hesaplama
 
@@ -676,9 +674,9 @@ RiskSkoru = (GörevSayısı × 0.3) +
 **Sonuç Değerlendirmesi:**
 | Skor Aralığı | Risk Seviyesi | Renk |
 |--------------|---------------|------|
-| 0-40 | Düşük Risk | 🟢 Yeşil |
-| 41-70 | Orta Risk | 🟡 Sarı |
-| 71-100 | Yüksek Risk | 🔴 Kırmızı |
+| 0-40 | Düşük Risk |  Yeşil |
+| 41-70 | Orta Risk |  Sarı |
+| 71-100 | Yüksek Risk |  Kırmızı |
 
 **Risk Faktörleri:**
 - Görev sayısı çok → Risk artar
@@ -729,7 +727,7 @@ TaskIDEşleşmesi: 0.0 (ID eşleşmedi)
 AnahtarKelimeEşleşmesi: 0.67 ("login", "bug", "fix" kelimelerinden 2'si eşleşti)
 TaskAdıBenzerliği: 0.45 (Levenshtein distance)
 
-Toplam Skor: (0.45 × 0.4) + (0.67 × 0.3) + (0.0 × 0.3) = 0.38 ✅ Eşleşme!
+Toplam Skor: (0.45 × 0.4) + (0.67 × 0.3) + (0.0 × 0.3) = 0.38 [Tamamlandı] Eşleşme!
 ```
 
 ### 4. Akıllı Öneri Sistemi (Planlanan)
@@ -744,7 +742,7 @@ Toplam Skor: (0.45 × 0.4) + (0.67 × 0.3) + (0.0 × 0.3) = 0.38 ✅ Eşleşme!
 
 ---
 
-## 📦 NUGET PAKETLERİ
+## NUGET PAKETLERİ
 
 ### Core Projesi
 ```xml
@@ -794,7 +792,7 @@ Toplam Skor: (0.45 × 0.4) + (0.67 × 0.3) + (0.0 × 0.3) = 0.38 ✅ Eşleşme!
 
 ---
 
-## 🎨 UI STANDARTLARI
+## UI STANDARTLARI
 
 ### Modern Slate Blue Theme
 
@@ -882,7 +880,7 @@ if (FormStyleHelper.ShowQuestion("Are you sure you want to delete?"))
 
 ---
 
-## 🔐 GÜVENLİK
+## GÜVENLİK
 
 ### Güvenlik Önlemleri
 
@@ -918,7 +916,7 @@ var isAdmin = SessionManager.Instance.IsAdmin;
 
 ---
 
-## 🧪 TEST STRATEJİSİ
+## TEST STRATEJİSİ
 
 ### Unit Test Kapsamı
 
@@ -954,31 +952,31 @@ var isAdmin = SessionManager.Instance.IsAdmin;
 
 ---
 
-## 📅 GELİŞTİRME TAKVİMİ
+## GELİŞTİRME TAKVİMİ
 
 ### Tamamlanan Phase'ler
 
 | Phase | Süre | Durum | Detay |
 |-------|------|-------|-------|
-| Phase 1 | 2 gün | ✅ | Login & Auth (FrmLogin, FrmRegister, Session) |
-| Phase 2 | 2 gün | ✅ | Dashboard Layout (FrmDashboard, Sidebar, Top bar) |
-| Phase 3 | 3 gün | ✅ | Projects Content (CRUD, Filters, Team seçimi) |
-| Phase 4 | 3 gün | ✅ | Tasks Content (Grid & Kanban, Drag-drop, Proje filtresi) |
-| Phase 5 | 3 gün | ✅ | Team Management (Teams, Members, Invitations) |
-| Phase 6 | 3 gün | ✅ | Reports & Analytics (Charts, PDF/Excel export) |
-| Phase 6.5 | 1 gün | ✅ | Rol Sistemi (Pending rol, FrmPendingWaitlist) |
-| Phase 6.6 | 1 gün | ✅ | Audit Log (AuditLogService, aktivite takibi) |
-| Phase 6.7 | 1 gün | ✅ | UI İyileştirmeleri (FrmMessage, ColorPalette) |
-| Phase 7 | 2 gün | ✅ | GitHub Entegrasyonu (Repository bağlama, commit analizi, task eşleştirme) |
+| Phase 1 | 2 gün | Evet | Login & Auth (FrmLogin, FrmRegister, Session) |
+| Phase 2 | 2 gün | Evet | Dashboard Layout (FrmDashboard, Sidebar, Top bar) |
+| Phase 3 | 3 gün | Evet | Projects Content (CRUD, Filters, Team seçimi) |
+| Phase 4 | 3 gün | Evet | Tasks Content (Grid & Kanban, Drag-drop, Proje filtresi) |
+| Phase 5 | 3 gün | Evet | Team Management (Teams, Members, Invitations) |
+| Phase 6 | 3 gün | Evet | Reports & Analytics (Charts, PDF/Excel export) |
+| Phase 6.5 | 1 gün | Evet | Rol Sistemi (Pending rol, FrmPendingWaitlist) |
+| Phase 6.6 | 1 gün | Evet | Audit Log (AuditLogService, aktivite takibi) |
+| Phase 6.7 | 1 gün | Evet | UI İyileştirmeleri (FrmMessage, ColorPalette) |
+| Phase 7 | 2 gün | Evet | GitHub Entegrasyonu (Repository bağlama, commit analizi, task eşleştirme) |
 
 ### Devam Eden Phase'ler
 
 | Phase | Tahmini Süre | Durum | Kapsam |
 |-------|--------------|-------|--------|
-| Phase 8 | 2 gün | 🔄 | Gantt Chart (CPM algoritması, kritik yol, timeline) |
-| Phase 9 | 2 gün | 🔄 | Settings & Notifications (Ayarlar, bildirim sistemi) |
-| Phase 10 | 2 gün | 🔄 | Testing & Refinement (Unit tests, bug fixes) |
-| Phase 11 | 2 gün | 🔄 | Documentation (UML diyagramları, raporlar) |
+| Phase 8 | 2 gün | Devam Ediyor | Gantt Chart (CPM algoritması, kritik yol, timeline) |
+| Phase 9 | 2 gün | Devam Ediyor | Settings & Notifications (Ayarlar, bildirim sistemi) |
+| Phase 10 | 2 gün | Devam Ediyor | Testing & Refinement (Unit tests, bug fixes) |
+| Phase 11 | 2 gün | Devam Ediyor | Documentation (UML diyagramları, raporlar) |
 
 ### Genel Zaman Çizelgesi
 
@@ -999,31 +997,31 @@ Hafta 2: Özellikler ve Tamamlama
 
 ---
 
-## 📚 DOKÜMANTASYON GEREKSİNİMLERİ
+## DOKÜMANTASYON GEREKSİNİMLERİ
 
 ### Ara Rapor (Hafta 1 Sonu)
 
 | # | İçerik | Durum |
 |---|--------|-------|
-| 1 | Proje tanıtımı ve amaç | ✅ |
-| 2 | Use Case Diagram | 🔄 |
-| 3 | Class Diagram (temel) | 🔄 |
-| 4 | ER Diagram | 🔄 |
-| 5 | İlk ekran görüntüleri | ✅ |
-| 6 | Geliştirme süreci | ✅ |
+| 1 | Proje tanıtımı ve amaç | Evet |
+| 2 | Use Case Diagram | Devam Ediyor |
+| 3 | Class Diagram (temel) | Devam Ediyor |
+| 4 | ER Diagram | Devam Ediyor |
+| 5 | İlk ekran görüntüleri | Evet |
+| 6 | Geliştirme süreci | Evet |
 
 ### Final Rapor (Hafta 2 Sonu)
 
 | # | İçerik | Durum |
 |---|--------|-------|
-| 1 | Tüm UML diyagramları (Use Case, Class, Activity, Sequence) | 🔄 |
-| 2 | Modül açıklamaları | 🔄 |
-| 3 | Tüm form ekran görüntüleri | 🔄 |
-| 4 | Algoritma açıklamaları (Risk + CPM) | ✅ |
-| 5 | Test sonuçları | 🔄 |
-| 6 | Kurulum kılavuzu | ✅ |
-| 7 | Kullanım kılavuzu | 🔄 |
-| 8 | Kaynak kodlar (GitHub linki) | ✅ |
+| 1 | Tüm UML diyagramları (Use Case, Class, Activity, Sequence) | Devam Ediyor |
+| 2 | Modül açıklamaları | Devam Ediyor |
+| 3 | Tüm form ekran görüntüleri | Devam Ediyor |
+| 4 | Algoritma açıklamaları (Risk + CPM) | Evet |
+| 5 | Test sonuçları | Devam Ediyor |
+| 6 | Kurulum kılavuzu | Evet |
+| 7 | Kullanım kılavuzu | Devam Ediyor |
+| 8 | Kaynak kodlar (GitHub linki) | Evet |
 
 ### Proje Dökümanları
 
@@ -1036,7 +1034,7 @@ Hafta 2: Özellikler ve Tamamlama
 
 ---
 
-## 🚀 KURULUM GEREKSİNİMLERİ
+## KURULUM GEREKSİNİMLERİ
 
 ### Geliştirme Ortamı
 
@@ -1102,7 +1100,7 @@ Hafta 2: Özellikler ve Tamamlama
 
 ---
 
-## 🎓 AKADEMİK DEĞER
+## AKADEMİK DEĞER
 
 ### OOP Prensipleri
 
@@ -1145,6 +1143,5 @@ Hafta 2: Özellikler ve Tamamlama
 
 ---
 
-**📌 Güncel Durum:** Phase 7 (GitHub Entegrasyonu) tamamlandı  
-**📈 İlerleme:** ~75%  
-**📅 Son Güncelleme:** 3 Ocak 2026
+** Güncel Durum:** Phase 7 (GitHub Entegrasyonu) tamamlandı  
+** İlerleme:** ~75%  

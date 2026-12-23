@@ -86,24 +86,24 @@ Bu projenin temel amaçları:
 ### 1.3 Projenin Kapsamı
 
 **Kapsam İçi:**
-- ✅ Kullanıcı kimlik doğrulama ve yetkilendirme (4 rol: Admin, ProjectManager, Developer, Pending)
-- ✅ Proje CRUD işlemleri ve takibi
-- ✅ Görev yönetimi (Grid + Kanban görünümü)
-- ✅ Takım ve üye yönetimi
-- ✅ E-posta davet sistemi (Gmail SMTP)
-- ✅ Web üzerinden davet kabul (GitHub Pages)
-- ✅ GitHub repository entegrasyonu
-- ✅ Raporlama ve analytics
-- ✅ Risk hesaplama algoritması
-- ✅ Audit log sistemi
-- ✅ PDF/Excel rapor export
+- Kullanıcı kimlik doğrulama ve yetkilendirme (4 rol: Admin, ProjectManager, Developer, Pending)
+- Proje CRUD işlemleri ve takibi
+- Görev yönetimi (Grid + Kanban görünümü)
+- Takım ve üye yönetimi
+- E-posta davet sistemi (Gmail SMTP)
+- Web üzerinden davet kabul (GitHub Pages)
+- GitHub repository entegrasyonu
+- Raporlama ve analytics
+- Risk hesaplama algoritması
+- Audit log sistemi
+- PDF/Excel rapor export
 
 **Kapsam Dışı:**
-- ❌ Mobil uygulama
-- ❌ Real-time collaboration (SignalR)
-- ❌ Dosya yükleme/paylaşım
-- ❌ Takvim entegrasyonu
-- ❌ Çoklu dil desteği
+- Mobil uygulama
+- Real-time collaboration (SignalR)
+- Dosya yükleme/paylaşım
+- Takvim entegrasyonu
+- Çoklu dil desteği
 
 ### 1.4 Kullanılacak Teknolojiler
 
@@ -222,59 +222,59 @@ Hafta 13-14: Test ve Dokümantasyon
 **Kullanıcı Yönetimi:**
 | ID | İhtiyaç | Öncelik | Durum |
 |----|---------|---------|-------|
-| FR-01 | Kullanıcı kayıt olabilmeli | Yüksek | ✅ |
-| FR-02 | Kullanıcı giriş yapabilmeli | Yüksek | ✅ |
-| FR-03 | Admin kullanıcıları onaylayabilmeli | Yüksek | ✅ |
-| FR-04 | Kullanıcı profil güncelleyebilmeli | Orta | ✅ |
-| FR-05 | Şifre BCrypt ile hashlenebilmeli | Yüksek | ✅ |
+| FR-01 | Kullanıcı kayıt olabilmeli | Yüksek | Evet |
+| FR-02 | Kullanıcı giriş yapabilmeli | Yüksek | Evet |
+| FR-03 | Admin kullanıcıları onaylayabilmeli | Yüksek | Evet |
+| FR-04 | Kullanıcı profil güncelleyebilmeli | Orta | Evet |
+| FR-05 | Şifre BCrypt ile hashlenebilmeli | Yüksek | Evet |
 
 **Proje Yönetimi:**
 | ID | İhtiyaç | Öncelik | Durum |
 |----|---------|---------|-------|
-| FR-06 | Proje oluşturulabilmeli | Yüksek | ✅ |
-| FR-07 | Proje güncellenebilmeli | Yüksek | ✅ |
-| FR-08 | Proje silinebilmeli | Orta | ✅ |
-| FR-09 | Proje takıma atanabilmeli | Yüksek | ✅ |
-| FR-10 | Proje GitHub'a bağlanabilmeli | Orta | ✅ |
-| FR-11 | Risk skoru hesaplanabilmeli | Orta | ✅ |
+| FR-06 | Proje oluşturulabilmeli | Yüksek | Evet |
+| FR-07 | Proje güncellenebilmeli | Yüksek | Evet |
+| FR-08 | Proje silinebilmeli | Orta | Evet |
+| FR-09 | Proje takıma atanabilmeli | Yüksek | Evet |
+| FR-10 | Proje GitHub'a bağlanabilmeli | Orta | Evet |
+| FR-11 | Risk skoru hesaplanabilmeli | Orta | Evet |
 
 **Görev Yönetimi:**
 | ID | İhtiyaç | Öncelik | Durum |
 |----|---------|---------|-------|
-| FR-12 | Görev oluşturulabilmeli | Yüksek | ✅ |
-| FR-13 | Görev kullanıcıya atanabilmeli | Yüksek | ✅ |
-| FR-14 | Görev durumu değiştirilebilmeli | Yüksek | ✅ |
-| FR-15 | Kanban board görünümü olmalı | Orta | ✅ |
-| FR-16 | Görev atandığında e-posta gitmeli | Orta | ✅ |
+| FR-12 | Görev oluşturulabilmeli | Yüksek | Evet |
+| FR-13 | Görev kullanıcıya atanabilmeli | Yüksek | Evet |
+| FR-14 | Görev durumu değiştirilebilmeli | Yüksek | Evet |
+| FR-15 | Kanban board görünümü olmalı | Orta | Evet |
+| FR-16 | Görev atandığında e-posta gitmeli | Orta | Evet |
 
 **Takım Yönetimi:**
 | ID | İhtiyaç | Öncelik | Durum |
 |----|---------|---------|-------|
-| FR-17 | Takım oluşturulabilmeli | Yüksek | ✅ |
-| FR-18 | Takıma üye eklenebilmeli | Yüksek | ✅ |
-| FR-19 | E-posta ile davet gönderilebilmeli | Orta | ✅ |
-| FR-20 | Davet web üzerinden kabul edilebilmeli | Orta | ✅ |
+| FR-17 | Takım oluşturulabilmeli | Yüksek | Evet |
+| FR-18 | Takıma üye eklenebilmeli | Yüksek | Evet |
+| FR-19 | E-posta ile davet gönderilebilmeli | Orta | Evet |
+| FR-20 | Davet web üzerinden kabul edilebilmeli | Orta | Evet |
 
 **Raporlama:**
 | ID | İhtiyaç | Öncelik | Durum |
 |----|---------|---------|-------|
-| FR-21 | Proje bazlı rapor alınabilmeli | Orta | ✅ |
-| FR-22 | PDF/Excel export yapılabilmeli | Orta | ✅ |
-| FR-23 | Audit log tutulabilmeli | Orta | ✅ |
+| FR-21 | Proje bazlı rapor alınabilmeli | Orta | Evet |
+| FR-22 | PDF/Excel export yapılabilmeli | Orta | Evet |
+| FR-23 | Audit log tutulabilmeli | Orta | Evet |
 
 ### 2.4 İşlevsel Olmayan İhtiyaçlar (İlave Özellikler)
 
 | ID | Kategori | İhtiyaç | Durum |
 |----|----------|---------|-------|
-| NFR-01 | Performans | Sayfa yüklenme < 2 saniye | ✅ |
-| NFR-02 | Güvenlik | Şifreler BCrypt ile hashlenecek | ✅ |
-| NFR-03 | Güvenlik | GitHub token'ları şifrelenecek | ✅ |
-| NFR-04 | Kullanılabilirlik | DevExpress ile modern UI | ✅ |
-| NFR-05 | Bakım | Katmanlı mimari kullanılacak | ✅ |
-| NFR-06 | Ölçeklenebilirlik | Generic repository pattern | ✅ |
-| NFR-07 | Güvenilirlik | Audit log tutulacak | ✅ |
-| NFR-08 | Entegrasyon | GitHub API rate limiting yönetimi | ✅ |
-| NFR-09 | Erişilebilirlik | WCAG 2.1 uyumlu UI | ✅ |
+| NFR-01 | Performans | Sayfa yüklenme < 2 saniye | Evet |
+| NFR-02 | Güvenlik | Şifreler BCrypt ile hashlenecek | Evet |
+| NFR-03 | Güvenlik | GitHub token'ları şifrelenecek | Evet |
+| NFR-04 | Kullanılabilirlik | DevExpress ile modern UI | Evet |
+| NFR-05 | Bakım | Katmanlı mimari kullanılacak | Evet |
+| NFR-06 | Ölçeklenebilirlik | Generic repository pattern | Evet |
+| NFR-07 | Güvenilirlik | Audit log tutulacak | Evet |
+| NFR-08 | Entegrasyon | GitHub API rate limiting yönetimi | Evet |
+| NFR-09 | Erişilebilirlik | WCAG 2.1 uyumlu UI | Evet |
 
 ### 2.5 UML Diyagramları
 
@@ -578,10 +578,10 @@ Sistem EPPlus kütüphanesi ile Excel export yapmaktadır:
 
 | Modül | Planlanan | Durum | Açıklama |
 |-------|-----------|-------|----------|
-| Real-time Bildirimler | SignalR entegrasyonu | ❌ | Zaman kısıtı nedeniyle ertelendi |
-| Dosya Yükleme | Proje dosyaları | ❌ | Kapsam dışı bırakıldı |
-| Takvim Entegrasyonu | Görev takvimi | ❌ | Gelecek sürüm için planlandı |
-| Çoklu Dil Desteği | i18n | ❌ | Gelecek sürüm için planlandı |
+| Real-time Bildirimler | SignalR entegrasyonu | Hayır | Zaman kısıtı nedeniyle ertelendi |
+| Dosya Yükleme | Proje dosyaları | Hayır | Kapsam dışı bırakıldı |
+| Takvim Entegrasyonu | Görev takvimi | Hayır | Gelecek sürüm için planlandı |
+| Çoklu Dil Desteği | i18n | Hayır | Gelecek sürüm için planlandı |
 
 ### 4.2 Projeye Eklenmesi İçeriği Zenginleştirecek Modüller
 
@@ -651,21 +651,21 @@ Sistem EPPlus kütüphanesi ile Excel export yapmaktadır:
 ### 6.1 Projenin Genel Değerlendirmesi
 
 **Artıları:**
-- ✅ 5 katmanlı enterprise mimari başarıyla uygulandı
-- ✅ SOLID prensipleri ve design pattern'ler kullanıldı
-- ✅ GitHub API ve SMTP entegrasyonları çalışır durumda
-- ✅ DevExpress ile profesyonel arayüz tasarlandı
-- ✅ BCrypt şifreleme, token şifreleme ile güvenlik sağlandı
-- ✅ Dual-Database mimarisi (Local + Remote) çalışıyor
-- ✅ 177 unit test ile %100 test coverage
-- ✅ Kanban board ile modern görev yönetimi
-- ✅ Akıllı algoritmalar (Risk hesaplama, Commit-Task eşleştirme)
+- 5 katmanlı enterprise mimari başarıyla uygulandı
+- SOLID prensipleri ve design pattern'ler kullanıldı
+- GitHub API ve SMTP entegrasyonları çalışır durumda
+- DevExpress ile profesyonel arayüz tasarlandı
+- BCrypt şifreleme, token şifreleme ile güvenlik sağlandı
+- Dual-Database mimarisi (Local + Remote) çalışıyor
+- 177 unit test ile %100 test coverage
+- Kanban board ile modern görev yönetimi
+- Akıllı algoritmalar (Risk hesaplama, Commit-Task eşleştirme)
 
 **Eksileri:**
-- ❌ Real-time bildirimler henüz eklenmedi
-- ❌ Mobil uygulama yok
-- ❌ Dosya yükleme özelliği yok
-- ❌ Çoklu dil desteği yok
+- Real-time bildirimler henüz eklenmedi
+- Mobil uygulama yok
+- Dosya yükleme özelliği yok
+- Çoklu dil desteği yok
 
 **Tercih Edilme Sebebi:**
 - Gerçek dünya problemi çözümü
@@ -722,8 +722,8 @@ Bu proje süresince öğrenilen konular:
 
 ### 7.3 GitHub Linkleri
 1. Proje Repository: https://github.com/mehmeteminyilmaz/ProjectTracker
-2. Web Sitesi: https://pt.mehmeteminyilmaz.com
-3. API: https://mehmeteminyilmaz.com/api
+2. Web Sitesi: Yerel / Kurumsal Ortam
+3. API: http://localhost:5000/api
 
 ### 7.4 Eğitim Videoları
 1. .NET 8 Tutorial Series - Microsoft Learn
@@ -732,7 +732,6 @@ Bu proje süresince öğrenilen konular:
 
 ---
 
-**Rapor Tarihi:** 6 Ocak 2026  
 **Versiyon:** 1.0  
 **Proje:** Project Tracker - Akıllı Proje Yönetim Sistemi  
 **Öğrenci:** 235541078 - Mehmet Emin YILMAZ

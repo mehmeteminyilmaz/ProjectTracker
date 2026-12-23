@@ -1,21 +1,20 @@
-# 📋 Project Tracker - Proje Dokümantasyonu Roadmap
+# Project Tracker - Proje Dokümantasyonu Roadmap
 
 ## FIRAT ÜNİVERSİTESİ - YMH219 Nesne Tabanlı Programlama
 ### Proje Dokümantasyonu Hazırlama Planı
 
 ---
 
-## 📌 Genel Bakış
+## Genel Bakış
 
 Bu roadmap, YMH219 dersi için gerekli olan proje dokümantasyonunun adım adım hazırlanması için oluşturulmuştur.
 
 **Proje:** Project Tracker - Akıllı Proje Yönetim Sistemi  
 **Öğrenci:** 235541078 - Mehmet Emin YILMAZ  
-**Tarih:** Ocak 2026
 
 ---
 
-## 🏗️ Proje Mimarisi Özeti
+## Proje Mimarisi Özeti
 
 ### Katmanlı Mimari (5 Proje)
 
@@ -61,30 +60,30 @@ ProjectTracker.sln
 
 ---
 
-## 📁 Hedef Klasör Yapısı
+## Hedef Klasör Yapısı
 
 ```
 docs/
 ├── Reports/
-│   ├── FINAL_RAPOR.md                  # ✅ Ana dokümantasyon
-│   └── MALIYET_KESTIRIM.md             # ✅ İşlev nokta analizi
+│   ├── FINAL_RAPOR.md                  # [Tamamlandı] Ana dokümantasyon
+│   └── MALIYET_KESTIRIM.md             # [Tamamlandı] İşlev nokta analizi
 │
-├── Screenshots/                         # ✅ Mevcut (24 ekran görüntüsü)
+├── Screenshots/                         # [Tamamlandı] Mevcut (24 ekran görüntüsü)
 │
 └── UML/
-    ├── UseCase_Diagram.md              # ✅ Kullanım senaryoları
-    ├── Class_Diagram.md                # ✅ Sınıf diyagramı (Entity'ler)
-    ├── Activity_Diagram.md             # ✅ İş akışları
-    ├── Sequence_Diagram.md             # ✅ Sıralı etkileşimler
-    └── ER_Diagram.md                   # ✅ Veritabanı şeması
+    ├── UseCase_Diagram.md              # [Tamamlandı] Kullanım senaryoları
+    ├── Class_Diagram.md                # [Tamamlandı] Sınıf diyagramı (Entity'ler)
+    ├── Activity_Diagram.md             # [Tamamlandı] İş akışları
+    ├── Sequence_Diagram.md             # [Tamamlandı] Sıralı etkileşimler
+    └── ER_Diagram.md                   # [Tamamlandı] Veritabanı şeması
 ```
 
 ---
 
-## 🗓️ AŞAMA 1: UML Diyagramları ✅ TAMAMLANDI
-**Öncelik:** Kritik | **Tahmini Süre:** 2-3 saat | **Durum:** ✅ Tamamlandı
+## AŞAMA 1: UML Diyagramları [Tamamlandı] TAMAMLANDI
+**Öncelik:** Kritik | **Tahmini Süre:** 2-3 saat | **Durum:** Evet Tamamlandı
 
-### 1.1 Use Case Diyagramı ✅
+### 1.1 Use Case Diyagramı [Tamamlandı]
 **Dosya:** `docs/UML/UseCase_Diagram.md`
 
 İçerik:
@@ -96,7 +95,7 @@ docs/
 - Raporlama Use Case'leri
 - GitHub Entegrasyonu Use Case'leri
 
-### 1.2 Class Diyagramı ✅
+### 1.2 Class Diyagramı [Tamamlandı]
 **Dosya:** `docs/UML/Class_Diagram.md`
 
 Entity Sınıfları (18 adet):
@@ -125,7 +124,7 @@ Enum Tanımları (7 adet):
 - ProjectStatus, TaskStatus, Priority, TeamRole
 - InvitationStatus, NotificationType, ActivityType
 
-### 1.3 Activity Diyagramı ✅
+### 1.3 Activity Diyagramı [Tamamlandı]
 **Dosya:** `docs/UML/Activity_Diagram.md`
 
 İş Akışları (10 adet):
@@ -139,7 +138,7 @@ Enum Tanımları (7 adet):
 - GitHub Repo Bağlama Akışı
 - Risk Hesaplama Akışı
 
-### 1.4 Sequence Diyagramı ✅
+### 1.4 Sequence Diyagramı [Tamamlandı]
 **Dosya:** `docs/UML/Sequence_Diagram.md`
 
 Senaryolar (7 adet):
@@ -151,7 +150,7 @@ Senaryolar (7 adet):
 - GitHub Sync İşlemi
 - Görev Durumu Değiştirme
 
-### 1.5 ER Diyagramı ✅
+### 1.5 ER Diyagramı [Tamamlandı]
 **Dosya:** `docs/UML/ER_Diagram.md`
 
 Tablolar ve İlişkiler:
@@ -163,8 +162,8 @@ Tablolar ve İlişkiler:
 
 ---
 
-## 🗓️ AŞAMA 2: Maliyet Kestirim Dokümanı ✅ TAMAMLANDI
-**Öncelik:** Yüksek | **Tahmini Süre:** 30 dakika | **Durum:** ✅ Tamamlandı
+## AŞAMA 2: Maliyet Kestirim Dokümanı [Tamamlandı] TAMAMLANDI
+**Öncelik:** Yüksek | **Tahmini Süre:** 30 dakika | **Durum:** Evet Tamamlandı
 
 **Dosya:** `docs/Reports/MALIYET_KESTIRIM.md`
 
@@ -188,18 +187,18 @@ Tablolar ve İlişkiler:
 
 ---
 
-## 🗓️ AŞAMA 3: Final Rapor ✅ TAMAMLANDI
-**Öncelik:** Kritik | **Tahmini Süre:** 4-5 saat | **Durum:** ✅ Tamamlandı
+## AŞAMA 3: Final Rapor [Tamamlandı] TAMAMLANDI
+**Öncelik:** Kritik | **Tahmini Süre:** 4-5 saat | **Durum:** Evet Tamamlandı
 
 **Dosya:** `docs/Reports/FINAL_RAPOR.md`
 
 ### İçerik Özeti:
-- ✅ Bölüm 1: GİRİŞ (Tanıtım, Amaç, Kapsam, Teknolojiler)
-- ✅ Bölüm 2: PROJE PLANI (Kullanıcılar, İş Akışı, İhtiyaçlar, UML)
-- ✅ Bölüm 3: PROJE GERÇEKLEŞTİRİLMESİ (24 ekran görüntüsü ile)
-- ✅ Bölüm 4: SONUÇ VE DEĞERLENDİRME
-- ✅ Bölüm 5: KAYNAKLAR
-- ✅ Bölüm 6: EKLER
+- Bölüm 1: GİRİŞ (Tanıtım, Amaç, Kapsam, Teknolojiler)
+- Bölüm 2: PROJE PLANI (Kullanıcılar, İş Akışı, İhtiyaçlar, UML)
+- Bölüm 3: PROJE GERÇEKLEŞTİRİLMESİ (24 ekran görüntüsü ile)
+- Bölüm 4: SONUÇ VE DEĞERLENDİRME
+- Bölüm 5: KAYNAKLAR
+- Bölüm 6: EKLER
 
 ### Modül Ekran Görüntüleri (24 adet):
 | Modül | Ekran Sayısı |
@@ -226,7 +225,7 @@ Tablolar ve İlişkiler:
 
 ---
 
-## 🗓️ AŞAMA 4: Kurulum Kılavuzu
+## AŞAMA 4: Kurulum Kılavuzu
 **Öncelik:** Orta | **Tahmini Süre:** 1 saat
 
 **Dosya:** `docs/Reports/KURULUM_KILAVUZU.md`
@@ -243,8 +242,8 @@ Tablolar ve İlişkiler:
 
 ---
 
-## 🗓️ AŞAMA 5: Test Dokümanı ✅ TAMAMLANDI
-**Öncelik:** Orta | **Tahmini Süre:** 1 saat | **Durum:** ✅ Tamamlandı
+## AŞAMA 5: Test Dokümanı [Tamamlandı] TAMAMLANDI
+**Öncelik:** Orta | **Tahmini Süre:** 1 saat | **Durum:** Evet Tamamlandı
 
 **Dosya:** `tests/ProjectTracker.Tests/`
 
@@ -302,7 +301,7 @@ tests/ProjectTracker.Tests/
 
 ---
 
-## 📸 Mevcut Ekran Görüntüleri (24 adet)
+## Mevcut Ekran Görüntüleri (24 adet)
 
 | # | Dosya | Modül |
 |---|-------|-------|
@@ -333,22 +332,22 @@ tests/ProjectTracker.Tests/
 
 ---
 
-## 📊 Değerlendirme Kriterleri Eşleştirmesi
+## Değerlendirme Kriterleri Eşleştirmesi
 
 | Kriter | Puan | Karşılayan Doküman |
 |--------|------|-------------------|
-| Proje Analizi (10p) | ✅ | `FINAL_RAPOR.md` Bölüm 1-2 |
-| Dizayn/UML (10p) | ✅ | `docs/UML/` klasörü (6 diyagram) |
+| Proje Analizi (10p) | Evet | `FINAL_RAPOR.md` Bölüm 1-2 |
+| Dizayn/UML (10p) | Evet | `docs/UML/` klasörü (6 diyagram) |
 | Zamanında Teslim (10p) | ⏳ | - |
-| Kullanıcı Arayüzü (10p) | ✅ | 24 Screenshot + Form açıklamaları |
-| Kodlama ve Çıktı (30p) | ✅ | Kaynak kod + Demo |
-| Test (10p) | ✅ | `tests/ProjectTracker.Tests/` (89 test) |
-| Dokümantasyon (10p) | ✅ | Tüm `docs/` klasörü |
-| Veritabanı Tasarımı (10p) | ✅ | `ER_Diagram.md` + Tablo açıklamaları |
+| Kullanıcı Arayüzü (10p) | Evet | 24 Screenshot + Form açıklamaları |
+| Kodlama ve Çıktı (30p) | Evet | Kaynak kod + Demo |
+| Test (10p) | Evet | `tests/ProjectTracker.Tests/` (89 test) |
+| Dokümantasyon (10p) | Evet | Tüm `docs/` klasörü |
+| Veritabanı Tasarımı (10p) | Evet | `ER_Diagram.md` + Tablo açıklamaları |
 
 ---
 
-## 🔢 Kod Standartları Kontrolü
+## Kod Standartları Kontrolü
 
 Hocanın verdiği standartlara göre kontrol edilecek:
 
@@ -376,7 +375,7 @@ ProjectTracker.UI.Helpers
 
 ---
 
-## 🚀 Uygulama Sırası
+## Uygulama Sırası
 
 1. **AŞAMA 1:** UML Diyagramları (6 dosya)
 2. **AŞAMA 2:** Maliyet Kestirim Dokümanı
@@ -386,7 +385,7 @@ ProjectTracker.UI.Helpers
 
 ---
 
-## ✅ Tamamlanan İşler
+## [Tamamlandı] Tamamlanan İşler
 
 - [x] Proje yapısı analizi
 - [x] Ekran görüntüleri (24 adet)
@@ -404,21 +403,20 @@ ProjectTracker.UI.Helpers
 
 ---
 
-## 📊 DOKÜMANTASYON ÖZET TABLOSU
+## DOKÜMANTASYON ÖZET TABLOSU
 
 | Doküman | Dosya | Durum | Açıklama |
 |---------|-------|-------|----------|
-| Use Case Diagram | `docs/UML/UseCase_Diagram.md` | ✅ | 4 aktör, 6 modül |
-| Class Diagram | `docs/UML/Class_Diagram.md` | ✅ | 18 entity, 7 enum |
-| Activity Diagram | `docs/UML/Activity_Diagram.md` | ✅ | 10 iş akışı, dual-DB |
-| Sequence Diagram | `docs/UML/Sequence_Diagram.md` | ✅ | 7 senaryo |
-| ER Diagram | `docs/UML/ER_Diagram.md` | ✅ | 18 tablo + Plesk |
-| Maliyet Kestirim | `docs/Reports/MALIYET_KESTIRIM.md` | ✅ | İN: 639 |
-| Final Rapor | `docs/Reports/FINAL_RAPOR.md` | ✅ | Tam dokümantasyon |
-| Screenshots | `docs/Screenshots/` | ✅ | 24 adet |
-| Unit Tests | `tests/ProjectTracker.Tests/` | ✅ | 177 test, %100 başarılı |
+| Use Case Diagram | `docs/UML/UseCase_Diagram.md` | Evet | 4 aktör, 6 modül |
+| Class Diagram | `docs/UML/Class_Diagram.md` | Evet | 18 entity, 7 enum |
+| Activity Diagram | `docs/UML/Activity_Diagram.md` | Evet | 10 iş akışı, dual-DB |
+| Sequence Diagram | `docs/UML/Sequence_Diagram.md` | Evet | 7 senaryo |
+| ER Diagram | `docs/UML/ER_Diagram.md` | Evet | 18 tablo + Plesk |
+| Maliyet Kestirim | `docs/Reports/MALIYET_KESTIRIM.md` | Evet | İN: 639 |
+| Final Rapor | `docs/Reports/FINAL_RAPOR.md` | Evet | Tam dokümantasyon |
+| Screenshots | `docs/Screenshots/` | Evet | 24 adet |
+| Unit Tests | `tests/ProjectTracker.Tests/` | Evet | 177 test, %100 başarılı |
 
 ---
 
-**Son Güncelleme:** 6 Ocak 2026  
 **Tamamlanma Oranı:** %100 (Temel Dokümanlar + Test Projesi)

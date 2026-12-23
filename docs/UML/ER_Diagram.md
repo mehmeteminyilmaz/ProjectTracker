@@ -189,7 +189,6 @@
                      └─────────────────┘
 ```
 
-
 ---
 
 ## 3. Tablo Detayları
@@ -622,6 +621,5 @@ CREATE INDEX IX_AuditLogs_PerformedAt ON AuditLogs(PerformedAt);
 
 ---
 
-**Oluşturulma Tarihi:** 6 Ocak 2026  
 **Proje:** Project Tracker v1.0  
 **Veritabanı:** SQL Server (Local) + MySQL (Plesk Remote)

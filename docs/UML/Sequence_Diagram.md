@@ -327,7 +327,6 @@ Bu dokümanda sistemdeki temel senaryolar için nesneler arası mesaj akışlar�
 └───────────────┘     └──────────────────────┘    └─────────────────┘
 ```
 
-
 ---
 
 ## 6. Davetli Kullanıcı Kayıt (Local DB)
@@ -644,13 +643,13 @@ Bu dokümanda sistemdeki temel senaryolar için nesneler arası mesaj akışlar�
 
 | # | Senaryo | Katılımcı Sayısı | Asenkron İşlem | E-posta |
 |---|---------|------------------|----------------|---------|
-| 1 | Kullanıcı Girişi | 5 | ❌ | ❌ |
-| 2 | Görev Oluşturma | 5 | ✅ (Email, AuditLog) | ✅ |
-| 3 | Takım Daveti Gönderme | 6 | ✅ (Email, RemoteAPI) | ✅ |
-| 4 | Web Davet Kabul | 3 | ❌ | ❌ |
-| 5 | Davetli Kayıt | 5 | ❌ | ❌ |
-| 6 | GitHub Sync | 5 | ❌ | ❌ |
-| 7 | Görev Durumu Değiştirme | 5 | ✅ (Email, AuditLog) | ✅ |
+| 1 | Kullanıcı Girişi | 5 | Hayır | Hayır |
+| 2 | Görev Oluşturma | 5 | Evet (Email, AuditLog) | Evet |
+| 3 | Takım Daveti Gönderme | 6 | Evet (Email, RemoteAPI) | Evet |
+| 4 | Web Davet Kabul | 3 | Hayır | Hayır |
+| 5 | Davetli Kayıt | 5 | Hayır | Hayır |
+| 6 | GitHub Sync | 5 | Hayır | Hayır |
+| 7 | Görev Durumu Değiştirme | 5 | Evet (Email, AuditLog) | Evet |
 
 ---
 
@@ -692,5 +691,4 @@ Sembol          Açıklama
 
 ---
 
-**Oluşturulma Tarihi:** 6 Ocak 2026  
 **Proje:** Project Tracker v1.0

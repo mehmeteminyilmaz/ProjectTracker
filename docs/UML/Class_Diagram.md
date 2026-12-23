@@ -368,5 +368,4 @@ ProjectTracker.Core/
 
 ---
 
-**Oluşturulma Tarihi:** 6 Ocak 2026  
 **Proje:** Project Tracker v1.0

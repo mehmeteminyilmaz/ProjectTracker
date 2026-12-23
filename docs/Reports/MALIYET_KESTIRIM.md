@@ -1,4 +1,4 @@
-# 📊 Maliyet Kestirim Dokümanı
+# Maliyet Kestirim Dokümanı
 
 ## Project Tracker - İşlev Nokta Analizi
 
@@ -7,7 +7,6 @@
 ## FIRAT ÜNİVERSİTESİ - YMH219 Nesne Tabanlı Programlama
 **Proje:** Project Tracker - Akıllı Proje Yönetim Sistemi  
 **Öğrenci:** 235541078 - Mehmet Emin YILMAZ  
-**Tarih:** Ocak 2026
 
 ---
 
@@ -379,5 +378,4 @@ Sonuç: ÇOK KARMAŞIK PROJE
 
 ---
 
-**Oluşturulma Tarihi:** 6 Ocak 2026  
 **Proje:** Project Tracker v1.0

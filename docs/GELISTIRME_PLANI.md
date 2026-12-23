@@ -1,7 +1,6 @@
-# 🚀 Project Tracker — Geliştirme, Eksiklik Giderme ve Yapay Zeka Entegrasyon Planı
+# Project Tracker — Geliştirme, Eksiklik Giderme ve Yapay Zeka Entegrasyon Planı
 
 **Geliştirici:** Mehmet Emin Yılmaz (`235541078`)  
-**Tarih:** Aralık 2026  
 **Depo:** `https://github.com/mehmeteminyilmaz/ProjectTracker.git`
 
 ---

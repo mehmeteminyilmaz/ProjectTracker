@@ -1,4 +1,4 @@
-# 📋 Project Tracker - Final Proje Raporu
+# Project Tracker - Final Proje Raporu
 
 ## FIRAT ÜNİVERSİTESİ
 ### Teknoloji Fakültesi - Yazılım Mühendisliği Bölümü
@@ -9,7 +9,6 @@
 **Proje Adı:** Project Tracker - Akıllı Proje Yönetim Sistemi  
 **Öğrenci No:** 235541078  
 **Öğrenci Adı:** Mehmet Emin YILMAZ  
-**Tarih:** Ocak 2026
 
 ---
 
@@ -62,22 +61,22 @@ Bu projenin temel amaçları:
 ### 1.3 Projenin Kapsamı
 
 #### Kapsam İçi:
-- ✅ Kullanıcı kimlik doğrulama ve yetkilendirme
-- ✅ Proje CRUD işlemleri
-- ✅ Görev yönetimi (Grid + Kanban)
-- ✅ Takım ve üye yönetimi
-- ✅ E-posta davet sistemi
-- ✅ GitHub repository entegrasyonu
-- ✅ Raporlama ve analytics
-- ✅ Risk hesaplama algoritması
-- ✅ Audit log sistemi
+- Kullanıcı kimlik doğrulama ve yetkilendirme
+- Proje CRUD işlemleri
+- Görev yönetimi (Grid + Kanban)
+- Takım ve üye yönetimi
+- E-posta davet sistemi
+- GitHub repository entegrasyonu
+- Raporlama ve analytics
+- Risk hesaplama algoritması
+- Audit log sistemi
 
 #### Kapsam Dışı:
-- ❌ Mobil uygulama
-- ❌ Real-time collaboration (SignalR)
-- ❌ Dosya yükleme/paylaşım
-- ❌ Takvim entegrasyonu
-- ❌ Çoklu dil desteği
+- Mobil uygulama
+- Real-time collaboration (SignalR)
+- Dosya yükleme/paylaşım
+- Takvim entegrasyonu
+- Çoklu dil desteği
 
 ### 1.4 Kullanılan Teknolojiler
 
@@ -504,7 +503,6 @@ Detaylı UML diyagramları aşağıdaki dosyalarda bulunmaktadır:
 - Detaylı hata bilgisi (geliştirici modu)
 - Yeniden deneme seçeneği
 
-
 ---
 
 ### 3.2 Veritabanı Tasarımı
@@ -793,6 +791,5 @@ Sistem iki veritabanı kullanmaktadır:
 
 ---
 
-**Rapor Tarihi:** 8 Ocak 2026  
 **Versiyon:** 1.0  
 **Proje:** Project Tracker - Akıllı Proje Yönetim Sistemi

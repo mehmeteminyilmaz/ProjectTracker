@@ -511,7 +511,7 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
                    │                  │
                    │                  ▼
                    │         ┌─────────────────┐
-                   │         │ 📧 E-POSTA      │
+                   │         │  E-POSTA      │
                    │         │ GÖNDERİMİ       │
                    │         │ (Fire-and-Forget)│
                    │         └────────┬────────┘
@@ -640,7 +640,7 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
                    │                   │
                    │                   ▼
                    │         ┌─────────────────┐
-                   │         │ 📧 E-POSTA      │
+                   │         │  E-POSTA      │
                    │         │ GÖNDERİMİ       │
                    │         │ (Fire-and-Forget)│
                    │         └────────┬────────┘
@@ -714,7 +714,7 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
                                                  │ - Status        │
                                                  └─────────────────┘
 
-📌 NOTLAR:
+ NOTLAR:
 - WinForms hem Local DB'ye hem Remote API'ye yazar (paralel)
 - Web sayfası SADECE Remote API/Plesk DB ile çalışır
 - Kullanıcı kayıt olurken Local DB'deki TeamInvitations kontrol edilir
@@ -818,7 +818,7 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
                                                       │
                                                       ▼
                                              ┌─────────────────┐
-                                             │ 🗄️ LOCAL DB'YE  │
+                                             │  LOCAL DB'YE  │
                                              │ KAYDET          │
                                              │ (TeamInvitations│
                                              │  tablosu)       │
@@ -834,7 +834,7 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
                               │                                        │
                               ▼                                        ▼
                     ┌─────────────────┐                      ┌─────────────────┐
-                    │ 📧 E-POSTA      │                      │ 🌐 REMOTE API   │
+                    │  E-POSTA      │                      │  REMOTE API   │
                     │ GÖNDERİMİ       │                      │ ÇAĞRISI         │
                     └────────┬────────┘                      └────────┬────────┘
                              │                                        │
@@ -862,7 +862,7 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
                              │                                        │
                              │                                        ▼
                              │                               ┌─────────────────┐
-                             │                               │ 🗄️ PLESK DB'YE │
+                             │                               │  PLESK DB'YE │
                              │                               │ KAYDET          │
                              │                               │ (Invitations    │
                              │                               │  tablosu)       │
@@ -896,7 +896,7 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
                               │
                               ▼
                     ┌─────────────────┐
-                    │ 📧 E-postadaki  │
+                    │  E-postadaki  │
                     │ Davet Linkine   │
                     │ Tıkla           │
                     │                 │
@@ -907,7 +907,7 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
                              │
                              ▼
                     ┌─────────────────┐
-                    │ 🌐 Web Sayfası  │
+                    │  Web Sayfası  │
                     │ accept-invite   │
                     │ .html Açılır    │
                     └────────┬────────┘
@@ -921,7 +921,7 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
                              │
                              ▼
                     ┌─────────────────┐
-                    │ 🌐 REMOTE API   │
+                    │  REMOTE API   │
                     │ GET /api/       │
                     │ invitations/    │
                     │ validate?token= │
@@ -929,7 +929,7 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
                              │
                              ▼
                     ┌─────────────────┐
-                    │ 🗄️ PLESK DB    │
+                    │  PLESK DB    │
                     │ Invitations     │
                     │ Tablosunda      │
                     │ Token Ara       │
@@ -972,14 +972,14 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
                    │                   │
                    ▼                   ▼
           ┌──────────────┐   ┌─────────────────┐
-          │ 🌐 POST /api/│   │ 🌐 POST /api/   │
+          │  POST /api/│   │  POST /api/   │
           │ invitations/ │   │ invitations/    │
           │ decline      │   │ accept          │
           └──────┬───────┘   └────────┬────────┘
                  │                    │
                  ▼                    ▼
           ┌──────────────┐   ┌─────────────────┐
-          │ 🗄️ PLESK DB │   │ 🗄️ PLESK DB    │
+          │  PLESK DB │   │  PLESK DB    │
           │ Status =     │   │ Status =        │
           │ "Declined"   │   │ "Accepted"      │
           │ RespondedAt  │   │ RespondedAt     │
@@ -988,7 +988,7 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
                  │                    │
                  ▼                    ▼
           ┌──────────────┐   ┌─────────────────┐
-          │ "Daveti      │   │ ✅ Başarı Mesajı│
+          │ "Daveti      │   │ [Tamamlandı] Başarı Mesajı│
           │ reddettiniz" │   │ "Davet kabul    │
           │ Mesajı       │   │ edildi!         │
           └──────────────┘   │ Uygulamayı      │
@@ -999,7 +999,7 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
                                       ▼
                                       ◉
 
-📌 NOT: Web üzerinden kabul SADECE Plesk DB'yi günceller!
+ NOT: Web üzerinden kabul SADECE Plesk DB'yi günceller!
         Kullanıcı henüz sisteme kayıtlı değildir.
 ```
 
@@ -1014,7 +1014,7 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
                               │
                               ▼
                     ┌─────────────────┐
-                    │ 🖥️ WinForms    │
+                    │  WinForms    │
                     │ FrmRegister     │
                     │ Formu Aç        │
                     └────────┬────────┘
@@ -1050,7 +1050,7 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
                    │                  │
                    ▼                  ▼
           ┌──────────────┐   ┌─────────────────┐
-          │ DİREKT KAYIT │   │ 🗄️ LOCAL DB    │
+          │ DİREKT KAYIT │   │  LOCAL DB    │
           │ RoleId = 4   │   │ TeamInvitations │
           │ (Pending)    │   │ Token ile Ara   │
           └──────┬───────┘   └────────┬────────┘
@@ -1099,7 +1099,7 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
                            │                  │
                            │                  ▼
                            │         ┌─────────────────┐
-                           │         │ 🗄️ LOCAL DB    │
+                           │         │  LOCAL DB    │
                            │         │ TeamInvitation  │
                            │         │ Status=Accepted │
                            │         └────────┬────────┘
@@ -1108,7 +1108,7 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
                                               │
                                               ▼
                                      ┌─────────────────┐
-                                     │ 🗄️ LOCAL DB    │
+                                     │  LOCAL DB    │
                                      │ Kaydet:         │
                                      │ - User          │
                                      │ - TeamMember    │
@@ -1125,7 +1125,7 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
                                               ▼
                                               ◉
 
-📌 NOTLAR:
+ NOTLAR:
 - Davetli kayıt LOCAL DB'deki TeamInvitations tablosunu kontrol eder
 - Web'de kabul edilen davet Plesk DB'de "Accepted" olur
 - Kullanıcı kayıt olurken Local DB'deki davet de "Accepted" olur
@@ -1143,7 +1143,7 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
                               │
                               ▼
                     ┌─────────────────┐
-                    │ 🖥️ WinForms    │
+                    │  WinForms    │
                     │ MyInvitations   │
                     │ Content         │
                     │ (Davetlerim)    │
@@ -1151,7 +1151,7 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
                              │
                              ▼
                     ┌─────────────────┐
-                    │ 🗄️ LOCAL DB    │
+                    │  LOCAL DB    │
                     │ GetUserPending- │
                     │ InvitationsAsync│
                     │ (email)         │
@@ -1198,7 +1198,7 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
                                       │
                                       ▼
                              ┌─────────────────┐
-                             │ 🗄️ LOCAL DB    │
+                             │  LOCAL DB    │
                              │ TeamInvitation  │
                              │ Status=Accepted │
                              │ RespondedAt=Now │
@@ -1451,9 +1451,9 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
                                              ▼
                                     ┌─────────────────┐
                                     │ Risk Seviyesi:  │
-                                    │ 0-40: Düşük 🟢  │
-                                    │ 41-70: Orta 🟡  │
-                                    │ 71-100: Yüksek🔴│
+                                    │ 0-40: Düşük   │
+                                    │ 41-70: Orta   │
+                                    │ 71-100: Yüksek│
                                     └────────┬────────┘
                                              │
                                              ▼
@@ -1466,18 +1466,18 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
 
 | # | İş Akışı | Tetikleyici | Sonuç | E-posta | Veritabanı |
 |---|----------|-------------|-------|---------|------------|
-| 1 | Direkt Kayıt | Kayıt Formu | Pending Rol | ❌ | Local DB |
-| 2 | Davetli Kayıt | Token ile Kayıt | Belirlenen Rol + Takım Üyeliği | ❌ | Local DB |
-| 3 | Giriş | Login Formu | Dashboard veya Waitlist | ❌ | Local DB |
-| 4 | Proje Oluştur | Yeni Proje Butonu | Proje Kaydı + AuditLog | ❌ | Local DB |
-| 5 | Görev Ata | Yeni Görev Butonu | Görev Kaydı + AuditLog | ✅ | Local DB |
-| 6 | Durum Değiştir | Kanban/Grid | Görev Güncelleme + AuditLog | ✅ | Local DB |
-| 7 | Davet Gönder | Davet Butonu | Invitation Kaydı | ✅ | Local DB + Plesk DB |
-| 8a | Web'de Kabul | E-posta Link | Plesk'te Status=Accepted | ❌ | Plesk DB |
-| 8b | Davetli Kayıt | WinForms Kayıt | User + TeamMember | ❌ | Local DB |
-| 8c | Uygulama İçi Kabul | Davetlerim | TeamMember Kaydı | ❌ | Local DB |
-| 9 | GitHub Sync | Sync Butonu | Commit/File Kayıtları | ❌ | Local DB |
-| 10 | Risk Hesapla | Otomatik/Manuel | RiskScore Güncelleme | ❌ | Local DB |
+| 1 | Direkt Kayıt | Kayıt Formu | Pending Rol | Hayır | Local DB |
+| 2 | Davetli Kayıt | Token ile Kayıt | Belirlenen Rol + Takım Üyeliği | Hayır | Local DB |
+| 3 | Giriş | Login Formu | Dashboard veya Waitlist | Hayır | Local DB |
+| 4 | Proje Oluştur | Yeni Proje Butonu | Proje Kaydı + AuditLog | Hayır | Local DB |
+| 5 | Görev Ata | Yeni Görev Butonu | Görev Kaydı + AuditLog | Evet | Local DB |
+| 6 | Durum Değiştir | Kanban/Grid | Görev Güncelleme + AuditLog | Evet | Local DB |
+| 7 | Davet Gönder | Davet Butonu | Invitation Kaydı | Evet | Local DB + Plesk DB |
+| 8a | Web'de Kabul | E-posta Link | Plesk'te Status=Accepted | Hayır | Plesk DB |
+| 8b | Davetli Kayıt | WinForms Kayıt | User + TeamMember | Hayır | Local DB |
+| 8c | Uygulama İçi Kabul | Davetlerim | TeamMember Kaydı | Hayır | Local DB |
+| 9 | GitHub Sync | Sync Butonu | Commit/File Kayıtları | Hayır | Local DB |
+| 10 | Risk Hesapla | Otomatik/Manuel | RiskScore Güncelleme | Hayır | Local DB |
 
 ---
 
@@ -1521,7 +1521,7 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
            │ + TeamMember    │
            └─────────────────┘
 
-📌 NOTLAR:
+ NOTLAR:
 1. Token her iki veritabanında da aynıdır (senkronizasyon anahtarı)
 2. Web kabul SADECE Plesk DB'yi günceller
 3. Kullanıcı kayıt SADECE Local DB'yi günceller
@@ -1531,6 +1531,4 @@ Bu dokümanda sistemdeki temel iş akışları Activity Diyagramları ile göste
 
 ---
 
-**Oluşturulma Tarihi:** 6 Ocak 2026  
-**Son Güncelleme:** 6 Ocak 2026 (Dual-Database mimarisi eklendi)  
 **Proje:** Project Tracker v1.0

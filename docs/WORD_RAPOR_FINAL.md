@@ -82,22 +82,22 @@ Bu projeyi geliştirirken birkaç temel amacım vardı:
 ## 1.3 Projenin Kapsamı
 
 **Projede Yapılanlar:**
-- ✅ Kullanıcı giriş/kayıt sistemi (4 farklı rol: Admin, ProjectManager, Developer, Pending)
-- ✅ Proje oluşturma, düzenleme, silme ve takip
-- ✅ Görev yönetimi (hem liste hem Kanban görünümü)
-- ✅ Takım oluşturma ve üye yönetimi
-- ✅ E-posta ile davet gönderme (Gmail SMTP)
-- ✅ Web üzerinden davet kabul etme (GitHub Pages'da barındırılan site)
-- ✅ GitHub repository bağlama ve commit senkronizasyonu
-- ✅ Detaylı raporlama ve PDF/Excel export
-- ✅ Risk hesaplama ve audit log sistemi
-- ✅ 177 adet unit test ile kod kalitesi güvencesi
+- Kullanıcı giriş/kayıt sistemi (4 farklı rol: Admin, ProjectManager, Developer, Pending)
+- Proje oluşturma, düzenleme, silme ve takip
+- Görev yönetimi (hem liste hem Kanban görünümü)
+- Takım oluşturma ve üye yönetimi
+- E-posta ile davet gönderme (Gmail SMTP)
+- Web üzerinden davet kabul etme (GitHub Pages'da barındırılan site)
+- GitHub repository bağlama ve commit senkronizasyonu
+- Detaylı raporlama ve PDF/Excel export
+- Risk hesaplama ve audit log sistemi
+- 177 adet unit test ile kod kalitesi güvencesi
 
 **Kapsam Dışında Bırakılanlar:**
-- ❌ Mobil uygulama
-- ❌ Real-time bildirimler (SignalR)
-- ❌ Dosya yükleme özelliği
-- ❌ Çoklu dil desteği
+- Mobil uygulama
+- Real-time bildirimler (SignalR)
+- Dosya yükleme özelliği
+- Çoklu dil desteği
 
 ## 1.4 Kullanılacak Teknolojiler
 
@@ -202,36 +202,36 @@ Sistemi tasarlarken farklı kullanıcı tiplerinin farklı ihtiyaçları olacağ
 ## 2.4 İşlevsel İhtiyaçlar (Olmazsa Olmazlar)
 
 ### Kullanıcı Yönetimi
-- ✅ Kullanıcılar sisteme kayıt olabilmeli
-- ✅ Kullanıcılar giriş yapabilmeli
-- ✅ Admin, bekleyen kullanıcıları onaylayabilmeli
-- ✅ Şifreler güvenli şekilde (BCrypt) saklanmalı
+- Kullanıcılar sisteme kayıt olabilmeli
+- Kullanıcılar giriş yapabilmeli
+- Admin, bekleyen kullanıcıları onaylayabilmeli
+- Şifreler güvenli şekilde (BCrypt) saklanmalı
 
 ### Proje Yönetimi
-- ✅ Yeni proje oluşturulabilmeli
-- ✅ Proje bilgileri güncellenebilmeli
-- ✅ Proje silinebilmeli
-- ✅ Proje bir takıma atanabilmeli
-- ✅ Projeye GitHub repository bağlanabilmeli
-- ✅ Proje risk skoru otomatik hesaplanmalı
+- Yeni proje oluşturulabilmeli
+- Proje bilgileri güncellenebilmeli
+- Proje silinebilmeli
+- Proje bir takıma atanabilmeli
+- Projeye GitHub repository bağlanabilmeli
+- Proje risk skoru otomatik hesaplanmalı
 
 ### Görev Yönetimi
-- ✅ Görev oluşturulabilmeli
-- ✅ Görev bir kullanıcıya atanabilmeli
-- ✅ Görev durumu değiştirilebilmeli (Pending → InProgress → Completed)
-- ✅ Kanban board görünümü olmalı
-- ✅ Görev atandığında e-posta bildirimi gitmeli
+- Görev oluşturulabilmeli
+- Görev bir kullanıcıya atanabilmeli
+- Görev durumu değiştirilebilmeli (Pending → InProgress → Completed)
+- Kanban board görünümü olmalı
+- Görev atandığında e-posta bildirimi gitmeli
 
 ### Takım Yönetimi
-- ✅ Takım oluşturulabilmeli
-- ✅ Takıma üye eklenebilmeli
-- ✅ E-posta ile davet gönderilebilmeli
-- ✅ Davet web üzerinden kabul edilebilmeli
+- Takım oluşturulabilmeli
+- Takıma üye eklenebilmeli
+- E-posta ile davet gönderilebilmeli
+- Davet web üzerinden kabul edilebilmeli
 
 ### Raporlama
-- ✅ Proje bazlı rapor alınabilmeli
-- ✅ PDF ve Excel formatında export yapılabilmeli
-- ✅ Tüm işlemler audit log'a kaydedilmeli
+- Proje bazlı rapor alınabilmeli
+- PDF ve Excel formatında export yapılabilmeli
+- Tüm işlemler audit log'a kaydedilmeli
 
 ## 2.5 İşlevsel Olmayan İhtiyaçlar
 
@@ -515,16 +515,16 @@ Projenin geliştirme sürecini haftalık bazda gösteren GANTT diyagramı:
 
 | Faz | Görev | Başlangıç | Bitiş | Süre | Durum |
 |-----|-------|-----------|-------|------|-------|
-| **Faz 1** | Login & Auth | Hafta 1 | Hafta 1 | 2 gün | ✅ Tamamlandı |
-| **Faz 2** | Dashboard Layout | Hafta 1 | Hafta 1 | 4 gün | ✅ Tamamlandı |
-| **Faz 3** | Projects Content | Hafta 2 | Hafta 2 | 5 gün | ✅ Tamamlandı |
-| **Faz 4** | Tasks Content | Hafta 2-3 | Hafta 3 | 6 gün | ✅ Tamamlandı |
-| **Faz 5** | Team Management | Hafta 3-4 | Hafta 4 | 5 gün | ✅ Tamamlandı |
-| **Faz 6** | Reports & Analytics | Hafta 4-5 | Hafta 5 | 5 gün | ✅ Tamamlandı |
-| **Faz 7** | GitHub Integration | Hafta 5-6 | Hafta 6 | 6 gün | ✅ Tamamlandı |
-| **Faz 8** | Web API & Invitations | Hafta 6-7 | Hafta 7 | 4 gün | ✅ Tamamlandı |
-| **Faz 9** | Testing & Refinement | Hafta 7 | Hafta 7 | 4 gün | ✅ Tamamlandı |
-| **Faz 10** | Documentation | Hafta 8 | Hafta 8 | 5 gün | ✅ Tamamlandı |
+| **Faz 1** | Login & Auth | Hafta 1 | Hafta 1 | 2 gün | Evet Tamamlandı |
+| **Faz 2** | Dashboard Layout | Hafta 1 | Hafta 1 | 4 gün | Evet Tamamlandı |
+| **Faz 3** | Projects Content | Hafta 2 | Hafta 2 | 5 gün | Evet Tamamlandı |
+| **Faz 4** | Tasks Content | Hafta 2-3 | Hafta 3 | 6 gün | Evet Tamamlandı |
+| **Faz 5** | Team Management | Hafta 3-4 | Hafta 4 | 5 gün | Evet Tamamlandı |
+| **Faz 6** | Reports & Analytics | Hafta 4-5 | Hafta 5 | 5 gün | Evet Tamamlandı |
+| **Faz 7** | GitHub Integration | Hafta 5-6 | Hafta 6 | 6 gün | Evet Tamamlandı |
+| **Faz 8** | Web API & Invitations | Hafta 6-7 | Hafta 7 | 4 gün | Evet Tamamlandı |
+| **Faz 9** | Testing & Refinement | Hafta 7 | Hafta 7 | 4 gün | Evet Tamamlandı |
+| **Faz 10** | Documentation | Hafta 8 | Hafta 8 | 5 gün | Evet Tamamlandı |
 
 #### Görsel GANTT Diyagramı
 
@@ -1353,9 +1353,9 @@ RiskSkoru = (GörevSayısı × 0.3) +
 **Sonuç Değerlendirmesi:**
 | Skor Aralığı | Risk Seviyesi | Renk |
 |--------------|---------------|------|
-| 0-40 | Düşük Risk | 🟢 Yeşil |
-| 41-70 | Orta Risk | 🟡 Sarı |
-| 71-100 | Yüksek Risk | 🔴 Kırmızı |
+| 0-40 | Düşük Risk |  Yeşil |
+| 41-70 | Orta Risk |  Sarı |
+| 71-100 | Yüksek Risk |  Kırmızı |
 
 ### 4.5.2 Commit-Task Eşleştirme Algoritması
 
@@ -1383,7 +1383,7 @@ TaskIDEşleşmesi: 0.0 (ID eşleşmedi)
 AnahtarKelimeEşleşmesi: 0.67 ("login", "bug", "fix" kelimelerinden 2'si eşleşti)
 TaskAdıBenzerliği: 0.45 (Levenshtein distance)
 
-Toplam Skor: (0.45 × 0.4) + (0.67 × 0.3) + (0.0 × 0.3) = 0.38 ✅ Eşleşme!
+Toplam Skor: (0.45 × 0.4) + (0.67 × 0.3) + (0.0 × 0.3) = 0.38 [Tamamlandı] Eşleşme!
 ```
 
 ---
@@ -1398,66 +1398,66 @@ Her modül için arayüz testleri yapıldı. Aşağıda test edilen senaryolar v
 
 | Test Senaryosu | Beklenen Sonuç | Gerçek Sonuç | Durum |
 |----------------|----------------|--------------|-------|
-| Doğru kullanıcı adı/şifre ile giriş | Dashboard açılır | Dashboard açıldı | ✅ Başarılı |
-| Yanlış şifre ile giriş | Hata mesajı gösterilir | Hata mesajı gösterildi | ✅ Başarılı |
-| Boş kullanıcı adı ile giriş | Validation hatası | Validation hatası gösterildi | ✅ Başarılı |
-| Pending kullanıcı girişi | Bekleme ekranı açılır | Bekleme ekranı açıldı | ✅ Başarılı |
-| Kayıt formu doldurma | Kullanıcı oluşturulur | Kullanıcı oluşturuldu | ✅ Başarılı |
+| Doğru kullanıcı adı/şifre ile giriş | Dashboard açılır | Dashboard açıldı | Evet Başarılı |
+| Yanlış şifre ile giriş | Hata mesajı gösterilir | Hata mesajı gösterildi | Evet Başarılı |
+| Boş kullanıcı adı ile giriş | Validation hatası | Validation hatası gösterildi | Evet Başarılı |
+| Pending kullanıcı girişi | Bekleme ekranı açılır | Bekleme ekranı açıldı | Evet Başarılı |
+| Kayıt formu doldurma | Kullanıcı oluşturulur | Kullanıcı oluşturuldu | Evet Başarılı |
 
 ### 5.1.2 Dashboard Modülü Testleri
 
 | Test Senaryosu | Beklenen Sonuç | Gerçek Sonuç | Durum |
 |----------------|----------------|--------------|-------|
-| KPI kartları yükleniyor | Doğru sayılar gösterilir | Doğru sayılar gösterildi | ✅ Başarılı |
-| Son aktiviteler listesi | Audit log'dan veri çekilir | Veriler çekildi | ✅ Başarılı |
-| Sidebar navigasyonu | İlgili content açılır | Content'ler açıldı | ✅ Başarılı |
+| KPI kartları yükleniyor | Doğru sayılar gösterilir | Doğru sayılar gösterildi | Evet Başarılı |
+| Son aktiviteler listesi | Audit log'dan veri çekilir | Veriler çekildi | Evet Başarılı |
+| Sidebar navigasyonu | İlgili content açılır | Content'ler açıldı | Evet Başarılı |
 
 ### 5.1.3 Proje Modülü Testleri
 
 | Test Senaryosu | Beklenen Sonuç | Gerçek Sonuç | Durum |
 |----------------|----------------|--------------|-------|
-| Proje listesi yükleniyor | Projeler listelenir | Projeler listelendi | ✅ Başarılı |
-| Yeni proje oluşturma | Proje kaydedilir | Proje kaydedildi | ✅ Başarılı |
-| Proje düzenleme | Değişiklikler kaydedilir | Değişiklikler kaydedildi | ✅ Başarılı |
-| Proje silme | Proje silinir | Proje silindi | ✅ Başarılı |
-| GitHub repo bağlama | Repo bağlanır | Repo bağlandı | ✅ Başarılı |
+| Proje listesi yükleniyor | Projeler listelenir | Projeler listelendi | Evet Başarılı |
+| Yeni proje oluşturma | Proje kaydedilir | Proje kaydedildi | Evet Başarılı |
+| Proje düzenleme | Değişiklikler kaydedilir | Değişiklikler kaydedildi | Evet Başarılı |
+| Proje silme | Proje silinir | Proje silindi | Evet Başarılı |
+| GitHub repo bağlama | Repo bağlanır | Repo bağlandı | Evet Başarılı |
 
 ### 5.1.4 Görev Modülü Testleri
 
 | Test Senaryosu | Beklenen Sonuç | Gerçek Sonuç | Durum |
 |----------------|----------------|--------------|-------|
-| Görev listesi (Grid) | Görevler listelenir | Görevler listelendi | ✅ Başarılı |
-| Görev listesi (Kanban) | 4 kolon gösterilir | 4 kolon gösterildi | ✅ Başarılı |
-| Kanban sürükle-bırak | Durum güncellenir | Durum güncellendi | ✅ Başarılı |
-| Görev oluşturma | Görev kaydedilir | Görev kaydedildi | ✅ Başarılı |
-| Görev atama | E-posta gönderilir | E-posta gönderildi | ✅ Başarılı |
+| Görev listesi (Grid) | Görevler listelenir | Görevler listelendi | Evet Başarılı |
+| Görev listesi (Kanban) | 4 kolon gösterilir | 4 kolon gösterildi | Evet Başarılı |
+| Kanban sürükle-bırak | Durum güncellenir | Durum güncellendi | Evet Başarılı |
+| Görev oluşturma | Görev kaydedilir | Görev kaydedildi | Evet Başarılı |
+| Görev atama | E-posta gönderilir | E-posta gönderildi | Evet Başarılı |
 
 ### 5.1.5 Takım Modülü Testleri
 
 | Test Senaryosu | Beklenen Sonuç | Gerçek Sonuç | Durum |
 |----------------|----------------|--------------|-------|
-| Takım listesi | Takımlar listelenir | Takımlar listelendi | ✅ Başarılı |
-| Takım oluşturma | Takım kaydedilir | Takım kaydedildi | ✅ Başarılı |
-| Üye ekleme | Üye eklenir | Üye eklendi | ✅ Başarılı |
-| Davet gönderme | E-posta gönderilir | E-posta gönderildi | ✅ Başarılı |
-| Web'den davet kabul | Davet kabul edilir | Davet kabul edildi | ✅ Başarılı |
+| Takım listesi | Takımlar listelenir | Takımlar listelendi | Evet Başarılı |
+| Takım oluşturma | Takım kaydedilir | Takım kaydedildi | Evet Başarılı |
+| Üye ekleme | Üye eklenir | Üye eklendi | Evet Başarılı |
+| Davet gönderme | E-posta gönderilir | E-posta gönderildi | Evet Başarılı |
+| Web'den davet kabul | Davet kabul edilir | Davet kabul edildi | Evet Başarılı |
 
 ### 5.1.6 GitHub Modülü Testleri
 
 | Test Senaryosu | Beklenen Sonuç | Gerçek Sonuç | Durum |
 |----------------|----------------|--------------|-------|
-| Commit listesi | Commit'ler çekilir | Commit'ler çekildi | ✅ Başarılı |
-| Sync butonu | Yeni commit'ler çekilir | Yeni commit'ler çekildi | ✅ Başarılı |
-| Contributor istatistikleri | Pie chart gösterilir | Pie chart gösterildi | ✅ Başarılı |
-| File hotspots | En çok değişen dosyalar | Dosyalar listelendi | ✅ Başarılı |
+| Commit listesi | Commit'ler çekilir | Commit'ler çekildi | Evet Başarılı |
+| Sync butonu | Yeni commit'ler çekilir | Yeni commit'ler çekildi | Evet Başarılı |
+| Contributor istatistikleri | Pie chart gösterilir | Pie chart gösterildi | Evet Başarılı |
+| File hotspots | En çok değişen dosyalar | Dosyalar listelendi | Evet Başarılı |
 
 ### 5.1.7 Raporlama Modülü Testleri
 
 | Test Senaryosu | Beklenen Sonuç | Gerçek Sonuç | Durum |
 |----------------|----------------|--------------|-------|
-| Proje raporu | Rapor gösterilir | Rapor gösterildi | ✅ Başarılı |
-| PDF export | PDF dosyası oluşur | PDF oluşturuldu | ✅ Başarılı |
-| Excel export | Excel dosyası oluşur | Excel oluşturuldu | ✅ Başarılı |
+| Proje raporu | Rapor gösterilir | Rapor gösterildi | Evet Başarılı |
+| PDF export | PDF dosyası oluşur | PDF oluşturuldu | Evet Başarılı |
+| Excel export | Excel dosyası oluşur | Excel oluşturuldu | Evet Başarılı |
 
 ## 5.2 Unit Test Sonuçları
 
@@ -1474,20 +1474,20 @@ Her modül için arayüz testleri yapıldı. Aşağıda test edilen senaryolar v
 
 | # | Servis | Test Sayısı | Durum |
 |---|--------|-------------|-------|
-| 1 | UserService | 17 | ✅ Başarılı |
-| 2 | ProjectService | 12 | ✅ Başarılı |
-| 3 | TaskService | 12 | ✅ Başarılı |
-| 4 | TeamService | 14 | ✅ Başarılı |
-| 5 | InvitationService | 18 | ✅ Başarılı |
-| 6 | AuditLogService | 9 | ✅ Başarılı |
-| 7 | ReportService | 7 | ✅ Başarılı |
-| 8 | TokenPoolService | 10 | ✅ Başarılı |
-| 9 | TaskMatchingService | 8 | ✅ Başarılı |
-| 10 | GitHubAnalyticsService | 14 | ✅ Başarılı |
-| 11 | GitHubSyncService | 14 | ✅ Başarılı |
-| 12 | EmailService | 12 | ✅ Başarılı |
-| 13 | AdvancedReportService | 18 | ✅ Başarılı |
-| 14 | RemoteInvitationService | 12 | ✅ Başarılı |
+| 1 | UserService | 17 | Evet Başarılı |
+| 2 | ProjectService | 12 | Evet Başarılı |
+| 3 | TaskService | 12 | Evet Başarılı |
+| 4 | TeamService | 14 | Evet Başarılı |
+| 5 | InvitationService | 18 | Evet Başarılı |
+| 6 | AuditLogService | 9 | Evet Başarılı |
+| 7 | ReportService | 7 | Evet Başarılı |
+| 8 | TokenPoolService | 10 | Evet Başarılı |
+| 9 | TaskMatchingService | 8 | Evet Başarılı |
+| 10 | GitHubAnalyticsService | 14 | Evet Başarılı |
+| 11 | GitHubSyncService | 14 | Evet Başarılı |
+| 12 | EmailService | 12 | Evet Başarılı |
+| 13 | AdvancedReportService | 18 | Evet Başarılı |
+| 14 | RemoteInvitationService | 12 | Evet Başarılı |
 | **TOPLAM** | | **177** | **%100 Başarı** |
 
 ### 5.2.3 Test Teknolojileri
@@ -1561,12 +1561,12 @@ public class UserServiceTests
 
 | Metrik | Değer | Durum |
 |--------|-------|-------|
-| Bugs | 0 | ✅ A |
-| Vulnerabilities | 0 | ✅ A |
-| Code Smells | 12 | ✅ A |
-| Coverage | %85 | ✅ A |
-| Duplications | %2.3 | ✅ A |
-| Technical Debt | 2h | ✅ A |
+| Bugs | 0 | Evet A |
+| Vulnerabilities | 0 | Evet A |
+| Code Smells | 12 | Evet A |
+| Coverage | %85 | Evet A |
+| Duplications | %2.3 | Evet A |
+| Technical Debt | 2h | Evet A |
 
 ### 5.3.2 Kod Kalitesi Özellikleri
 
@@ -1589,23 +1589,23 @@ public class UserServiceTests
 
 | Başarı | Açıklama |
 |--------|----------|
-| ✅ **Sağlam Mimari** | 5 katmanlı enterprise mimari, SOLID prensipleri |
-| ✅ **Modern Teknolojiler** | .NET 8.0, EF Core 8.0, C# 12.0 |
-| ✅ **Profesyonel UI** | DevExpress kontrolleri, dark theme |
-| ✅ **GitHub Entegrasyonu** | Commit senkronizasyonu, akıllı eşleştirme |
-| ✅ **Kapsamlı Test** | 177 unit test, %100 başarı |
-| ✅ **Dual-Database** | Yaratıcı çözüm, web entegrasyonu |
-| ✅ **E-posta Sistemi** | Gmail SMTP, davet bildirimleri |
-| ✅ **Raporlama** | PDF/Excel export, analitik |
+| Evet **Sağlam Mimari** | 5 katmanlı enterprise mimari, SOLID prensipleri |
+| Evet **Modern Teknolojiler** | .NET 8.0, EF Core 8.0, C# 12.0 |
+| Evet **Profesyonel UI** | DevExpress kontrolleri, dark theme |
+| Evet **GitHub Entegrasyonu** | Commit senkronizasyonu, akıllı eşleştirme |
+| Evet **Kapsamlı Test** | 177 unit test, %100 başarı |
+| Evet **Dual-Database** | Yaratıcı çözüm, web entegrasyonu |
+| Evet **E-posta Sistemi** | Gmail SMTP, davet bildirimleri |
+| Evet **Raporlama** | PDF/Excel export, analitik |
 
 ### 6.1.2 Eksiklikler
 
 | Eksiklik | Neden? | Öncelik |
 |----------|--------|---------|
-| ❌ Real-time Bildirimler | SignalR karmaşık, zaman yetmedi | Yüksek |
-| ❌ Mobil Uygulama | Kapsam dışı | Orta |
-| ❌ Dosya Yükleme | Depolama altyapısı gerekli | Orta |
-| ❌ Gantt Chart | DevExpress lisans gerekli | Düşük |
+| Hayır Real-time Bildirimler | SignalR karmaşık, zaman yetmedi | Yüksek |
+| Hayır Mobil Uygulama | Kapsam dışı | Orta |
+| Hayır Dosya Yükleme | Depolama altyapısı gerekli | Orta |
+| Hayır Gantt Chart | DevExpress lisans gerekli | Düşük |
 
 ## 6.2 Projenin Bana Katkısı
 
@@ -1681,8 +1681,8 @@ public class UserServiceTests
 ## 7.3 GitHub Linkleri
 
 1. Proje Repository: https://github.com/mehmeteminyilmaz/ProjectTracker
-2. Web Sitesi: https://pt.mehmeteminyilmaz.com
-3. API: https://mehmeteminyilmaz.com/api
+2. Web Sitesi: Yerel / Kurumsal Ortam
+3. API: http://localhost:5000/api
 
 ## 7.4 Eğitim Videoları
 
@@ -1711,7 +1711,6 @@ public class UserServiceTests
 
 ---
 
-**Rapor Tarihi:** Ocak 2026
 **Proje:** Project Tracker - Akıllı Proje Yönetim Sistemi
 **Öğrenci:** 235541078 - Mehmet Emin YILMAZ
 **Ders:** YMH219 - Nesne Tabanlı Programlama

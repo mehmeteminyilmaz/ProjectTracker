@@ -2,11 +2,9 @@
 
 Bu dokümanda ProjectTracker projesi için kullanılan kod standartları belirtilmiştir.
 
-**Son Güncelleme:** 5 Ocak 2026
-
 ---
 
-## 📋 İÇİNDEKİLER
+## İÇİNDEKİLER
 
 1. [Genel Standartlar](#-genel-standartlar)
 2. [İsimlendirme Kuralları](#-isimlendirme-kuralları)
@@ -23,7 +21,7 @@ Bu dokümanda ProjectTracker projesi için kullanılan kod standartları belirti
 
 ---
 
-## 🎯 GENEL STANDARTLAR
+## GENEL STANDARTLAR
 
 ### Proje Yapısı
 
@@ -46,18 +44,18 @@ UI → Business → Data → Core
 
 ---
 
-## 📝 İSİMLENDİRME KURALLARI
+## İSİMLENDİRME KURALLARI
 
 ### Class İsimleri
 - **PascalCase** kullanılır
 
 ```csharp
-✅ DOĞRU:
+[Tamamlandı] DOĞRU:
 public class ProjectService { }
 public class TeamMemberDto { }
 public class AuditLogService { }
 
-❌ YANLIŞ:
+[Kapsam Dışı] YANLIŞ:
 public class projectService { }
 public class teamMemberDTO { }
 ```
@@ -67,12 +65,12 @@ public class teamMemberDTO { }
 - Async metodlar **Async** suffix alır
 
 ```csharp
-✅ DOĞRU:
+[Tamamlandı] DOĞRU:
 public async Task<ProjectDto> GetProjectByIdAsync(int projectId)
 public void CalculateRiskScore()
 public async Task LoadTeamsAsync()
 
-❌ YANLIŞ:
+[Kapsam Dışı] YANLIŞ:
 public async Task<ProjectDto> getProject(int id)
 public void calc()
 ```
@@ -81,12 +79,12 @@ public void calc()
 - **PascalCase** kullanılır
 
 ```csharp
-✅ DOĞRU:
+[Tamamlandı] DOĞRU:
 public string ProjectName { get; set; }
 public int TeamId { get; set; }
 public bool IsActive { get; set; }
 
-❌ YANLIŞ:
+[Kapsam Dışı] YANLIŞ:
 public string projectName { get; set; }
 public int team_id { get; set; }
 ```
@@ -96,13 +94,13 @@ public int team_id { get; set; }
 - **camelCase** kullanılır
 
 ```csharp
-✅ DOĞRU:
+[Tamamlandı] DOĞRU:
 private readonly IProjectService _projectService;
 private readonly ITeamService _teamService;
 private List<ProjectDto> _allProjects;
 private bool _isEditMode;
 
-❌ YANLIŞ:
+[Kapsam Dışı] YANLIŞ:
 private IProjectService projectService;
 private List<ProjectDto> AllProjects;
 ```
@@ -111,19 +109,19 @@ private List<ProjectDto> AllProjects;
 - **camelCase** kullanılır
 
 ```csharp
-✅ DOĞRU:
+[Tamamlandı] DOĞRU:
 public void UpdateProject(int projectId, string projectName)
 var filteredTasks = tasks.Where(t => t.Status == "Active");
 int completionPercentage = CalculateCompletion();
 
-❌ YANLIŞ:
+[Kapsam Dışı] YANLIŞ:
 public void UpdateProject(int ProjectId, string project_name)
 var FilteredTasks = tasks.Where(t => t.Status == "Active");
 ```
 
 ---
 
-## 🎨 COLOR PALETTE
+## COLOR PALETTE
 
 ### Renk Yönetimi
 
@@ -132,13 +130,13 @@ Proje genelinde tutarlı renk kullanımı için `ColorPalette.cs` helper class k
 ```csharp
 using ProjectTracker.UI.Helpers;
 
-// ✅ DOĞRU - ColorPalette kullan
+// [Tamamlandı] DOĞRU - ColorPalette kullan
 this.BackColor = ColorPalette.BackgroundDeepNavy;
 panel.BackColor = ColorPalette.BackgroundSlateDark;
 btnSave.Appearance.BackColor = ColorPalette.AccentRoyalBlue;
 lblTitle.ForeColor = ColorPalette.TextPrimary;
 
-// ❌ YANLIŞ - Hardcoded renk kullanma
+// [Kapsam Dışı] YANLIŞ - Hardcoded renk kullanma
 this.BackColor = Color.FromArgb(26, 31, 38);
 panel.BackColor = Color.FromArgb(36, 43, 61);
 ```
@@ -186,19 +184,19 @@ Color statusColor = ColorPalette.GetStatusColor(ProjectStatus.Active);
 
 ---
 
-## 🖼️ FORM İSİMLENDİRMELERİ
+## FORM İSİMLENDİRMELERİ
 
 ### Form Class İsimleri
 - **Frm** prefix kullanılır
 
 ```csharp
-✅ DOĞRU:
+[Tamamlandı] DOĞRU:
 public partial class FrmLogin : XtraForm
 public partial class FrmDashboard : XtraForm
 public partial class FrmPendingWaitlist : XtraForm
 public partial class FrmMessage : XtraForm
 
-❌ YANLIŞ:
+[Kapsam Dışı] YANLIŞ:
 public partial class LoginForm : XtraForm
 public partial class Dashboard : XtraForm
 ```
@@ -208,7 +206,7 @@ public partial class Dashboard : XtraForm
 - **Content** veya **Control** suffix kullanılır
 
 ```csharp
-✅ DOĞRU:
+[Tamamlandı] DOĞRU:
 public partial class DashboardContent : UserControl      // Liste/Ana içerik
 public partial class ProjectsContent : UserControl       // Liste içeriği
 public partial class ProjectDetailControl : UserControl  // Detay/Edit formu
@@ -217,14 +215,14 @@ public partial class ReportsContent : UserControl        // Raporlar
 public partial class GitHubContent : UserControl         // GitHub Analytics
 public partial class UserSettingsContent : UserControl   // Kullanıcı ayarları
 
-❌ YANLIŞ:
+[Kapsam Dışı] YANLIŞ:
 public partial class FrmProjectsContent : UserControl    // UserControl'de Frm kullanma
 public partial class ucProjects : UserControl            // Anlaşılmaz kısaltma
 ```
 
 ---
 
-## 🎨 DEVEXPRESS KONTROL İSİMLENDİRMELERİ
+## DEVEXPRESS KONTROL İSİMLENDİRMELERİ
 
 ### Standart Prefix'ler
 
@@ -274,7 +272,7 @@ public partial class ProjectDetailControl : UserControl
 
 ---
 
-## 🎴 GÖRSEL KART OLUŞTURMA (FlowLayoutPanel)
+## GÖRSEL KART OLUŞTURMA (FlowLayoutPanel)
 
 ### Neden FlowLayoutPanel?
 
@@ -342,7 +340,7 @@ pnlTasksList.WrapContents = false;
 
 ---
 
-## 🔧 SERVICE KATMANI STANDARTLARI
+## SERVICE KATMANI STANDARTLARI
 
 ### Service Class Yapısı
 
@@ -373,7 +371,7 @@ public class ProjectService : IProjectService
 Audit log çağrıları **fire-and-forget** yapılmalıdır (DbContext concurrency hatası önlemek için):
 
 ```csharp
-// ✅ DOĞRU - Fire-and-forget
+// [Tamamlandı] DOĞRU - Fire-and-forget
 await _unitOfWork.SaveChangesAsync();
 
 _ = System.Threading.Tasks.Task.Run(async () =>
@@ -390,7 +388,7 @@ _ = System.Threading.Tasks.Task.Run(async () =>
     catch { /* Ignore audit log errors */ }
 });
 
-// ❌ YANLIŞ - Direkt await
+// [Kapsam Dışı] YANLIŞ - Direkt await
 await _unitOfWork.SaveChangesAsync();
 await _auditLogService.LogActivityAsync(...); // DbContext hatası verebilir!
 ```
@@ -398,7 +396,7 @@ await _auditLogService.LogActivityAsync(...); // DbContext hatası verebilir!
 ### GitHub Service Kullanımı
 
 ```csharp
-// ✅ DOĞRU - Optional dependency injection
+// [Tamamlandı] DOĞRU - Optional dependency injection
 public ProjectDetailControl(
     IProjectService projectService, 
     ITeamService teamService, 
@@ -418,7 +416,7 @@ if (_taskService != null)
 
 ---
 
-## 🌐 WEB API STANDARTLARI
+## WEB API STANDARTLARI
 
 ### Controller Yapısı
 
@@ -451,13 +449,13 @@ public class InvitationsController : ControllerBase
 ### Response Formatları
 
 ```csharp
-// ✅ DOĞRU - Tutarlı response format
+// [Tamamlandı] DOĞRU - Tutarlı response format
 return Ok(new { isValid = true, teamName = "...", message = "..." });
 return Ok(new { success = true, message = "İşlem başarılı." });
 return BadRequest(new { success = false, message = "Hata mesajı." });
 return StatusCode(500, new { success = false, message = ex.Message });
 
-// ❌ YANLIŞ - Tutarsız format
+// [Kapsam Dışı] YANLIŞ - Tutarsız format
 return Ok("Success");
 return BadRequest("Error");
 ```
@@ -482,7 +480,7 @@ app.UseCors("AllowAll");
 ### Veritabanı Başlatma
 
 ```csharp
-// ✅ DOĞRU - Try-catch ile
+// [Tamamlandı] DOĞRU - Try-catch ile
 try
 {
     using var scope = app.Services.CreateScope();
@@ -497,7 +495,7 @@ catch (Exception ex)
 
 ---
 
-## 📧 E-POSTA SERVİSİ STANDARTLARI
+## E-POSTA SERVİSİ STANDARTLARI
 
 ### EmailService Yapısı
 
@@ -523,12 +521,12 @@ public class EmailService
 ### E-posta Gönderimi
 
 ```csharp
-// ✅ DOĞRU - Async ve try-catch ile
+// [Tamamlandı] DOĞRU - Async ve try-catch ile
 public async Task<bool> SendEmailAsync(string to, string subject, string body)
 {
     if (!_isEnabled)
     {
-        Debug.WriteLine("📧 Email disabled, skipping...");
+        Debug.WriteLine(" Email disabled, skipping...");
         return true;
     }
 
@@ -540,12 +538,12 @@ public async Task<bool> SendEmailAsync(string to, string subject, string body)
         };
         
         await _smtpClient.SendMailAsync(message);
-        Debug.WriteLine($"✅ EMAIL SENT: To={to}, Subject={subject}");
+        Debug.WriteLine($"[Tamamlandı] EMAIL SENT: To={to}, Subject={subject}");
         return true;
     }
     catch (Exception ex)
     {
-        Debug.WriteLine($"❌ EMAIL FAILED: {ex.Message}");
+        Debug.WriteLine($"[Kapsam Dışı] EMAIL FAILED: {ex.Message}");
         return false;
     }
 }
@@ -554,12 +552,12 @@ public async Task<bool> SendEmailAsync(string to, string subject, string body)
 ### RemoteInvitationService Kullanımı
 
 ```csharp
-// ✅ DOĞRU - Enabled kontrolü ile
+// [Tamamlandı] DOĞRU - Enabled kontrolü ile
 public async Task<bool> SendInvitationToRemoteAsync(...)
 {
     if (!_isEnabled)
     {
-        Debug.WriteLine("📡 Remote API disabled, skipping...");
+        Debug.WriteLine(" Remote API disabled, skipping...");
         return true;  // Disabled ise başarılı say
     }
 
@@ -570,7 +568,7 @@ public async Task<bool> SendInvitationToRemoteAsync(...)
     }
     catch (Exception ex)
     {
-        Debug.WriteLine($"❌ Remote API error: {ex.Message}");
+        Debug.WriteLine($"[Kapsam Dışı] Remote API error: {ex.Message}");
         return false;  // Hata olsa bile uygulama devam etsin
     }
 }
@@ -592,7 +590,7 @@ public async Task<bool> SendInvitationToRemoteAsync(...)
   },
   "RemoteApi": {
     "Enabled": true,
-    "BaseUrl": "https://mehmeteminyilmaz.com/api"
+    "BaseUrl": "http://localhost:5000/api"
   },
   "AppSettings": {
     "InvitationBaseUrl": "https://mehmeteminyilmaz.github.io/projecttracker/accept-invite.html"
@@ -602,7 +600,7 @@ public async Task<bool> SendInvitationToRemoteAsync(...)
 
 ---
 
-## 💬 MESAJ KUTUSU KULLANIMI
+## MESAJ KUTUSU KULLANIMI
 
 ### FormStyleHelper Metodları
 
@@ -611,7 +609,7 @@ public async Task<bool> SendInvitationToRemoteAsync(...)
 ```csharp
 using ProjectTracker.UI.Helpers;
 
-// ✅ DOĞRU - FormStyleHelper kullan
+// [Tamamlandı] DOĞRU - FormStyleHelper kullan
 FormStyleHelper.ShowSuccess("Project created successfully!");
 FormStyleHelper.ShowError($"Error: {ex.Message}");
 FormStyleHelper.ShowWarning("You don't have permission.");
@@ -622,7 +620,7 @@ if (FormStyleHelper.ShowQuestion("Are you sure you want to delete?"))
     await DeleteAsync();
 }
 
-// ❌ YANLIŞ - XtraMessageBox kullanma
+// [Kapsam Dışı] YANLIŞ - XtraMessageBox kullanma
 XtraMessageBox.Show("Success!", "Info", MessageBoxButtons.OK);
 MessageBox.Show("Error occurred");
 ```
@@ -642,14 +640,14 @@ MessageBox.Show("Error occurred");
 
 ---
 
-## ⚡ ASYNC/AWAIT KURALLARI
+## ASYNC/AWAIT KURALLARI
 
 ### Async Void Metodlar
 
 Async void metodlar **sadece event handler'larda** kullanılmalı ve **mutlaka try-catch** içermelidir:
 
 ```csharp
-// ✅ DOĞRU
+// [Tamamlandı] DOĞRU
 private async void btnSave_Click(object sender, EventArgs e)
 {
     try
@@ -663,7 +661,7 @@ private async void btnSave_Click(object sender, EventArgs e)
     }
 }
 
-// ❌ YANLIŞ - Try-catch yok
+// [Kapsam Dışı] YANLIŞ - Try-catch yok
 private async void btnSave_Click(object sender, EventArgs e)
 {
     await SaveProjectAsync(); // Exception yakalanmaz!
@@ -675,7 +673,7 @@ private async void btnSave_Click(object sender, EventArgs e)
 Constructor'da fire-and-forget yerine Load event kullanın:
 
 ```csharp
-// ✅ DOĞRU
+// [Tamamlandı] DOĞRU
 public ProjectsContent(IProjectService projectService)
 {
     InitializeComponent();
@@ -684,7 +682,7 @@ public ProjectsContent(IProjectService projectService)
     this.Load += async (s, e) => await LoadProjectsAsync();
 }
 
-// ❌ YANLIŞ - Fire-and-forget
+// [Kapsam Dışı] YANLIŞ - Fire-and-forget
 public ProjectsContent(IProjectService projectService)
 {
     InitializeComponent();
@@ -696,7 +694,7 @@ public ProjectsContent(IProjectService projectService)
 
 ---
 
-## 🎯 EXCEPTION HANDLING
+## EXCEPTION HANDLING
 
 ### Standart Yapı
 
@@ -732,7 +730,7 @@ finally
 
 ---
 
-## 🗄️ VERİTABANI STANDARTLARI
+## VERİTABANI STANDARTLARI
 
 ### Veritabanı Adı
 ```
@@ -743,16 +741,16 @@ DboProjectTracker
 - **PascalCase** ve **çoğul**
 
 ```sql
-✅ DOĞRU: Users, Projects, Tasks, Teams, TeamMembers, AuditLogs
-❌ YANLIŞ: user, project, task, team_member
+[Tamamlandı] DOĞRU: Users, Projects, Tasks, Teams, TeamMembers, AuditLogs
+[Kapsam Dışı] YANLIŞ: user, project, task, team_member
 ```
 
 ### Kolon İsimleri
 - **PascalCase**
 
 ```sql
-✅ DOĞRU: ProjectId, ProjectName, TeamId, CreatedAt, IsActive
-❌ YANLIŞ: project_id, projectName, created_at
+[Tamamlandı] DOĞRU: ProjectId, ProjectName, TeamId, CreatedAt, IsActive
+[Kapsam Dışı] YANLIŞ: project_id, projectName, created_at
 ```
 
 ### Foreign Key İsimleri
@@ -766,7 +764,7 @@ public int CreatedByUserId { get; set; } // Users tablosuna FK
 
 ---
 
-## ✅ KOD YAZMA ÖNCESİ KONTROL LİSTESİ
+## [Tamamlandı] KOD YAZMA ÖNCESİ KONTROL LİSTESİ
 
 - [ ] Class isimleri PascalCase mi?
 - [ ] Method isimleri PascalCase mi?

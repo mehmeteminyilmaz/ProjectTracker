@@ -1,11 +1,12 @@
 # PROJECT TRACKER
 
 **Kurumsal Proje Yönetim Sistemi**  
-C# Windows Forms · DevExpress · Entity Framework Core 8.0 · ASP.NET Core Web API
+C# Windows Forms · DevExpress · Entity Framework Core 8.0 · Google Gemini AI · ASP.NET Core Web API
 
 [![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?style=flat-square&logo=dotnet)](https://dotnet.microsoft.com/)
 [![DevExpress](https://img.shields.io/badge/DevExpress-25.1.7-FF7200?style=flat-square&logo=devexpress)](https://www.devexpress.com/)
 [![SQL Server](https://img.shields.io/badge/SQL_Server-2019+-CC2927?style=flat-square&logo=microsoftsqlserver)](https://www.microsoft.com/sql-server)
+[![Gemini AI](https://img.shields.io/badge/Google_Gemini-AI_Assistant-1A73E8?style=flat-square&logo=googlegemini)](https://ai.google.dev/)
 [![License](https://img.shields.io/badge/License-Apache_2.0-2563EB?style=flat-square)](LICENSE.txt)
 
 ---
@@ -13,7 +14,6 @@ C# Windows Forms · DevExpress · Entity Framework Core 8.0 · ASP.NET Core Web 
 ## İçindekiler
 
 - [Proje Özeti](#proje-özeti)
-- [Canlı Demo & Linkler](#canlı-demo--linkler)
 - [Özellikler](#özellikler)
 - [Ekran Görüntüleri](#ekran-görüntüleri)
 - [Sistem Mimarisi](#sistem-mimarisi)
@@ -33,41 +33,28 @@ C# Windows Forms · DevExpress · Entity Framework Core 8.0 · ASP.NET Core Web 
 
 ## Proje Özeti
 
-**Project Tracker**, projelerin planlama, yürütme ve izleme süreçlerini tek bir merkezi yapı altında toplayan, akademik ve kurumsal gereksinimleri karşılayan bütünleşik bir yazılım çözümüdür.
+**Project Tracker**, projelerin planlama, yürütme ve izleme süreçlerini tek bir merkezi yapı altında toplayan, yapay zeka destekli analiz ve görev planlama yetenekleriyle donatılmış bütünleşik bir yazılım çözümüdür.
 
 ### Temel Hedefler
 
 - Projelerin merkezi yönetimi ve takibi
 - Görevlerin hiyerarşik organizasyonu (ana görev - alt görev)
 - Takım işbirliği ve üye yönetimi
+- Google Gemini tabanlı yapay zeka ile risk analizi ve otomatik görev önerileri
 - Veri odaklı karar destek mekanizmaları
 - Rol tabanlı yetkilendirme sistemi
 - GitHub entegrasyonu ile geliştirici performans analizi
 
-### Akademik Gereksinimler
-
-Bu proje **YMH 219 Nesne Tabanlı Programlama** dersi kapsamında geliştirilmiştir:
+### Mimari ve Mühendislik Standartları
 
 - 5 Katmanlı Mimari (N-Tier Architecture)
 - SOLID Prensipleri
 - Repository & Unit of Work Pattern
 - Dependency Injection
-- Akıllı Algoritmalar (Risk Skoru, Task-Commit Eşleştirme)
-- Kapsamlı Unit Test Desteği
+- Akıllı Algoritmalar (Risk Skoru, Task-Commit Eşleştirme, Kota Korumalı AI Önbellekleme)
+- 183 Birim Testi (15 servis kapsamı)
 - UML Diyagramları (UseCase, Class, Sequence, Activity, ER)
 - Kapsamlı Teknik Dokümantasyon
-
----
-
-## Canlı Demo & Linkler
-
-| Platform | Bağlantı | Açıklama |
-|----------|----------|----------|
-| **Web Sitesi** | [pt.mehmeteminyilmaz.com](https://pt.mehmeteminyilmaz.com) | Özel alan adı ile barındırılan tanıtım sitesi |
-| **API** | [mehmeteminyilmaz.com/api](https://mehmeteminyilmaz.com/api) | Plesk üzerinde barındırılan ASP.NET Core Web API |
-| **İndirme** | [GitHub Releases](https://github.com/mehmeteminyilmaz/ProjectTracker/releases/tag/v1.0.0) | Windows masaüstü uygulaması kurulum paketi |
-| **Kaynak Kod** | [github.com/mehmeteminyilmaz/ProjectTracker](https://github.com/mehmeteminyilmaz/ProjectTracker) | Ana GitHub deposu |
-| **Web Branch** | [web-github-pages](https://github.com/mehmeteminyilmaz/ProjectTracker/tree/web-github-pages) | Web sitesi kaynak kodları |
 
 ---
 
@@ -104,9 +91,19 @@ Bu proje **YMH 219 Nesne Tabanlı Programlama** dersi kapsamında geliştirilmi�
 | Takım Oluşturma | Yeni takım/workspace oluşturma | Aktif |
 | Üye Yönetimi | Üye ekleme, çıkarma, rol değiştirme | Aktif |
 | E-posta Davet | Gmail SMTP ile HTML davet e-postası | Aktif |
-| Web Davet Kabul | GitHub Pages üzerinden davet kabul | Aktif |
+| Uygulama İçi Davet Kabul | Gelen davetler ekranından veya REST API üzerinden onay | Aktif |
 | Takım Rolleri | Owner, Admin, Member rolleri | Aktif |
 | Davet Durumu | Pending, Accepted, Rejected, Expired | Aktif |
+
+### Yapay Zeka Asistanı (Google Gemini)
+
+| Özellik | Açıklama | Durum |
+|---------|----------|-------|
+| Proje Risk Analizi | Aktif proje ve görev verilerini değerlendirerek Türkçe risk raporu üretme | Aktif |
+| Otomatik Görev Önerisi | Proje fikrine veya hedefe göre alt görevler üretip seçili projeye tek tıkla aktarma | Aktif |
+| Canlı Model Keşfi | Google Gemini REST API üzerinden güncel ücretsiz modelleri dinamik listeleme | Aktif |
+| Kota ve Hız Koruması | Kayar pencereli dakikalık istek limiti, bekleme süresi ve HTTP 429 yönetimi | Aktif |
+| Akıllı Önbellek | SHA-256 tabanlı bellek içi yanıt önbelleği ile gereksiz kota tüketimini önleme | Aktif |
 
 ### GitHub Entegrasyonu
 
@@ -215,16 +212,16 @@ Bu proje **YMH 219 Nesne Tabanlı Programlama** dersi kapsamında geliştirilmi�
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                         1. KULLANICI ARAYÜZÜ (UI)                           │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│  Windows Forms (WinForms)              │  Web Sitesi (GitHub Pages)         │
-│  ├── FrmLogin                          │  ├── index.html (Tanıtım)          │
-│  ├── FrmRegister                       │  └── accept-invite.html (Davet)    │
-│  ├── FrmDashboard                      │                                    │
-│  │   ├── DashboardContent              │  Teknoloji:                        │
-│  │   ├── ProjectsContent               │  • HTML5 / CSS3 / JavaScript       │
-│  │   ├── TasksContent (Kanban/Grid)    │  • Vanilla JS (Framework yok)      │
-│  │   ├── TeamsContent                  │  • Responsive Design               │
+│  Windows Forms (WinForms - DevExpress) │  Harici Servis Entegrasyonları     │
+│  ├── FrmLogin / FrmRegister            │  ├── Google Gemini REST API        │
+│  ├── FrmDashboard                      │  │   ├── generateContent           │
+│  │   ├── DashboardContent              │  │   └── Canlı Model Keşfi         │
+│  │   ├── ProjectsContent               │  ├── GitHub REST API (Octokit)     │
+│  │   ├── TasksContent (Kanban/Grid)    │  └── Gmail SMTP (HTML E-posta)     │
+│  │   ├── TeamsContent                  │                                    │
 │  │   ├── ReportsContent                │                                    │
 │  │   ├── GitHubContent                 │                                    │
+│  │   ├── AIAsistanContent              │                                    │
 │  │   └── UserSettingsContent           │                                    │
 │  └── DevExpress UI Controls            │                                    │
 └─────────────────────────────────────────────────────────────────────────────┘
@@ -233,7 +230,7 @@ Bu proje **YMH 219 Nesne Tabanlı Programlama** dersi kapsamında geliştirilmi�
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                      2. İŞ MANTIĞI KATMANI (BUSINESS)                       │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│  Business Layer (14 Service)           │  Web API (ASP.NET Core 8.0)        │
+│  Business Layer (15 Service)           │  Web API (ASP.NET Core 8.0)        │
 │  ├── ProjectService                    │  ├── InvitationsController         │
 │  ├── TaskService                       │  │   ├── POST /create              │
 │  ├── TeamService                       │  │   ├── GET /validate             │
@@ -241,10 +238,11 @@ Bu proje **YMH 219 Nesne Tabanlı Programlama** dersi kapsamında geliştirilmi�
 │  ├── InvitationService                 │  │   ├── POST /decline             │
 │  ├── EmailService (Gmail SMTP)         │  │   └── GET /health               │
 │  ├── RemoteInvitationService           │  │                                 │
-│  ├── GitHubSyncService                 │  └── Swagger UI (Development)      │
+│  ├── GeminiAIService (Kota + Önbellek) │  └── Swagger UI (Development)      │
+│  ├── GitHubSyncService                 │                                    │
 │  ├── GitHubAnalyticsService            │                                    │
-│  ├── TokenPoolService                  │  Hosting: Plesk (IIS)              │
-│  ├── TaskMatchingService               │  URL: mehmeteminyilmaz.com/api     │
+│  ├── TokenPoolService                  │                                    │
+│  ├── TaskMatchingService               │                                    │
 │  ├── ReportService                     │                                    │
 │  ├── AuditLogService                   │                                    │
 │  └── AdvancedReportService             │                                    │
@@ -309,18 +307,11 @@ Bu proje **YMH 219 Nesne Tabanlı Programlama** dersi kapsamında geliştirilmi�
 └──────────────┘     └──────────────┘     └──────────────┘     └──────────────┘
        │                                                              │
        ▼                                                              ▼
-┌──────────────┐                                              ┌──────────────┐
-│ RemoteApi    │                                              │ GitHub Pages │
-│ Service      │                                              │ Web Sitesi   │
-│ (HTTP POST)  │                                              │  (Tanıtım &  │
-└──────────────┘                                              │ Davet Sayfa) │
-       │                                                      └──────────────┘
-       ▼                                                              │
-┌──────────────┐     ┌──────────────┐     ┌──────────────┐           │
-│  Plesk API   │◀────│  Invitations │◀────│  JavaScript  │◀──────────┘
-│   (Remote    │     │  Controller  │     │  fetch()     │
-│   /api/...)  │     │              │     │              │
-└──────────────┘     └──────────────┘     └──────────────┘
+┌──────────────┐     ┌──────────────┐                          ┌──────────────┐
+│ Invitation   │────▶│  ASP.NET     │◀─────────────────────────│ Uygulama İçi │
+│ Service      │     │  Web API     │                          │ Davet Onayı  │
+│ (Yerel DB)   │     │ (/api/...)   │                          │ veya REST API│
+└──────────────┘     └──────────────┘                          └──────────────┘
 ```
 
 ---
@@ -540,6 +531,7 @@ ProjectTracker/
 │   │   │   ├── TaskDto.cs, CreateTaskDto.cs, UpdateTaskDto.cs
 │   │   │   ├── TeamDto.cs, CreateTeamDto.cs, UpdateTeamDto.cs
 │   │   │   ├── TeamMemberDto.cs, TeamInvitationDto.cs
+│   │   │   ├── AIDtos.cs                      # Yapay zeka istek/yanıt DTO tanımları
 │   │   │   ├── GitHubDtos.cs                  # GitHub DTO tanımları
 │   │   │   ├── ActivityDto.cs, RoleDto.cs
 │   │   │   └── Analytics/                     # Analitik DTO tanımları
@@ -557,6 +549,7 @@ ProjectTracker/
 │   │   │   │   ├── IInvitationService.cs
 │   │   │   │   ├── IEmailService.cs
 │   │   │   │   ├── IAuditLogService.cs
+│   │   │   │   ├── IAIService.cs
 │   │   │   │   └── ICurrentUserService.cs
 │   │   │   ├── IReportService.cs
 │   │   │   ├── IAdvancedReportService.cs
@@ -573,6 +566,7 @@ ProjectTracker/
 │   │   │   ├── AuditLogService.cs             # Aktivite kaydı
 │   │   │   ├── ReportService.cs               # PDF/Excel export
 │   │   │   ├── AdvancedReportService.cs       # Gelişmiş analitik
+│   │   │   ├── GeminiAIService.cs             # Google Gemini AI servisi (kota + önbellek)
 │   │   │   ├── GitHubSyncService.cs           # GitHub senkronizasyonu
 │   │   │   ├── GitHubAnalyticsService.cs      # GitHub analizi
 │   │   │   ├── TokenPoolService.cs            # Token havuzu yönetimi
@@ -611,6 +605,7 @@ ProjectTracker/
 │   │   │   │       ├── MyInvitationsContent.cs# Gelen davetler
 │   │   │   │       ├── ReportsContent.cs      # Raporlar
 │   │   │   │       ├── GitHubContent.cs       # GitHub analytics
+│   │   │   │       ├── AIAsistanContent.cs    # Yapay zeka asistanı ekranı
 │   │   │   │       └── UserSettingsContent.cs # Kullanıcı ayarları
 │   │   │   │
 │   │   │   └── Common/
@@ -619,6 +614,7 @@ ProjectTracker/
 │   │   ├── Helpers/
 │   │   │   ├── ColorPalette.cs                # Renk paleti (Slate Blue Theme)
 │   │   │   ├── FormStyleHelper.cs             # Form stil yardımcıları
+│   │   │   ├── TurkishTextHelper.cs           # Durum/rol Türkçe metin dönüştürücü
 │   │   │   ├── SessionManager.cs              # Oturum yönetimi
 │   │   │   └── CurrentUserService.cs          # Mevcut kullanıcı servisi
 │   │   │
@@ -658,38 +654,19 @@ ProjectTracker/
 │           ├── GitHubAnalyticsServiceTests.cs
 │           ├── TokenPoolServiceTests.cs
 │           ├── TaskMatchingServiceTests.cs
-│           └── RemoteInvitationServiceTests.cs
+│           ├── RemoteInvitationServiceTests.cs
+│           └── GeminiAIServiceTests.cs
 │
-├── docs/                                      [GitHub Pages + Dokümantasyon]
-│   ├── index.html                             # Tanıtım sayfası
-│   ├── accept-invite.html                     # Davet kabul sayfası
-│   ├── CNAME                                  # pt.mehmeteminyilmaz.com
-│   ├── css/
-│   ├── js/
-│   │   └── config.js                          # API URL yapılandırması
-│   ├── UML/
-│   ├── Screenshots/
-│   └── Reports/
-│
-├── web/                                       [Web Sitesi - Geliştirme]
-│   ├── index.html
-│   ├── accept-invite.html
-│   ├── css/
-│   └── js/
-│
-├── bank/                                      [Geliştirme Notları]
-│   ├── GITHUB_INTEGRATION_README.md
-│   ├── GITHUB_INTEGRATION_ROADMAP.md
-│   ├── PROJE_TANITIM_RAPORU.md
-│   └── ... (diğer faz dokümanları)
+├── docs/                                      [Proje Dokümantasyonu]
+│   ├── GELISTIRME_PLANI.md                    # Yapay zeka ve geliştirme yol haritası
+│   ├── UML/                                   # UML ve ER diyagramları
+│   ├── Screenshots/                           # Uygulama ekran görüntüleri
+│   └── Reports/                               # Analiz, maliyet ve test raporları
 │
 ├── SeedDataScript/
 │   ├── seed.sql                               # Başlangıç verileri
 │   ├── add_pending_role.sql                   # Pending rol ekleme
-│   └── plesk_invitations_table.sql            # Plesk veritabanı scripti
-│
-├── publish/
-│   └── api/                                   # API yayın çıktısı
+│   └── plesk_invitations_table.sql            # Davet veritabanı tablo scripti
 │
 ├── ProjectTracker.sln                         # Solution dosyası
 ├── README.md                                  # Proje dokümantasyonu
@@ -702,27 +679,26 @@ ProjectTracker/
 
 ## Kurulum
 
-### Son Kullanıcı Kurulumu (Setup.exe)
+### Hızlı Başlangıç (Derlenmiş Sürüm)
 
-Uygulamayı doğrudan çalıştırmak için aşağıdaki adımları takip edebilirsiniz:
+Uygulamayı yerel ortamda çalıştırmak için aşağıdaki adımları takip edebilirsiniz:
 
-1. **Kurulum Paketi:** [ProjectTracker v1.0.0 İndir](https://github.com/mehmeteminyilmaz/ProjectTracker/releases/tag/v1.0.0) bağlantısından kurulum dosyasını indirin.
-2. **Kurulum Sihirbazı:** `ProjectTrackerSetup.exe` dosyasını çalıştırın ve kurulum adımlarını tamamlayın (**Next > Next > Install > Finish**).
-3. **SQL Server Gereksinimi:** Sisteminizde SQL Server yüklü değilse ücretsiz [SQL Server Express](https://www.microsoft.com/sql-server/sql-server-downloads) sürümünü kurun.
-4. **Veritabanı Bağlantısı:** Uygulama klasöründeki `appsettings.json` dosyasını açarak bağlantı cümlenizi yapılandırın:
+1. **SQL Server Gereksinimi:** Sisteminizde SQL Server LocalDB veya ücretsiz [SQL Server Express](https://www.microsoft.com/sql-server/sql-server-downloads) yüklü olmalıdır.
+2. **Veritabanı Bağlantısı:** Uygulama klasöründeki `appsettings.json` dosyasını açarak bağlantı cümlenizi yapılandırın:
 
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Server=.;Database=ProjectTrackerDb;Trusted_Connection=True;TrustServerCertificate=True;"
+    "DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=ProjectTrackerDb;Trusted_Connection=True;TrustServerCertificate=True;"
   }
 }
 ```
 
-- Yerel örnekler: `Server=.` veya `Server=(localdb)\MSSQLLocalDB`
+- LocalDB: `Server=(localdb)\MSSQLLocalDB`
+- Yerel tam sürüm: `Server=.`
 - SQL Express: `Server=.\SQLEXPRESS`
 
-5. **Uygulamayı Başlatma:** Masaüstü kısayolundan uygulamayı açın. Veritabanı ve tablolar ilk açılışta otomatik olarak oluşturulur.
+3. **Uygulamayı Başlatma:** `ProjectTracker.UI.exe` uygulamasını çalıştırın. Veritabanı ve başlangıç tabloları ilk açılışta otomatik olarak oluşturulur.
 
 #### Varsayılan Giriş Bilgileri
 
@@ -776,10 +752,10 @@ copy src\ProjectTracker.UI\appsettings.example.json src\ProjectTracker.UI\appset
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Server=.;Database=ProjectTrackerDb;Trusted_Connection=True;TrustServerCertificate=True;"
+    "DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=ProjectTrackerDb;Trusted_Connection=True;TrustServerCertificate=True;"
   },
   "Email": {
-    "Enabled": true,
+    "Enabled": false,
     "SmtpHost": "smtp.gmail.com",
     "SmtpPort": 587,
     "Username": "your-email@gmail.com",
@@ -789,11 +765,17 @@ copy src\ProjectTracker.UI\appsettings.example.json src\ProjectTracker.UI\appset
     "EnableSsl": true
   },
   "RemoteApi": {
-    "Enabled": true,
-    "BaseUrl": "https://mehmeteminyilmaz.com/api"
+    "Enabled": false,
+    "BaseUrl": "http://localhost:5000/api"
   },
-  "AppSettings": {
-    "InvitationBaseUrl": "https://pt.mehmeteminyilmaz.com/accept-invite.html"
+  "AI": {
+    "Provider": "Gemini",
+    "ApiKey": "your-free-gemini-api-key",
+    "Model": "gemini-3.5-flash-lite",
+    "MaxRequestsPerMinute": 10,
+    "CooldownSeconds": 3,
+    "CacheMinutes": 10,
+    "MaxOutputTokens": 650
   }
 }
 ```
@@ -825,8 +807,8 @@ E-posta davet sistemini kullanmak için Gmail Uygulama Şifresi gereklidir:
 | Özellik | Değer |
 |---------|-------|
 | **Framework** | ASP.NET Core 8.0 Minimal API |
-| **Hosting** | Plesk (Windows Server + IIS) |
-| **Production URL** | https://mehmeteminyilmaz.com/api |
+| **Barındırma** | IIS / Kestrel |
+| **Varsayılan Adres** | `http://localhost:5000` |
 | **Swagger** | Development ortamında aktif |
 
 ### Endpoint Listesi
@@ -1068,30 +1050,32 @@ var statusColor = ColorPalette.GetProjectStatusColor(project.Status);
 
 ## Sürüm Notları
 
-### v1.2.0 - Final Release
+### v1.3.0 - Yapay Zeka Asistanı & Tam Türkçe Deneyim
 
 #### Yeni Özellikler
-- 14 servis için kapsamlı unit test kapsamı
+- Google Gemini tabanlı Yapay Zeka Asistanı (`GeminiAIService`, `AIAsistanContent`)
+- Canlı ücretsiz model keşfi, dakikalık kota koruma ve SHA-256 yanıt önbelleği
+- Yapay zeka tarafından önerilen görevleri seçili projeye tek tıkla aktarma
+- Tüm ekranlar, grafikler, doğrulama mesajları, e-posta şablonları ve PDF/Excel raporları için tam Türkçe arayüz
+- PDF rapor çıktılarında Türkçe Unicode font desteği
+- 183 birim testi (15 servis kapsamı)
+
+### v1.2.0 - Analitik & Dokümantasyon Sürümü
+
+#### Yeni Özellikler
+- Kapsamlı birim test altyapısı
 - UML diyagramları (UseCase, Class, Sequence, Activity, ER)
 - GANTT iş akış diyagramı
 - Maliyet kestirim raporu
 - Test dokümantasyonu
-- Akademik proje raporu (Markdown)
-
-#### Dokümantasyon
-- Tüm UML diyagramları tamamlandı
-- Ekran görüntüleri güncellendi (24 adet)
-- README kapsamlı şekilde yenilendi
 
 ### v1.1.0 - Web API & Davet Sistemi
 
 #### Yeni Özellikler
 - ASP.NET Core 8.0 Web API - Davet yönetimi için RESTful API
-- GitHub Pages Web Sitesi - Tanıtım ve davet kabul sayfası
 - Gmail SMTP Entegrasyonu - HTML şablonlu e-posta gönderimi
-- Çift Veritabanı Mimarisi - Yerel + Uzak (Plesk) veritabanı desteği
+- Çift Veritabanı Mimarisi - Yerel + Uzak veritabanı desteği
 - RemoteInvitationService - Masaüstü uygulamasından API'ye davet gönderimi
-- Özel Alan Adı - `pt.mehmeteminyilmaz.com`
 
 #### Teknik Detaylar
 - Minimal API mimarisi

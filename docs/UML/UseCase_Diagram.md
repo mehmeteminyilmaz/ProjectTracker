@@ -46,7 +46,7 @@
 │        ├──► [Dashboard Görüntüle]                                              │
 │        ├──► [Proje Listesi Görüntüle]                                          │
 │        ├──► [Görev Listesi Görüntüle]                                          │
-│        ├──► [Görev Durumu Güncelle] ──► 📧 E-posta bildirimi                   │
+│        ├──► [Görev Durumu Güncelle] ──►  E-posta bildirimi                   │
 │        ├──► [Görev Yorumu Ekle]                                                │
 │        ├──► [Zaman Kaydı Ekle]                                                 │
 │        ├──► [Profil Düzenle]                                                   │
@@ -62,12 +62,12 @@
 │          ├──► [Proje Düzenle]                                                  │
 │          ├──► [Proje Sil]                                                      │
 │          ├──► [Görev Oluştur]                                                  │
-│          ├──► [Görev Ata] ──► 📧 E-posta bildirimi (atanan kişiye)             │
+│          ├──► [Görev Ata] ──►  E-posta bildirimi (atanan kişiye)             │
 │          ├──► [Görev Düzenle]                                                  │
 │          ├──► [Görev Sil]                                                      │
 │          ├──► [Takım Oluştur]                                                  │
 │          ├──► [Takım Düzenle]                                                  │
-│          ├──► [Üye Davet Et] ──► 📧 E-posta bildirimi (davet linki)            │
+│          ├──► [Üye Davet Et] ──►  E-posta bildirimi (davet linki)            │
 │          ├──► [Üye Rolü Değiştir]                                              │
 │          ├──► [GitHub Repo Bağla]                                              │
 │          ├──► [Risk Analizi Görüntüle]                                         │
@@ -92,7 +92,7 @@
 └─────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 📧 E-posta Bildirim Sistemi
+### E-posta Bildirim Sistemi
 
 Sistem aşağıdaki durumlarda otomatik e-posta gönderir:
 
@@ -291,5 +291,4 @@ Alternatif Akış:
 
 ---
 
-**Oluşturulma Tarihi:** 6 Ocak 2026  
 **Proje:** Project Tracker v1.0
