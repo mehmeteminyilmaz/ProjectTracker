@@ -490,6 +490,47 @@ namespace ProjectTracker.UI.Helpers
             panel.BringToFront();
         }
 
+        /// <summary>
+        /// Bir kontrol içindeki tüm DevExpress SimpleButton bileşenlerine
+        /// koyu temaya uyumlu düz (flat) stil uygular ve okunabilir kontrast sağlar.
+        /// </summary>
+        public static void ApplyDarkButtonsRecursive(Control root)
+        {
+            foreach (Control ctrl in root.Controls)
+            {
+                if (ctrl is SimpleButton btn)
+                {
+                    btn.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+                    btn.Cursor = Cursors.Hand;
+
+                    // Renkli (birincil/başarı/tehlike) butonların arka planını koru
+                    var bg = btn.Appearance.BackColor;
+                    bool isLightOrEmpty = bg == Color.Empty || bg == Color.Transparent || (bg.R > 210 && bg.G > 210 && bg.B > 210);
+
+                    if (isLightOrEmpty)
+                    {
+                        btn.Appearance.BackColor = ColorPalette.BackgroundSlateLight;
+                        btn.Appearance.ForeColor = ColorPalette.TextPrimary;
+                        btn.Appearance.Options.UseBackColor = true;
+                        btn.Appearance.Options.UseForeColor = true;
+                        btn.AppearanceHovered.BackColor = ColorPalette.BorderSlate;
+                        btn.AppearanceHovered.Options.UseBackColor = true;
+                    }
+                    else
+                    {
+                        btn.Appearance.Options.UseBackColor = true;
+                        btn.Appearance.ForeColor = Color.White;
+                        btn.Appearance.Options.UseForeColor = true;
+                    }
+                }
+
+                if (ctrl.HasChildren)
+                {
+                    ApplyDarkButtonsRecursive(ctrl);
+                }
+            }
+        }
+
         #endregion
     }
 }

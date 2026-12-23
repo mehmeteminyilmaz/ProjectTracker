@@ -344,6 +344,7 @@ namespace ProjectTracker.UI.Forms.Dashboard
 
             // Load new content
             content.Dock = DockStyle.Fill;
+            FormStyleHelper.ApplyDarkButtonsRecursive(content);
             pnlContent.Controls.Add(content);
 
             _currentContent = content;
