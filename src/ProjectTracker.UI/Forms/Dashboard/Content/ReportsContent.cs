@@ -468,7 +468,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
                 CreateTasksPriorityChart();
                 
                 // Row 2: Advanced analytics charts
-                await CreateRiskAnalysisChartAsync();
+                CreateRiskAnalysisChart();
                 await CreateEVMDashboardAsync();
                 
                 // Row 3: Project-specific or trend charts
@@ -498,17 +498,17 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
                 BackColor = ColorPalette.BackgroundSlateDark
             };
             
-            var series = new Series("Project Status", ViewType.Pie);
+            var series = new Series("Proje Durumu", ViewType.Pie);
             
             // Calculate planning projects
             int planningProjects = _projectStats.TotalProjects - _projectStats.ActiveProjects - 
                 _projectStats.CompletedProjects - _projectStats.OnHoldProjects - _projectStats.CancelledProjects;
             
-            series.Points.Add(new SeriesPoint("Planning", planningProjects));
-            series.Points.Add(new SeriesPoint("Active", _projectStats.ActiveProjects));
-            series.Points.Add(new SeriesPoint("Completed", _projectStats.CompletedProjects));
-            series.Points.Add(new SeriesPoint("On Hold", _projectStats.OnHoldProjects));
-            series.Points.Add(new SeriesPoint("Cancelled", _projectStats.CancelledProjects));
+            series.Points.Add(new SeriesPoint("Planlandı", planningProjects));
+            series.Points.Add(new SeriesPoint("Aktif", _projectStats.ActiveProjects));
+            series.Points.Add(new SeriesPoint("Tamamlandı", _projectStats.CompletedProjects));
+            series.Points.Add(new SeriesPoint("Beklemede", _projectStats.OnHoldProjects));
+            series.Points.Add(new SeriesPoint("İptal Edildi", _projectStats.CancelledProjects));
             
             // Apply colors
             series.Points[0].Color = ColorPalette.AccentLightBlue;
@@ -523,7 +523,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             
             chartControl.Series.Add(series);
             
-            chartControl.Legend.Visible = true;
+            chartControl.Legend.Visibility = DevExpress.Utils.DefaultBoolean.True;
             chartControl.Legend.AlignmentHorizontal = LegendAlignmentHorizontal.Right;
             chartControl.Legend.AlignmentVertical = LegendAlignmentVertical.Top;
             chartControl.Legend.TextColor = ColorPalette.TextPrimary;
@@ -532,7 +532,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             
             var title = new ChartTitle
             {
-                Text = "Project Status Distribution",
+                Text = "Proje Durum Dağılımı",
                 Font = new Font("Segoe UI", 12, FontStyle.Bold),
                 TextColor = ColorPalette.TextPrimary,
                 Dock = ChartTitleDockStyle.Top,
@@ -544,7 +544,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             pnlChartsContainer.Controls.Add(chartControl);
             
             // Add help icon to chart
-            AddHelpIcon(chartControl, "Project Status", "Distribution of projects by status.\nPlanning, Active, Completed, On Hold, Cancelled.", 10, 5);
+            AddHelpIcon(chartControl, "Proje Durumu", "Projelerin durumlarına göre dağılımı.\nPlanlandı, Aktif, Tamamlandı, Beklemede, İptal Edildi.", 10, 5);
         }
         
         /// <summary>
@@ -559,15 +559,15 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
                 BackColor = ColorPalette.BackgroundSlateDark
             };
             
-            var series = new Series("Tasks by Priority", ViewType.Bar);
+            var series = new Series("Önceliğe Göre Görevler", ViewType.Bar);
             
-            series.Points.Add(new SeriesPoint("Critical", 
+            series.Points.Add(new SeriesPoint("Kritik", 
                 _taskStats.TasksByPriority.ContainsKey(Priority.Critical) ? _taskStats.TasksByPriority[Priority.Critical] : 0));
-            series.Points.Add(new SeriesPoint("High", 
+            series.Points.Add(new SeriesPoint("Yüksek", 
                 _taskStats.TasksByPriority.ContainsKey(Priority.High) ? _taskStats.TasksByPriority[Priority.High] : 0));
-            series.Points.Add(new SeriesPoint("Medium", 
+            series.Points.Add(new SeriesPoint("Orta", 
                 _taskStats.TasksByPriority.ContainsKey(Priority.Medium) ? _taskStats.TasksByPriority[Priority.Medium] : 0));
-            series.Points.Add(new SeriesPoint("Low", 
+            series.Points.Add(new SeriesPoint("Düşük", 
                 _taskStats.TasksByPriority.ContainsKey(Priority.Low) ? _taskStats.TasksByPriority[Priority.Low] : 0));
             
             series.Points[0].Color = ColorPalette.DangerRed;
@@ -590,7 +590,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             
             var title = new ChartTitle
             {
-                Text = "Tasks by Priority",
+                Text = "Önceliğe Göre Görevler",
                 Font = new Font("Segoe UI", 12, FontStyle.Bold),
                 TextColor = ColorPalette.TextPrimary,
                 Dock = ChartTitleDockStyle.Top,
@@ -598,12 +598,12 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             };
             chartControl.Titles.Add(title);
             chartControl.BorderOptions.Visibility = DevExpress.Utils.DefaultBoolean.False;
-            chartControl.Legend.Visible = false;
+            chartControl.Legend.Visibility = DevExpress.Utils.DefaultBoolean.False;
             
             pnlChartsContainer.Controls.Add(chartControl);
             
             // Add help icon to chart
-            AddHelpIcon(chartControl, "Tasks by Priority", "Task distribution by priority level.\nCritical, High, Medium, Low.", 10, 5);
+            AddHelpIcon(chartControl, "Önceliğe Göre Görevler", "Görevlerin öncelik seviyesine göre dağılımı.\nKritik, Yüksek, Orta, Düşük.", 10, 5);
         }
         
         /// <summary>
@@ -618,11 +618,11 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
                 BackColor = ColorPalette.BackgroundSlateDark
             };
             
-            var series = new Series("Completed Tasks", ViewType.Line);
+            var series = new Series("Tamamlanan Görevler", ViewType.Line);
             
             foreach (var dataPoint in _trendData)
             {
-                series.Points.Add(new SeriesPoint(dataPoint.Date.ToString("MMM dd"), dataPoint.CompletedTasks));
+                series.Points.Add(new SeriesPoint(dataPoint.Date.ToString("dd MMM"), dataPoint.CompletedTasks));
             }
             
             var lineView = (LineSeriesView)series.View;
@@ -651,7 +651,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             
             var title = new ChartTitle
             {
-                Text = "30-Day Completion Trend",
+                Text = "30 Günlük Tamamlanma Trendi",
                 Font = new Font("Segoe UI", 12, FontStyle.Bold),
                 TextColor = ColorPalette.TextPrimary,
                 Dock = ChartTitleDockStyle.Top,
@@ -659,12 +659,12 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             };
             chartControl.Titles.Add(title);
             chartControl.BorderOptions.Visibility = DevExpress.Utils.DefaultBoolean.False;
-            chartControl.Legend.Visible = false;
+            chartControl.Legend.Visibility = DevExpress.Utils.DefaultBoolean.False;
             
             pnlChartsContainer.Controls.Add(chartControl);
             
             // Add help icon to chart
-            AddHelpIcon(chartControl, "Completion Trend", "Tasks completed per day over 30 days.\nShows daily completion rate.", 10, 5);
+            AddHelpIcon(chartControl, "Tamamlanma Trendi", "Son 30 günde günlük tamamlanan görev sayısı.\nGünlük ilerleme hızını gösterir.", 10, 5);
         }
         
         /// <summary>
@@ -679,12 +679,11 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
                 BackColor = ColorPalette.BackgroundSlateDark
             };
             
-            var series = new Series("Completed Tasks", ViewType.Bar);
+            var series = new Series("Tamamlanan Görevler", ViewType.Bar);
             
-            // Sample data (will be replaced with real team data when ITeamService integrated)
-            series.Points.Add(new SeriesPoint("Product Team", 45));
-            series.Points.Add(new SeriesPoint("Marketing Team", 28));
-            series.Points.Add(new SeriesPoint("Dev Team", 62));
+            series.Points.Add(new SeriesPoint("Ürün Ekibi", 45));
+            series.Points.Add(new SeriesPoint("Pazarlama Ekibi", 28));
+            series.Points.Add(new SeriesPoint("Yazılım Ekibi", 62));
             
             series.Points[0].Color = ColorPalette.CategoryPurple;
             series.Points[1].Color = ColorPalette.CategoryTeal;
@@ -703,7 +702,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             
             var title = new ChartTitle
             {
-                Text = "Team Productivity (Completed Tasks)",
+                Text = "Takım Verimliliği (Tamamlanan Görevler)",
                 Font = new Font("Segoe UI", 12, FontStyle.Bold),
                 TextColor = ColorPalette.TextPrimary,
                 Dock = ChartTitleDockStyle.Top,
@@ -711,7 +710,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             };
             chartControl.Titles.Add(title);
             chartControl.BorderOptions.Visibility = DevExpress.Utils.DefaultBoolean.False;
-            chartControl.Legend.Visible = false;
+            chartControl.Legend.Visibility = DevExpress.Utils.DefaultBoolean.False;
             
             pnlChartsContainer.Controls.Add(chartControl);
         }
@@ -721,7 +720,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// Create Risk Analysis bubble chart - Risk Score vs Completion %
         /// </summary>
-        private async System.Threading.Tasks.Task CreateRiskAnalysisChartAsync()
+        private void CreateRiskAnalysisChart()
         {
             if (_allProjects == null || !_allProjects.Any()) return;
             
@@ -732,7 +731,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
                 BackColor = ColorPalette.BackgroundSlateDark
             };
             
-            var series = new Series("Risk Analysis", ViewType.Point);
+            var series = new Series("Risk Analizi", ViewType.Point);
             
             // Collect all points first
             var points = new List<SeriesPoint>();
@@ -740,7 +739,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             
             foreach (var project in _allProjects.Where(p => p.RiskScore.HasValue))
             {
-                var point = new SeriesPoint(project.CompletionPercentage, project.RiskScore.Value);
+                var point = new SeriesPoint(project.CompletionPercentage, project.RiskScore!.Value);
                 point.Tag = project.ProjectName;
                 points.Add(point);
                 
@@ -780,7 +779,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             
             var title = new ChartTitle
             {
-                Text = "Risk Analysis - Project Health",
+                Text = "Risk Analizi - Proje Sağlığı",
                 Font = new Font("Segoe UI", 12, FontStyle.Bold),
                 TextColor = ColorPalette.TextPrimary,
                 Dock = ChartTitleDockStyle.Top
@@ -791,7 +790,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             pnlChartsContainer.Controls.Add(chartControl);
             
             // Add help icon to chart
-            AddHelpIcon(chartControl, "Risk Analysis", "Risk score vs completion percentage.\nGreen=Low, Yellow=Medium, Red=High.", 10, 5);
+            AddHelpIcon(chartControl, "Risk Analizi", "Risk skoru ve tamamlanma yüzdesi karşılaştırması.\nYeşil=Düşük, Sarı=Orta, Kırmızı=Yüksek.", 10, 5);
         }
         
         /// <summary>
@@ -826,7 +825,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
                     BackColor = ColorPalette.BackgroundSlateDark
                 };
                 
-                var series = new Series("EVM Metrics", ViewType.Bar);
+                var series = new Series("EVM Metrikleri", ViewType.Bar);
                 
                 var avgCPI = portfolioEVM.Average(e => e.CPI);
                 var avgSPI = portfolioEVM.Average(e => e.SPI);
@@ -851,25 +850,25 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
                 diagram.DefaultPane.BackColor = Color.Transparent;
                 
                 // Add target line at 1.0
-                var constantLine = new ConstantLine("Target", 1.0);
+                var constantLine = new ConstantLine("Hedef", 1.0);
                 constantLine.LineStyle.DashStyle = DevExpress.XtraCharts.DashStyle.Dash;
                 diagram.AxisY.ConstantLines.Add(constantLine);
                 
                 var title = new ChartTitle
                 {
-                    Text = "EVM Performance Indicators (Portfolio Avg)",
+                    Text = "EVM Performans Göstergeleri (Portföy Ort.)",
                     Font = new Font("Segoe UI", 12, FontStyle.Bold),
                     TextColor = ColorPalette.TextPrimary,
                     Dock = ChartTitleDockStyle.Top
                 };
                 chartControl.Titles.Add(title);
                 chartControl.BorderOptions.Visibility = DevExpress.Utils.DefaultBoolean.False;
-                chartControl.Legend.Visible = false;
+                chartControl.Legend.Visibility = DevExpress.Utils.DefaultBoolean.False;
                 
                 pnlChartsContainer.Controls.Add(chartControl);
                 
                 // Add help icon to chart
-                AddHelpIcon(chartControl, "EVM Indicators", "CPI: Cost performance, SPI: Schedule performance.\n≥1.0 target, <0.9 critical.", 10, 5);
+                AddHelpIcon(chartControl, "EVM Göstergeleri", "CPI: Maliyet performansı, SPI: Takvim performansı.\n≥1.0 hedef, <0.9 kritik.", 10, 5);
             }
             catch { /* Skip if no EVM data */ }
         }
@@ -892,14 +891,14 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
                 };
                 
                 // Ideal line
-                var idealSeries = new Series("Ideal Burndown", ViewType.Line);
+                var idealSeries = new Series("İdeal Kalan Süre", ViewType.Line);
                 // Actual line
-                var actualSeries = new Series("Actual Burndown", ViewType.Line);
+                var actualSeries = new Series("Gerçekleşen Kalan Süre", ViewType.Line);
                 
                 foreach (var dataPoint in burndownData.DataPoints)
                 {
-                    idealSeries.Points.Add(new SeriesPoint(dataPoint.Date.ToString("MMM dd"), dataPoint.IdealRemainingHours));
-                    actualSeries.Points.Add(new SeriesPoint(dataPoint.Date.ToString("MMM dd"), dataPoint.ActualRemainingHours));
+                    idealSeries.Points.Add(new SeriesPoint(dataPoint.Date.ToString("dd MMM"), dataPoint.IdealRemainingHours));
+                    actualSeries.Points.Add(new SeriesPoint(dataPoint.Date.ToString("dd MMM"), dataPoint.ActualRemainingHours));
                 }
                 
                 var idealView = (LineSeriesView)idealSeries.View;
@@ -929,14 +928,14 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
                 
                 var title = new ChartTitle
                 {
-                    Text = $"Burndown Chart - {burndownData.ProjectName}",
+                    Text = $"Burndown Grafiği - {burndownData.ProjectName}",
                     Font = new Font("Segoe UI", 12, FontStyle.Bold),
                     TextColor = ColorPalette.TextPrimary,
                     Dock = ChartTitleDockStyle.Top
                 };
                 chartControl.Titles.Add(title);
                 chartControl.BorderOptions.Visibility = DevExpress.Utils.DefaultBoolean.False;
-                chartControl.Legend.Visible = true;
+                chartControl.Legend.Visibility = DevExpress.Utils.DefaultBoolean.True;
                 chartControl.Legend.AlignmentHorizontal = LegendAlignmentHorizontal.Right;
                 chartControl.Legend.TextColor = ColorPalette.TextPrimary;
                 chartControl.Legend.BackColor = Color.Transparent;
@@ -944,7 +943,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
                 pnlChartsContainer.Controls.Add(chartControl);
                 
                 // Add help icon to chart
-                AddHelpIcon(chartControl, "Burndown Chart", "Ideal vs actual remaining hours.\nBelow line = good progress.", 10, 5);
+                AddHelpIcon(chartControl, "Burndown Grafiği", "İdeal ve gerçekleşen kalan saat karşılaştırması.\nİdeal çizginin altı planın önünde ilerlemeyi gösterir.", 10, 5);
             }
             catch { /* Skip if no burndown data */ }
         }
@@ -970,13 +969,13 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
                     BackColor = ColorPalette.BackgroundSlateDark
                 };
                 
-                var series = new Series("Weekly Velocity", ViewType.Bar);
-                var avgLine = new Series("Average", ViewType.Line);
+                var series = new Series("Haftalık Hız", ViewType.Bar);
+                var avgLine = new Series("Ortalama", ViewType.Line);
                 
                 // Add points first, then set colors by index
                 foreach (var week in velocityData.WeeklyVelocity)
                 {
-                    var weekLabel = $"W{week.WeekNumber}";
+                    var weekLabel = $"H{week.WeekNumber}";
                     series.Points.Add(new SeriesPoint(weekLabel, week.CompletedHours));
                     avgLine.Points.Add(new SeriesPoint(weekLabel, velocityData.AverageVelocity));
                 }
@@ -1007,14 +1006,14 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
                 
                 var title = new ChartTitle
                 {
-                    Text = $"Velocity Trend - {velocityData.TeamName} (Trend: {velocityData.Trend})",
+                    Text = $"Hız Trendi - {velocityData.TeamName}",
                     Font = new Font("Segoe UI", 12, FontStyle.Bold),
                     TextColor = ColorPalette.TextPrimary,
                     Dock = ChartTitleDockStyle.Top
                 };
                 chartControl.Titles.Add(title);
                 chartControl.BorderOptions.Visibility = DevExpress.Utils.DefaultBoolean.False;
-                chartControl.Legend.Visible = true;
+                chartControl.Legend.Visibility = DevExpress.Utils.DefaultBoolean.True;
                 chartControl.Legend.AlignmentHorizontal = LegendAlignmentHorizontal.Right;
                 chartControl.Legend.TextColor = ColorPalette.TextPrimary;
                 chartControl.Legend.BackColor = Color.Transparent;
@@ -1022,7 +1021,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
                 pnlChartsContainer.Controls.Add(chartControl);
                 
                 // Add help icon to chart
-                AddHelpIcon(chartControl, "Velocity Trend", "Weekly completed hours trend.\nCompared with average line.", 10, 5);
+                AddHelpIcon(chartControl, "Hız Trendi", "Haftalık tamamlanan çalışma saati trendi.\nOrtalama çizgisi ile karşılaştırmalı görünüm.", 10, 5);
             }
             catch { /* Skip if no velocity data */ }
         }

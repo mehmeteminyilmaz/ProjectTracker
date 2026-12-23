@@ -50,52 +50,52 @@ namespace ProjectTracker.Business.Services
             DateTime? dueDate, 
             string? description)
         {
-            var subject = $"📋 New Task Assigned: {taskName}";
-            var dueDateText = dueDate.HasValue ? dueDate.Value.ToString("dd MMM yyyy") : "No due date";
+            var subject = $"Yeni Görev Atandı: {taskName}";
+            var dueDateText = dueDate.HasValue ? dueDate.Value.ToString("dd.MM.yyyy") : "Belirtilmedi";
             
             var htmlBody = GetEmailTemplate(
-                title: "New Task Assigned",
-                emoji: "📋",
+                title: "Yeni Görev Atandı",
+                emoji: "",
                 accentColor: "#5B8DEF",
                 content: $@"
                     <p style='font-size: 16px; color: #374151; margin-bottom: 20px;'>
-                        Hi <strong>{toName}</strong>,
+                        Merhaba <strong>{toName}</strong>,
                     </p>
                     <p style='font-size: 16px; color: #374151; margin-bottom: 24px;'>
-                        You have been assigned a new task by <strong>{assignedBy}</strong>.
+                        <strong>{assignedBy}</strong> tarafından size yeni bir görev atandı.
                     </p>
                     
                     <div style='background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-radius: 12px; padding: 24px; margin-bottom: 24px; border-left: 4px solid #5B8DEF;'>
-                        <h2 style='margin: 0 0 16px 0; color: #1e40af; font-size: 20px;'>📌 {taskName}</h2>
+                        <h2 style='margin: 0 0 16px 0; color: #1e40af; font-size: 20px;'>{taskName}</h2>
                         
                         <table style='width: 100%; border-collapse: collapse;'>
                             <tr>
-                                <td style='padding: 8px 0; color: #6b7280; width: 120px;'>📁 Project:</td>
+                                <td style='padding: 8px 0; color: #6b7280; width: 130px;'>Proje:</td>
                                 <td style='padding: 8px 0; color: #1f2937; font-weight: 600;'>{projectName}</td>
                             </tr>
                             <tr>
-                                <td style='padding: 8px 0; color: #6b7280;'>📅 Due Date:</td>
+                                <td style='padding: 8px 0; color: #6b7280;'>Teslim Tarihi:</td>
                                 <td style='padding: 8px 0; color: #1f2937; font-weight: 600;'>{dueDateText}</td>
                             </tr>
                             <tr>
-                                <td style='padding: 8px 0; color: #6b7280;'>👤 Assigned By:</td>
+                                <td style='padding: 8px 0; color: #6b7280;'>Atayan:</td>
                                 <td style='padding: 8px 0; color: #1f2937; font-weight: 600;'>{assignedBy}</td>
                             </tr>
                         </table>
                         
                         {(string.IsNullOrEmpty(description) ? "" : $@"
                         <div style='margin-top: 16px; padding-top: 16px; border-top: 1px solid #bfdbfe;'>
-                            <p style='color: #6b7280; margin: 0 0 8px 0; font-size: 14px;'>📝 Description:</p>
+                            <p style='color: #6b7280; margin: 0 0 8px 0; font-size: 14px;'>Açıklama:</p>
                             <p style='color: #374151; margin: 0; line-height: 1.6;'>{description}</p>
                         </div>")}
                     </div>
                     
                     <div style='text-align: center;'>
                         <a href='#' style='display: inline-block; background: linear-gradient(135deg, #5B8DEF 0%, #4A6FD4 100%); color: white; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 16px; box-shadow: 0 4px 14px rgba(91, 141, 239, 0.4);'>
-                            View Task Details →
+                            Görev Detaylarını Görüntüle
                         </a>
                     </div>",
-                footerText: "You received this email because a task was assigned to you."
+                footerText: "Bu e-posta size bir görev atandığı için gönderilmiştir."
             );
 
             await SendEmailAsync(toEmail, subject, htmlBody);
@@ -112,47 +112,46 @@ namespace ProjectTracker.Business.Services
             string invitationToken, 
             DateTime expiresAt)
         {
-            var subject = $"🎉 You're Invited to Join {teamName}!";
-            var expiresIn = (expiresAt - DateTime.Now).Days;
+            var subject = $"{teamName} Takımına Davet Edildiniz";
+            var expiresIn = Math.Max(1, (expiresAt - DateTime.Now).Days);
             var inviteLink = $"{_invitationBaseUrl}?token={invitationToken}";
             
             var htmlBody = GetEmailTemplate(
-                title: "Team Invitation",
-                emoji: "🎉",
+                title: "Takım Daveti",
+                emoji: "",
                 accentColor: "#10B981",
                 content: $@"
                     <p style='font-size: 16px; color: #374151; margin-bottom: 20px;'>
-                        Hello,
+                        Merhaba,
                     </p>
                     <p style='font-size: 16px; color: #374151; margin-bottom: 24px;'>
-                        <strong>{invitedByName}</strong> has invited you to join their team on ProjectTracker!
+                        <strong>{invitedByName}</strong> sizi ProjectTracker üzerindeki takımına katılmaya davet etti.
                     </p>
                     
                     <div style='background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-radius: 12px; padding: 24px; margin-bottom: 24px; border-left: 4px solid #10B981; text-align: center;'>
-                        <div style='font-size: 48px; margin-bottom: 12px;'>👥</div>
                         <h2 style='margin: 0 0 8px 0; color: #065f46; font-size: 24px;'>{teamName}</h2>
                         <p style='margin: 0; color: #047857; font-size: 16px;'>
-                            Your Role: <span style='background: #10B981; color: white; padding: 4px 12px; border-radius: 20px; font-weight: 600;'>{role}</span>
+                            Önerilen Rol: <span style='background: #10B981; color: white; padding: 4px 12px; border-radius: 20px; font-weight: 600;'>{role}</span>
                         </p>
                     </div>
                     
                     <div style='text-align: center; margin-bottom: 24px;'>
                         <a href='{inviteLink}' style='display: inline-block; background: linear-gradient(135deg, #10B981 0%, #059669 100%); color: white; padding: 16px 40px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 18px; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);'>
-                            ✨ Accept Invitation
+                            Daveti Kabul Et
                         </a>
                     </div>
                     
                     <div style='background: #fef3c7; border-radius: 8px; padding: 16px; text-align: center;'>
                         <p style='margin: 0; color: #92400e; font-size: 14px;'>
-                            ⏰ This invitation expires in <strong>{expiresIn} days</strong> ({expiresAt:dd MMM yyyy})
+                            Bu davetin geçerlilik süresi <strong>{expiresIn} gün</strong> sonra dolacaktır ({expiresAt:dd.MM.yyyy})
                         </p>
                     </div>
                     
                     <p style='font-size: 14px; color: #6b7280; margin-top: 24px; text-align: center;'>
-                        If the button doesn't work, copy and paste this link:<br/>
-                        <span style='color: #5B8DEF; word-break: break-all;'>{inviteLink}</span>
+                        Uygulama üzerinden <strong>Gelen Davetler</strong> sekmesinden de davetinizi onaylayabilirsiniz.<br/>
+                        Davet Anahtarı: <span style='color: #5B8DEF; word-break: break-all;'>{invitationToken}</span>
                     </p>",
-                footerText: "You received this email because someone invited you to join their team."
+                footerText: "Bu e-posta bir takıma davet edildiğiniz için gönderilmiştir."
             );
 
             await SendEmailAsync(toEmail, subject, htmlBody);
@@ -169,33 +168,33 @@ namespace ProjectTracker.Business.Services
             string oldStatus, 
             string newStatus)
         {
-            var subject = $"📊 Task Status Updated: {taskName}";
+            var subject = $"Görev Durumu Güncellendi: {taskName}";
             var (statusEmoji, statusColor) = GetStatusStyle(newStatus);
             
             var htmlBody = GetEmailTemplate(
-                title: "Task Status Updated",
-                emoji: "📊",
+                title: "Görev Durumu Güncellendi",
+                emoji: "",
                 accentColor: statusColor,
                 content: $@"
                     <p style='font-size: 16px; color: #374151; margin-bottom: 20px;'>
-                        Hi <strong>{toName}</strong>,
+                        Merhaba <strong>{toName}</strong>,
                     </p>
                     <p style='font-size: 16px; color: #374151; margin-bottom: 24px;'>
-                        The status of your task has been updated.
+                        Atandığınız görevin durumu güncellendi.
                     </p>
                     
                     <div style='background: #f9fafb; border-radius: 12px; padding: 24px; margin-bottom: 24px;'>
-                        <h2 style='margin: 0 0 16px 0; color: #1f2937; font-size: 18px;'>📌 {taskName}</h2>
-                        <p style='margin: 0 0 16px 0; color: #6b7280;'>Project: <strong>{projectName}</strong></p>
+                        <h2 style='margin: 0 0 16px 0; color: #1f2937; font-size: 18px;'>{taskName}</h2>
+                        <p style='margin: 0 0 16px 0; color: #6b7280;'>Proje: <strong>{projectName}</strong></p>
                         
                         <div style='display: flex; align-items: center; justify-content: center; gap: 20px;'>
                             <div style='text-align: center;'>
-                                <p style='margin: 0 0 8px 0; color: #9ca3af; font-size: 12px; text-transform: uppercase;'>Previous</p>
+                                <p style='margin: 0 0 8px 0; color: #9ca3af; font-size: 12px; text-transform: uppercase;'>Önceki</p>
                                 <span style='background: #e5e7eb; color: #374151; padding: 8px 16px; border-radius: 20px; font-weight: 600;'>{oldStatus}</span>
                             </div>
                             <div style='font-size: 24px;'>→</div>
                             <div style='text-align: center;'>
-                                <p style='margin: 0 0 8px 0; color: #9ca3af; font-size: 12px; text-transform: uppercase;'>Current</p>
+                                <p style='margin: 0 0 8px 0; color: #9ca3af; font-size: 12px; text-transform: uppercase;'>Güncel</p>
                                 <span style='background: {statusColor}; color: white; padding: 8px 16px; border-radius: 20px; font-weight: 600;'>{statusEmoji} {newStatus}</span>
                             </div>
                         </div>
@@ -203,10 +202,10 @@ namespace ProjectTracker.Business.Services
                     
                     <div style='text-align: center;'>
                         <a href='#' style='display: inline-block; background: linear-gradient(135deg, #5B8DEF 0%, #4A6FD4 100%); color: white; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 16px;'>
-                            View Task →
+                            Görevi Görüntüle
                         </a>
                     </div>",
-                footerText: "You received this email because you are assigned to this task."
+                footerText: "Bu e-posta bu göreve atanmış olduğunuz için gönderilmiştir."
             );
 
             await SendEmailAsync(toEmail, subject, htmlBody);
@@ -263,7 +262,7 @@ namespace ProjectTracker.Business.Services
         {
             return $@"
 <!DOCTYPE html>
-<html lang='en'>
+<html lang='tr'>
 <head>
     <meta charset='UTF-8'>
     <meta name='viewport' content='width=device-width, initial-scale=1.0'>
@@ -298,7 +297,7 @@ namespace ProjectTracker.Business.Services
                                     <td style='text-align: center;'>
                                         <p style='margin: 0 0 12px 0; color: #6b7280; font-size: 14px;'>{footerText}</p>
                                         <p style='margin: 0; color: #9ca3af; font-size: 12px;'>
-                                            © {DateTime.Now.Year} ProjectTracker. All rights reserved.
+                                            ProjectTracker · Tüm hakları saklıdır.
                                         </p>
                                     </td>
                                 </tr>
@@ -306,18 +305,6 @@ namespace ProjectTracker.Business.Services
                         </td>
                     </tr>
                     
-                </table>
-                
-                <!-- Unsubscribe -->
-                <table role='presentation' style='max-width: 600px; margin: 20px auto 0;'>
-                    <tr>
-                        <td style='text-align: center;'>
-                            <p style='margin: 0; color: #9ca3af; font-size: 12px;'>
-                                <a href='#' style='color: #6b7280; text-decoration: underline;'>Unsubscribe</a> · 
-                                <a href='#' style='color: #6b7280; text-decoration: underline;'>Email Preferences</a>
-                            </p>
-                        </td>
-                    </tr>
                 </table>
                 
             </td>

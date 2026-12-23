@@ -142,38 +142,38 @@ namespace ProjectTracker.Business.Services
 
             using (var package = new ExcelPackage())
             {
-                var ws1 = package.Workbook.Worksheets.Add("Project Statistics");
-                ws1.Cells["A1"].Value = "Metric";
-                ws1.Cells["B1"].Value = "Value";
+                var ws1 = package.Workbook.Worksheets.Add("Proje İstatistikleri");
+                ws1.Cells["A1"].Value = "Metrik";
+                ws1.Cells["B1"].Value = "Değer";
                 ws1.Cells["A1:B1"].Style.Font.Bold = true;
                 ws1.Cells["A1:B1"].Style.Fill.PatternType = ExcelFillStyle.Solid;
                 ws1.Cells["A1:B1"].Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.FromArgb(91, 141, 239));
                 ws1.Cells["A1:B1"].Style.Font.Color.SetColor(System.Drawing.Color.White);
 
-                ws1.Cells["A2"].Value = "Total Projects"; ws1.Cells["B2"].Value = projectStats.TotalProjects;
-                ws1.Cells["A3"].Value = "Active Projects"; ws1.Cells["B3"].Value = projectStats.ActiveProjects;
-                ws1.Cells["A4"].Value = "Completed Projects"; ws1.Cells["B4"].Value = projectStats.CompletedProjects;
-                ws1.Cells["A5"].Value = "On Hold Projects"; ws1.Cells["B5"].Value = projectStats.OnHoldProjects;
-                ws1.Cells["A6"].Value = "Cancelled Projects"; ws1.Cells["B6"].Value = projectStats.CancelledProjects;
-                ws1.Cells["A7"].Value = "Avg Completion Rate"; ws1.Cells["B7"].Value = projectStats.AverageCompletionRate / 100;
+                ws1.Cells["A2"].Value = "Toplam Proje"; ws1.Cells["B2"].Value = projectStats.TotalProjects;
+                ws1.Cells["A3"].Value = "Aktif Projeler"; ws1.Cells["B3"].Value = projectStats.ActiveProjects;
+                ws1.Cells["A4"].Value = "Tamamlanan Projeler"; ws1.Cells["B4"].Value = projectStats.CompletedProjects;
+                ws1.Cells["A5"].Value = "Beklemedeki Projeler"; ws1.Cells["B5"].Value = projectStats.OnHoldProjects;
+                ws1.Cells["A6"].Value = "İptal Edilen Projeler"; ws1.Cells["B6"].Value = projectStats.CancelledProjects;
+                ws1.Cells["A7"].Value = "Ortalama Tamamlanma Oranı"; ws1.Cells["B7"].Value = projectStats.AverageCompletionRate / 100;
                 ws1.Cells["B7"].Style.Numberformat.Format = "0.00%";
                 ws1.Cells[ws1.Dimension.Address].AutoFitColumns();
 
-                var ws2 = package.Workbook.Worksheets.Add("Task Statistics");
-                ws2.Cells["A1"].Value = "Metric"; ws2.Cells["B1"].Value = "Value";
+                var ws2 = package.Workbook.Worksheets.Add("Görev İstatistikleri");
+                ws2.Cells["A1"].Value = "Metrik"; ws2.Cells["B1"].Value = "Değer";
                 ws2.Cells["A1:B1"].Style.Font.Bold = true;
                 ws2.Cells["A1:B1"].Style.Fill.PatternType = ExcelFillStyle.Solid;
                 ws2.Cells["A1:B1"].Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.FromArgb(16, 185, 129));
                 ws2.Cells["A1:B1"].Style.Font.Color.SetColor(System.Drawing.Color.White);
-                ws2.Cells["A2"].Value = "Total Tasks"; ws2.Cells["B2"].Value = taskStats.TotalTasks;
-                ws2.Cells["A3"].Value = "Completed Tasks"; ws2.Cells["B3"].Value = taskStats.CompletedTasks;
-                ws2.Cells["A4"].Value = "In Progress Tasks"; ws2.Cells["B4"].Value = taskStats.InProgressTasks;
+                ws2.Cells["A2"].Value = "Toplam Görev"; ws2.Cells["B2"].Value = taskStats.TotalTasks;
+                ws2.Cells["A3"].Value = "Tamamlanan Görevler"; ws2.Cells["B3"].Value = taskStats.CompletedTasks;
+                ws2.Cells["A4"].Value = "Devam Eden Görevler"; ws2.Cells["B4"].Value = taskStats.InProgressTasks;
                 ws2.Cells["A5"].Value = "Yapılacak Görevler"; ws2.Cells["B5"].Value = taskStats.TodoTasks;
-                ws2.Cells["A6"].Value = "Overdue Tasks"; ws2.Cells["B6"].Value = taskStats.OverdueTasks;
+                ws2.Cells["A6"].Value = "Geciken Görevler"; ws2.Cells["B6"].Value = taskStats.OverdueTasks;
                 ws2.Cells[ws2.Dimension.Address].AutoFitColumns();
 
-                var ws3 = package.Workbook.Worksheets.Add("Tasks by Priority");
-                ws3.Cells["A1"].Value = "Priority"; ws3.Cells["B1"].Value = "Count";
+                var ws3 = package.Workbook.Worksheets.Add("Önceliğe Göre Görevler");
+                ws3.Cells["A1"].Value = "Öncelik"; ws3.Cells["B1"].Value = "Adet";
                 ws3.Cells["A1:B1"].Style.Font.Bold = true;
                 ws3.Cells["A1:B1"].Style.Fill.PatternType = ExcelFillStyle.Solid;
                 ws3.Cells["A1:B1"].Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.FromArgb(251, 176, 52));
@@ -181,7 +181,15 @@ namespace ProjectTracker.Business.Services
                 int row = 2;
                 foreach (var kvp in taskStats.TasksByPriority.OrderByDescending(x => (int)x.Key))
                 {
-                    ws3.Cells[$"A{row}"].Value = kvp.Key.ToString();
+                    var priorityTr = kvp.Key switch
+                    {
+                        ProjectTracker.Core.Enums.Priority.Low => "Düşük",
+                        ProjectTracker.Core.Enums.Priority.Medium => "Orta",
+                        ProjectTracker.Core.Enums.Priority.High => "Yüksek",
+                        ProjectTracker.Core.Enums.Priority.Critical => "Kritik",
+                        _ => kvp.Key.ToString()
+                    };
+                    ws3.Cells[$"A{row}"].Value = priorityTr;
                     ws3.Cells[$"B{row}"].Value = kvp.Value;
                     row++;
                 }
@@ -191,10 +199,10 @@ namespace ProjectTracker.Business.Services
                 try
                 {
                     // Risk Analysis
-                    var ws4 = package.Workbook.Worksheets.Add("Risk Analysis");
-                    ws4.Cells["A1"].Value = "Project Name"; ws4.Cells["B1"].Value = "Completion %";
-                    ws4.Cells["C1"].Value = "Risk Score"; ws4.Cells["D1"].Value = "Risk Level";
-                    ws4.Cells["E1"].Value = "Risk Factors"; ws4.Cells["F1"].Value = "Recommendations";
+                    var ws4 = package.Workbook.Worksheets.Add("Risk Analizi");
+                    ws4.Cells["A1"].Value = "Proje Adı"; ws4.Cells["B1"].Value = "Tamamlanma %";
+                    ws4.Cells["C1"].Value = "Risk Skoru"; ws4.Cells["D1"].Value = "Risk Seviyesi";
+                    ws4.Cells["E1"].Value = "Risk Faktörleri"; ws4.Cells["F1"].Value = "Öneriler";
                     ws4.Cells["A1:F1"].Style.Font.Bold = true;
                     ws4.Cells["A1:F1"].Style.Fill.PatternType = ExcelFillStyle.Solid;
                     ws4.Cells["A1:F1"].Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.FromArgb(239, 68, 68));
@@ -207,9 +215,9 @@ namespace ProjectTracker.Business.Services
                         ws4.Cells[$"A{riskRow}"].Value = project.ProjectName;
                         ws4.Cells[$"B{riskRow}"].Value = (double)project.CompletionPercentage / 100;
                         ws4.Cells[$"B{riskRow}"].Style.Numberformat.Format = "0.00%";
-                        ws4.Cells[$"C{riskRow}"].Value = (double)project.RiskScore.Value;
+                        ws4.Cells[$"C{riskRow}"].Value = (double)project.RiskScore!.Value;
 
-                        string riskLevel = project.RiskScore < 30 ? "Low" : project.RiskScore < 70 ? "Medium" : "High";
+                        string riskLevel = project.RiskScore < 30 ? "Düşük" : project.RiskScore < 70 ? "Orta" : "Yüksek";
                         var cellColor = project.RiskScore < 30 ? System.Drawing.Color.FromArgb(16, 185, 129) : 
                                         project.RiskScore < 70 ? System.Drawing.Color.FromArgb(251, 176, 52) : 
                                                                  System.Drawing.Color.FromArgb(239, 68, 68);
@@ -221,17 +229,17 @@ namespace ProjectTracker.Business.Services
 
                         var projectRisks = await _unitOfWork.ProjectRisks.FindAsync(r => r.ProjectId == project.ProjectId);
                         var latestRisk = projectRisks.OrderByDescending(r => r.AnalyzedAt).FirstOrDefault();
-                        ws4.Cells[$"E{riskRow}"].Value = latestRisk?.RiskFactors ?? "N/A";
-                        ws4.Cells[$"F{riskRow}"].Value = latestRisk?.Recommendations ?? "Regular monitoring";
+                        ws4.Cells[$"E{riskRow}"].Value = latestRisk?.RiskFactors ?? "Belirtilmedi";
+                        ws4.Cells[$"F{riskRow}"].Value = latestRisk?.Recommendations ?? "Düzenli takip önerilir";
                         riskRow++;
                     }
                     if(ws4.Dimension != null) ws4.Cells[ws4.Dimension.Address].AutoFitColumns();
 
                     // EVM Performance
-                    var ws5 = package.Workbook.Worksheets.Add("EVM Performance");
-                    ws5.Cells["A1"].Value = "Project Name"; ws5.Cells["B1"].Value = "CPI";
-                    ws5.Cells["C1"].Value = "SPI"; ws5.Cells["D1"].Value = "Status";
-                    ws5.Cells["E1"].Value = "Budget Var"; ws5.Cells["F1"].Value = "Schedule Var";
+                    var ws5 = package.Workbook.Worksheets.Add("EVM Performansı");
+                    ws5.Cells["A1"].Value = "Proje Adı"; ws5.Cells["B1"].Value = "CPI";
+                    ws5.Cells["C1"].Value = "SPI"; ws5.Cells["D1"].Value = "Durum";
+                    ws5.Cells["E1"].Value = "Bütçe Sapması"; ws5.Cells["F1"].Value = "Takvim Sapması";
                     ws5.Cells["A1:F1"].Style.Font.Bold = true;
                     ws5.Cells["A1:F1"].Style.Fill.PatternType = ExcelFillStyle.Solid;
                     ws5.Cells["A1:F1"].Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.FromArgb(99, 102, 241));
@@ -249,22 +257,23 @@ namespace ProjectTracker.Business.Services
 
                         string status = pEvm.Health;
                         var statusColor = status == "Good" ? System.Drawing.Color.Green : status == "Warning" ? System.Drawing.Color.Orange : System.Drawing.Color.Red;
+                        string statusTr = status == "Good" ? "İyi" : status == "Warning" ? "Uyarı" : "Kritik";
 
-                        ws5.Cells[$"D{evmRow}"].Value = status;
+                        ws5.Cells[$"D{evmRow}"].Value = statusTr;
                         ws5.Cells[$"D{evmRow}"].Style.Fill.PatternType = ExcelFillStyle.Solid;
                         ws5.Cells[$"D{evmRow}"].Style.Fill.BackgroundColor.SetColor(statusColor);
                         ws5.Cells[$"D{evmRow}"].Style.Font.Color.SetColor(System.Drawing.Color.White);
                         ws5.Cells[$"E{evmRow}"].Value = (double)pEvm.CostVariance; 
-                        ws5.Cells[$"E{evmRow}"].Style.Numberformat.Format = "$#,##0.00";
+                        ws5.Cells[$"E{evmRow}"].Style.Numberformat.Format = "#,##0.00 ₺";
                         ws5.Cells[$"F{evmRow}"].Value = (double)pEvm.ScheduleVariance;
-                        ws5.Cells[$"F{evmRow}"].Style.Numberformat.Format = "$#,##0.00";
+                        ws5.Cells[$"F{evmRow}"].Style.Numberformat.Format = "#,##0.00 ₺";
                         evmRow++;
                     }
                     if(ws5.Dimension != null) ws5.Cells[ws5.Dimension.Address].AutoFitColumns();
 
                     // Velocity
-                    var ws6 = package.Workbook.Worksheets.Add("Velocity Trends");
-                    ws6.Cells["A1"].Value = "Week"; ws6.Cells["B1"].Value = "Hours"; ws6.Cells["C1"].Value = "Avg"; ws6.Cells["D1"].Value = "Trend";
+                    var ws6 = package.Workbook.Worksheets.Add("Hız Trendi");
+                    ws6.Cells["A1"].Value = "Hafta"; ws6.Cells["B1"].Value = "Saat"; ws6.Cells["C1"].Value = "Ortalama"; ws6.Cells["D1"].Value = "Trend";
                     ws6.Cells["A1:D1"].Style.Font.Bold = true;
                     ws6.Cells["A1:D1"].Style.Fill.PatternType = ExcelFillStyle.Solid;
                     ws6.Cells["A1:D1"].Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.Blue);
@@ -277,16 +286,16 @@ namespace ProjectTracker.Business.Services
                         ws6.Cells[$"A{vRow}"].Value = w.WeekNumber;
                         ws6.Cells[$"B{vRow}"].Value = (double)w.CompletedHours;
                         ws6.Cells[$"C{vRow}"].Value = (double)velocityData.AverageVelocity;
-                        string trend = w.CompletedHours > velocityData.AverageVelocity ? "Up" : "Down";
+                        string trend = w.CompletedHours > velocityData.AverageVelocity ? "Yükseliş" : "Düşüş";
                         ws6.Cells[$"D{vRow}"].Value = trend;
                         vRow++;
                     }
                     if(ws6.Dimension != null) ws6.Cells[ws6.Dimension.Address].AutoFitColumns();
 
                     // Burndown (for active projects with snapshots)
-                    var ws7 = package.Workbook.Worksheets.Add("Burndown Data");
-                    ws7.Cells["A1"].Value = "Project"; ws7.Cells["B1"].Value = "Date"; 
-                    ws7.Cells["C1"].Value = "Ideal"; ws7.Cells["D1"].Value = "Actual"; ws7.Cells["E1"].Value = "Variance";
+                    var ws7 = package.Workbook.Worksheets.Add("Burndown Verileri");
+                    ws7.Cells["A1"].Value = "Proje"; ws7.Cells["B1"].Value = "Tarih"; 
+                    ws7.Cells["C1"].Value = "İdeal"; ws7.Cells["D1"].Value = "Gerçekleşen"; ws7.Cells["E1"].Value = "Sapma";
                      ws7.Cells["A1:E1"].Style.Font.Bold = true;
                     ws7.Cells["A1:E1"].Style.Fill.PatternType = ExcelFillStyle.Solid;
                     ws7.Cells["A1:E1"].Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.Purple);
@@ -301,7 +310,7 @@ namespace ProjectTracker.Business.Services
                             foreach(var dp in bd.DataPoints.OrderBy(d => d.Date).Take(15))
                             {
                                 ws7.Cells[$"A{bRow}"].Value = ap.ProjectName;
-                                ws7.Cells[$"B{bRow}"].Value = dp.Date.ToString("MM/dd/yyyy");
+                                ws7.Cells[$"B{bRow}"].Value = dp.Date.ToString("dd.MM.yyyy");
                                 ws7.Cells[$"C{bRow}"].Value = (double)dp.IdealRemainingHours;
                                 ws7.Cells[$"D{bRow}"].Value = (double)dp.ActualRemainingHours;
                                 ws7.Cells[$"E{bRow}"].Value = (double)(dp.ActualRemainingHours - dp.IdealRemainingHours);
@@ -327,35 +336,75 @@ namespace ProjectTracker.Business.Services
                 PdfWriter.GetInstance(document, memoryStream);
                 document.Open();
 
-                var titleFont = FontFactory.GetFont(FontFactory.HELVETICA_BOLD, 24, BaseColor.BLACK);
-                var headerFont = FontFactory.GetFont(FontFactory.HELVETICA_BOLD, 12, BaseColor.BLACK);
-                var normalFont = FontFactory.GetFont(FontFactory.HELVETICA, 10, BaseColor.BLACK);
-                var sectionFont = FontFactory.GetFont(FontFactory.HELVETICA_BOLD, 16, BaseColor.DARK_GRAY);
+                Font titleFont;
+                Font headerFont;
+                Font normalFont;
+                Font sectionFont;
 
-                document.Add(new Paragraph(new Chunk("Project Tracker Report", titleFont)));
-                document.Add(new Paragraph(new Chunk($"Generated: {DateTime.Now}", normalFont)));
+                try
+                {
+                    var fontsDir = Environment.GetFolderPath(Environment.SpecialFolder.Fonts);
+                    var regularPath = Path.Combine(fontsDir, "arial.ttf");
+                    var boldPath = Path.Combine(fontsDir, "arialbd.ttf");
+
+                    if (File.Exists(regularPath))
+                    {
+                        var baseRegular = BaseFont.CreateFont(regularPath, BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
+                        var baseBold = File.Exists(boldPath)
+                            ? BaseFont.CreateFont(boldPath, BaseFont.IDENTITY_H, BaseFont.EMBEDDED)
+                            : baseRegular;
+
+                        titleFont = new Font(baseBold, 22, Font.BOLD, BaseColor.BLACK);
+                        sectionFont = new Font(baseBold, 15, Font.BOLD, BaseColor.DARK_GRAY);
+                        headerFont = new Font(baseBold, 11, Font.BOLD, BaseColor.BLACK);
+                        normalFont = new Font(baseRegular, 10, Font.NORMAL, BaseColor.BLACK);
+                    }
+                    else
+                    {
+                        titleFont = FontFactory.GetFont(FontFactory.HELVETICA_BOLD, "Cp1254", 22, Font.BOLD, BaseColor.BLACK);
+                        sectionFont = FontFactory.GetFont(FontFactory.HELVETICA_BOLD, "Cp1254", 15, Font.BOLD, BaseColor.DARK_GRAY);
+                        headerFont = FontFactory.GetFont(FontFactory.HELVETICA_BOLD, "Cp1254", 11, Font.BOLD, BaseColor.BLACK);
+                        normalFont = FontFactory.GetFont(FontFactory.HELVETICA, "Cp1254", 10, Font.NORMAL, BaseColor.BLACK);
+                    }
+                }
+                catch
+                {
+                    titleFont = FontFactory.GetFont(FontFactory.HELVETICA_BOLD, 22, BaseColor.BLACK);
+                    sectionFont = FontFactory.GetFont(FontFactory.HELVETICA_BOLD, 15, BaseColor.DARK_GRAY);
+                    headerFont = FontFactory.GetFont(FontFactory.HELVETICA_BOLD, 11, BaseColor.BLACK);
+                    normalFont = FontFactory.GetFont(FontFactory.HELVETICA, 10, BaseColor.BLACK);
+                }
+
+                document.Add(new Paragraph(new Chunk("Project Tracker Durum Raporu", titleFont)));
+                document.Add(new Paragraph(new Chunk($"Oluşturulma Tarihi: {DateTime.Now:dd.MM.yyyy HH:mm}", normalFont)));
                 document.Add(new Paragraph(new Chunk("\n", normalFont)));
 
                 var projectStats = await GetProjectStatisticsAsync();
                 
-                document.Add(new Paragraph(new Chunk("Project Statistics", sectionFont)));
-                var table1 = new PdfPTable(2);
-                table1.AddCell(new Phrase(new Chunk("Total Projects", headerFont)));
+                document.Add(new Paragraph(new Chunk("Proje İstatistikleri", sectionFont)));
+                document.Add(new Paragraph(new Chunk(" ", normalFont)));
+                var table1 = new PdfPTable(2) { WidthPercentage = 100 };
+                table1.AddCell(new Phrase(new Chunk("Toplam Proje", headerFont)));
                 table1.AddCell(new Phrase(new Chunk(projectStats.TotalProjects.ToString(), normalFont)));
-                table1.AddCell(new Phrase(new Chunk("Active Projects", headerFont)));
+                table1.AddCell(new Phrase(new Chunk("Aktif Projeler", headerFont)));
                 table1.AddCell(new Phrase(new Chunk(projectStats.ActiveProjects.ToString(), normalFont)));
+                table1.AddCell(new Phrase(new Chunk("Tamamlanan Projeler", headerFont)));
+                table1.AddCell(new Phrase(new Chunk(projectStats.CompletedProjects.ToString(), normalFont)));
+                table1.AddCell(new Phrase(new Chunk("Ortalama Tamamlanma Oranı", headerFont)));
+                table1.AddCell(new Phrase(new Chunk($"%{projectStats.AverageCompletionRate:F1}", normalFont)));
                 document.Add(table1);
 
                 document.NewPage();
-                document.Add(new Paragraph(new Chunk("Advanced Analytics Report", titleFont)));
+                document.Add(new Paragraph(new Chunk("Gelişmiş Analitik Raporu", titleFont)));
+                document.Add(new Paragraph(new Chunk(" ", normalFont)));
 
                 try {
                      var evmList = await _advancedReportService.GetPortfolioEarnedValueAsync();
                      var evmTable = new PdfPTable(3);
                      evmTable.WidthPercentage = 100;
-                     evmTable.AddCell(new Phrase(new Chunk("Project", headerFont)));
-                     evmTable.AddCell(new Phrase(new Chunk("CPI", headerFont)));
-                     evmTable.AddCell(new Phrase(new Chunk("SPI", headerFont)));
+                     evmTable.AddCell(new Phrase(new Chunk("Proje Adı", headerFont)));
+                     evmTable.AddCell(new Phrase(new Chunk("CPI (Maliyet Performansı)", headerFont)));
+                     evmTable.AddCell(new Phrase(new Chunk("SPI (Takvim Performansı)", headerFont)));
 
                      foreach(var item in evmList.Take(10))
                      {
@@ -365,7 +414,7 @@ namespace ProjectTracker.Business.Services
                      }
                      document.Add(evmTable);
                 } catch (Exception) {
-                    document.Add(new Paragraph(new Chunk("Analytics data unavailable", normalFont)));
+                    document.Add(new Paragraph(new Chunk("Analitik verisi bulunamadı.", normalFont)));
                 }
 
                 document.Close();
