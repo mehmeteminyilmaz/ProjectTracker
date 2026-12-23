@@ -1,172 +1,184 @@
-# 📊 PROJECT TRACKER
+# PROJECT TRACKER
 
-### Kurumsal Proje Yönetim Sistemi
-*C# Windows Forms + DevExpress + Entity Framework Core 8.0 + ASP.NET Core Web API*
+**Kurumsal Proje Yönetim Sistemi**  
+C# Windows Forms · DevExpress · Entity Framework Core 8.0 · ASP.NET Core Web API
 
-[![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
-[![DevExpress](https://img.shields.io/badge/DevExpress-25.1.7-FF7200?logo=devexpress)](https://www.devexpress.com/)
-[![SQL Server](https://img.shields.io/badge/SQL%20Server-2019+-CC2927?logo=microsoftsqlserver)](https://www.microsoft.com/sql-server)
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE.txt)
-
----
-
-## 📋 İçindekiler
-
-- [Proje Özeti](#-proje-özeti)
-- [Canlı Demo & Linkler](#-canlı-demo--linkler)
-- [Özellikler](#-özellikler)
-- [Ekran Görüntüleri](#-ekran-görüntüleri)
-- [Sistem Mimarisi](#-sistem-mimarisi)
-- [Teknoloji Stack](#-teknoloji-stack)
-- [Veritabanı Tasarımı](#-veritabanı-tasarımı)
-- [Proje Yapısı](#-proje-yapısı)
-- [Kurulum](#-kurulum)
-- [API Dokümantasyonu](#-api-dokümantasyonu)
-- [Kullanıcı Rolleri](#-kullanıcı-rolleri)
-- [Tasarım Kalıpları](#-tasarım-kalıpları)
-- [UI Tema Sistemi](#-ui-tema-sistemi)
-- [Sürüm Notları](#-sürüm-notları)
-- [Geliştirici](#-geliştirici)
+[![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?style=flat-square&logo=dotnet)](https://dotnet.microsoft.com/)
+[![DevExpress](https://img.shields.io/badge/DevExpress-25.1.7-FF7200?style=flat-square&logo=devexpress)](https://www.devexpress.com/)
+[![SQL Server](https://img.shields.io/badge/SQL_Server-2019+-CC2927?style=flat-square&logo=microsoftsqlserver)](https://www.microsoft.com/sql-server)
+[![License](https://img.shields.io/badge/License-Apache_2.0-2563EB?style=flat-square)](LICENSE.txt)
 
 ---
 
-## 🎯 Proje Özeti
+## İçindekiler
 
-**Project Tracker**, projelerin planlama, yürütme ve izleme süreçlerini tek bir merkezi yapı altında toplayan, akademik gereksinimleri karşılayan bütünleşik bir yazılım çözümüdür.
+- [Proje Özeti](#proje-özeti)
+- [Canlı Demo & Linkler](#canlı-demo--linkler)
+- [Özellikler](#özellikler)
+- [Ekran Görüntüleri](#ekran-görüntüleri)
+- [Sistem Mimarisi](#sistem-mimarisi)
+- [Teknoloji Stack](#teknoloji-stack)
+- [Veritabanı Tasarımı](#veritabanı-tasarımı)
+- [Proje Yapısı](#proje-yapısı)
+- [Kurulum](#kurulum)
+- [API Dokümantasyonu](#api-dokümantasyonu)
+- [Kullanıcı Rolleri](#kullanıcı-rolleri)
+- [Tasarım Kalıpları](#tasarım-kalıpları)
+- [UI Tema Sistemi](#ui-tema-sistemi)
+- [Sürüm Notları](#sürüm-notları)
+- [Ek Dokümantasyon](#ek-dokümantasyon)
+- [Geliştirici](#geliştirici)
+- [Lisans](#lisans)
+
+---
+
+## Proje Özeti
+
+**Project Tracker**, projelerin planlama, yürütme ve izleme süreçlerini tek bir merkezi yapı altında toplayan, akademik ve kurumsal gereksinimleri karşılayan bütünleşik bir yazılım çözümüdür.
 
 ### Temel Hedefler
-- 📁 Projelerin merkezi yönetimi ve takibi
-- ✅ Görevlerin hiyerarşik organizasyonu (ana görev - alt görev)
-- 👥 Takım işbirliği ve üye yönetimi
-- 📊 Veri odaklı karar destek mekanizmaları
-- 🔐 Rol tabanlı yetkilendirme sistemi
-- 🐙 GitHub entegrasyonu ile geliştirici performans analizi
+
+- Projelerin merkezi yönetimi ve takibi
+- Görevlerin hiyerarşik organizasyonu (ana görev - alt görev)
+- Takım işbirliği ve üye yönetimi
+- Veri odaklı karar destek mekanizmaları
+- Rol tabanlı yetkilendirme sistemi
+- GitHub entegrasyonu ile geliştirici performans analizi
 
 ### Akademik Gereksinimler
+
 Bu proje **YMH 219 Nesne Tabanlı Programlama** dersi kapsamında geliştirilmiştir:
-- ✅ 5 Katmanlı Mimari (N-Tier Architecture)
-- ✅ SOLID Prensipleri
-- ✅ Repository & Unit of Work Pattern
-- ✅ Dependency Injection
-- ✅ Akıllı Algoritmalar (Risk Skoru, Task-Commit Eşleştirme)
-- ✅ 177 Unit Test (14 servis için)
-- ✅ UML Diyagramları (UseCase, Class, Sequence, Activity, ER)
-- ✅ Kapsamlı Dokümantasyon
+
+- 5 Katmanlı Mimari (N-Tier Architecture)
+- SOLID Prensipleri
+- Repository & Unit of Work Pattern
+- Dependency Injection
+- Akıllı Algoritmalar (Risk Skoru, Task-Commit Eşleştirme)
+- Kapsamlı Unit Test Desteği
+- UML Diyagramları (UseCase, Class, Sequence, Activity, ER)
+- Kapsamlı Teknik Dokümantasyon
 
 ---
 
-## 🌐 Canlı Demo & Linkler
+## Canlı Demo & Linkler
 
-| Platform | URL | Açıklama |
-|----------|-----|----------|
-| 🌍 **Web Sitesi** | [pt.mehmeteminyilmaz.com](https://pt.mehmeteminyilmaz.com) | Custom domain ile barındırılan tanıtım sitesi |
-| 🔌 **API** | [mehmeteminyilmaz.com/api](https://mehmeteminyilmaz.com/api) | Plesk'te barındırılan ASP.NET Core Web API |
-| 📦 **İndirme** | [GitHub Releases](https://github.com/mehmeteminyilmaz/ProjectTracker/releases/tag/v1.0.0) | Windows masaüstü uygulaması |
-| 📂 **Kaynak Kod** | [github.com/mehmeteminyilmaz/ProjectTracker](https://github.com/mehmeteminyilmaz/ProjectTracker) | Ana repository |
-| 🌐 **Web Branch** | [web-github-pages](https://github.com/mehmeteminyilmaz/ProjectTracker/tree/web-github-pages) | Web sitesi kaynak kodları |
-
----
-
-## ✨ Özellikler
-
-### 📁 Proje Yönetimi
-| Özellik | Açıklama | Durum |
-|---------|----------|-------|
-| Proje CRUD | Proje oluşturma, düzenleme, silme | ✅ |
-| Durum Takibi | Planned, Active, OnHold, Completed, Cancelled | ✅ |
-| Önceliklendirme | Low, Medium, High, Critical seviyeleri | ✅ |
-| Bütçe Yönetimi | Proje bütçesi ve maliyet takibi | ✅ |
-| İlerleme Takibi | Otomatik tamamlanma yüzdesi hesaplama | ✅ |
-| Risk Analizi | Akıllı risk skoru algoritması (0-100) | ✅ |
-| GitHub Bağlantısı | Repository URL ile entegrasyon | ✅ |
-
-### ✅ Görev Yönetimi
-| Özellik | Açıklama | Durum |
-|---------|----------|-------|
-| Görev CRUD | Görev oluşturma, atama, güncelleme | ✅ |
-| Alt Görevler | Hiyerarşik görev yapısı (Parent-Child) | ✅ |
-| Kanban Board | Sürükle-bırak ile durum değiştirme | ✅ |
-| Grid View | Filtrelenebilir ve sıralanabilir liste | ✅ |
-| Zaman Takibi | Tahmini ve gerçek süre karşılaştırması | ✅ |
-| Görev Yorumları | Görevlere yorum ekleme | ✅ |
-| Kritik Yol | CPM algoritması ile kritik görev belirleme | 🔄 |
-
-### 👥 Takım Yönetimi
-| Özellik | Açıklama | Durum |
-|---------|----------|-------|
-| Takım Oluşturma | Yeni takım/workspace oluşturma | ✅ |
-| Üye Yönetimi | Üye ekleme, çıkarma, rol değiştirme | ✅ |
-| E-posta Davet | Gmail SMTP ile HTML davet e-postası | ✅ |
-| Web Davet Kabul | GitHub Pages üzerinden davet kabul | ✅ |
-| Takım Rolleri | Owner, Admin, Member rolleri | ✅ |
-| Davet Durumu | Pending, Accepted, Rejected, Expired | ✅ |
-
-### 🐙 GitHub Entegrasyonu
-| Özellik | Açıklama | Durum |
-|---------|----------|-------|
-| Repository Bağlama | Projeye GitHub repo bağlama | ✅ |
-| Commit Senkronizasyonu | Commit'leri yerel DB'ye çekme | ✅ |
-| Task-Commit Eşleştirme | Akıllı algoritma ile otomatik eşleştirme | ✅ |
-| Geliştirici Analizi | Commit sayısı, kod değişiklikleri | ✅ |
-| Token Havuzu | Çoklu GitHub token yönetimi | ✅ |
-| Rate Limit Yönetimi | API limit takibi ve optimizasyonu | ✅ |
-
-### 📊 Raporlama & Analytics
-| Özellik | Açıklama | Durum |
-|---------|----------|-------|
-| Dashboard KPI'ları | Anlık proje ve görev istatistikleri | ✅ |
-| Durum Grafikleri | Pie chart ile durum dağılımı | ✅ |
-| Trend Analizi | Zaman bazlı ilerleme grafikleri | ✅ |
-| PDF Export | iTextSharp ile rapor oluşturma | ✅ |
-| Excel Export | EPPlus ile veri dışa aktarma | ✅ |
-| Audit Log | Tüm aktivitelerin kaydı | ✅ |
-
-### 🔐 Güvenlik & Yetkilendirme
-| Özellik | Açıklama | Durum |
-|---------|----------|-------|
-| Rol Tabanlı Erişim | Admin, ProjectManager, Developer, Pending | ✅ |
-| Şifre Hashleme | BCrypt algoritması | ✅ |
-| Session Yönetimi | Güvenli oturum kontrolü | ✅ |
-| Takım Bazlı İzinler | Takım üyeliğine göre veri erişimi | ✅ |
-
-### 🎨 Kullanıcı Arayüzü
-| Özellik | Açıklama | Durum |
-|---------|----------|-------|
-| Modern Dark Theme | Slate Blue renk paleti | ✅ |
-| DevExpress Kontrolleri | Profesyonel UI bileşenleri | ✅ |
-| Responsive Tasarım | Farklı ekran boyutlarına uyum | ✅ |
-| Özel Mesaj Kutusu | Dark-themed, hata kodlu mesajlar | ✅ |
-| WCAG 2.1 Uyumlu | Erişilebilirlik standartları | ✅ |
+| Platform | Bağlantı | Açıklama |
+|----------|----------|----------|
+| **Web Sitesi** | [pt.mehmeteminyilmaz.com](https://pt.mehmeteminyilmaz.com) | Özel alan adı ile barındırılan tanıtım sitesi |
+| **API** | [mehmeteminyilmaz.com/api](https://mehmeteminyilmaz.com/api) | Plesk üzerinde barındırılan ASP.NET Core Web API |
+| **İndirme** | [GitHub Releases](https://github.com/mehmeteminyilmaz/ProjectTracker/releases/tag/v1.0.0) | Windows masaüstü uygulaması kurulum paketi |
+| **Kaynak Kod** | [github.com/mehmeteminyilmaz/ProjectTracker](https://github.com/mehmeteminyilmaz/ProjectTracker) | Ana GitHub deposu |
+| **Web Branch** | [web-github-pages](https://github.com/mehmeteminyilmaz/ProjectTracker/tree/web-github-pages) | Web sitesi kaynak kodları |
 
 ---
 
-## 📸 Ekran Görüntüleri
+## Özellikler
 
-### 🔐 Giriş Modülü
+### Proje Yönetimi
+
+| Özellik | Açıklama | Durum |
+|---------|----------|-------|
+| Proje CRUD | Proje oluşturma, düzenleme, silme | Aktif |
+| Durum Takibi | Planned, Active, OnHold, Completed, Cancelled | Aktif |
+| Önceliklendirme | Low, Medium, High, Critical seviyeleri | Aktif |
+| Bütçe Yönetimi | Proje bütçesi ve maliyet takibi | Aktif |
+| İlerleme Takibi | Otomatik tamamlanma yüzdesi hesaplama | Aktif |
+| Risk Analizi | Akıllı risk skoru algoritması (0-100) | Aktif |
+| GitHub Bağlantısı | Repository URL ile entegrasyon | Aktif |
+
+### Görev Yönetimi
+
+| Özellik | Açıklama | Durum |
+|---------|----------|-------|
+| Görev CRUD | Görev oluşturma, atama, güncelleme | Aktif |
+| Alt Görevler | Hiyerarşik görev yapısı (Parent-Child) | Aktif |
+| Kanban Board | Sürükle-bırak ile durum değiştirme | Aktif |
+| Grid View | Filtrelenebilir ve sıralanabilir liste | Aktif |
+| Zaman Takibi | Tahmini ve gerçek süre karşılaştırması | Aktif |
+| Görev Yorumları | Görevlere yorum ekleme | Aktif |
+| Kritik Yol | CPM algoritması ile kritik görev belirleme | Planlandı |
+
+### Takım Yönetimi
+
+| Özellik | Açıklama | Durum |
+|---------|----------|-------|
+| Takım Oluşturma | Yeni takım/workspace oluşturma | Aktif |
+| Üye Yönetimi | Üye ekleme, çıkarma, rol değiştirme | Aktif |
+| E-posta Davet | Gmail SMTP ile HTML davet e-postası | Aktif |
+| Web Davet Kabul | GitHub Pages üzerinden davet kabul | Aktif |
+| Takım Rolleri | Owner, Admin, Member rolleri | Aktif |
+| Davet Durumu | Pending, Accepted, Rejected, Expired | Aktif |
+
+### GitHub Entegrasyonu
+
+| Özellik | Açıklama | Durum |
+|---------|----------|-------|
+| Repository Bağlama | Projeye GitHub repo bağlama | Aktif |
+| Commit Senkronizasyonu | Commit kayıtlarını yerel veritabanına çekme | Aktif |
+| Task-Commit Eşleştirme | Akıllı algoritma ile otomatik eşleştirme | Aktif |
+| Geliştirici Analizi | Commit sayısı ve kod değişiklikleri | Aktif |
+| Token Havuzu | Çoklu GitHub token yönetimi | Aktif |
+| Rate Limit Yönetimi | API limit takibi ve optimizasyonu | Aktif |
+
+### Raporlama & Analitik
+
+| Özellik | Açıklama | Durum |
+|---------|----------|-------|
+| Dashboard KPI'ları | Anlık proje ve görev istatistikleri | Aktif |
+| Durum Grafikleri | Pasta grafik ile durum dağılımı | Aktif |
+| Trend Analizi | Zaman bazlı ilerleme grafikleri | Aktif |
+| PDF Export | iTextSharp ile rapor oluşturma | Aktif |
+| Excel Export | EPPlus ile veri dışa aktarma | Aktif |
+| Audit Log | Tüm sistem aktivitelerinin kaydı | Aktif |
+
+### Güvenlik & Yetkilendirme
+
+| Özellik | Açıklama | Durum |
+|---------|----------|-------|
+| Rol Tabanlı Erişim | Admin, ProjectManager, Developer, Pending | Aktif |
+| Şifre Hashleme | BCrypt algoritması | Aktif |
+| Session Yönetimi | Güvenli oturum kontrolü | Aktif |
+| Takım Bazlı İzinler | Takım üyeliğine göre veri erişimi | Aktif |
+
+### Kullanıcı Arayüzü
+
+| Özellik | Açıklama | Durum |
+|---------|----------|-------|
+| Modern Dark Theme | Slate Blue renk paleti | Aktif |
+| DevExpress Kontrolleri | Profesyonel masaüstü UI bileşenleri | Aktif |
+| Responsive Tasarım | Farklı ekran boyutlarına uyum | Aktif |
+| Özel Mesaj Kutusu | Koyu temalı, hata kodlu mesaj pencereleri | Aktif |
+| WCAG 2.1 Uyumlu | Erişilebilirlik ve kontrast standartları | Aktif |
+
+---
+
+## Ekran Görüntüleri
+
+### Giriş Modülü
 
 | Giriş Ekranı | Kayıt Ekranı | Onay Bekleme |
 |:---:|:---:|:---:|
 | ![Login](docs/Screenshots/ProjectTracker.UI_Login.png) | ![Register](docs/Screenshots/ProjectTracker.UI_Register.png) | ![Pending](docs/Screenshots/ProjectTracker.UI_UserPending.png) |
 
-### 📊 Dashboard
+### Dashboard
 
 | Ana Panel |
 |:---:|
 | ![Dashboard](docs/Screenshots/ProjectTracker.UI_Dashboard.png) |
 
-### 📁 Proje Yönetimi
+### Proje Yönetimi
 
 | Proje Listesi | Proje Oluşturma | Proje Düzenleme |
 |:---:|:---:|:---:|
 | ![Projects](docs/Screenshots/ProjectTracker.UI_ProjectsList.png) | ![Create](docs/Screenshots/ProjectTracker.UI_ProjectCreate.png) | ![Edit](docs/Screenshots/ProjectTracker.UI_ProjectEdit.png) |
 
-### ✅ Görev Yönetimi
+### Görev Yönetimi
 
 | Görev Listesi | Kanban Board | Görev Düzenleme |
 |:---:|:---:|:---:|
 | ![Tasks](docs/Screenshots/ProjectTracker.UI_TasksList.png) | ![Kanban](docs/Screenshots/ProjectTracker.UI_TasksCanban.png) | ![Edit](docs/Screenshots/ProjectTracker.UI_TaskEdit.png) |
 
-### 👥 Takım Yönetimi
+### Takım Yönetimi
 
 | Takım Listesi | Takım Oluşturma | Takım Düzenleme |
 |:---:|:---:|:---:|
@@ -176,19 +188,19 @@ Bu proje **YMH 219 Nesne Tabanlı Programlama** dersi kapsamında geliştirilmi�
 |:---:|:---:|:---:|
 | ![Members](docs/Screenshots/ProjectTracker.UI_TeamMember.png) | ![Invitations](docs/Screenshots/ProjectTracker.UI_TeamInvitations.png) | ![My](docs/Screenshots/ProjectTracker.UI_MyInvitations.png) |
 
-### 🐙 GitHub Analytics
+### GitHub Analytics
 
 | Commit Listesi | Contributor İstatistikleri | File Hotspots |
 |:---:|:---:|:---:|
 | ![GitHub1](docs/Screenshots/ProjectTracker.UI_GithubAnalytics1.png) | ![GitHub2](docs/Screenshots/ProjectTracker.UI_GithubAnalytics2.png) | ![GitHub3](docs/Screenshots/ProjectTracker.UI_GithubAnalytics3.png) |
 
-### 📈 Raporlama
+### Raporlama
 
 | Proje Raporu | Kullanıcı Raporu | Takım Raporu |
 |:---:|:---:|:---:|
 | ![Report1](docs/Screenshots/ProjectTracker.UI_Reports1.png) | ![Report2](docs/Screenshots/ProjectTracker.UI_Reports2.png) | ![Report3](docs/Screenshots/ProjectTracker.UI_Reports3.png) |
 
-### ⚙️ Ayarlar & Hata Yönetimi
+### Ayarlar & Hata Yönetimi
 
 | Kullanıcı Ayarları | Hata Mesajı |
 |:---:|:---:|
@@ -196,11 +208,11 @@ Bu proje **YMH 219 Nesne Tabanlı Programlama** dersi kapsamında geliştirilmi�
 
 ---
 
-## 🏗️ Sistem Mimarisi
+## Sistem Mimarisi
 
 ### Genel Bakış
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                         1. KULLANICI ARAYÜZÜ (UI)                           │
 ├─────────────────────────────────────────────────────────────────────────────┤
@@ -238,8 +250,8 @@ Bu proje **YMH 219 Nesne Tabanlı Programlama** dersi kapsamında geliştirilmi�
 │  ├── AuditLogService                   │                                    │
 │  └── AdvancedReportService             │                                    │
 └─────────────────────────────────────────────────────────────────────────────┘
-                         │                                    
-                         ▼                                    
+                         │
+                         ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                      3. VERİ ERİŞİM KATMANI (DATA)                          │
 ├─────────────────────────────────────────────────────────────────────────────┤
@@ -255,8 +267,8 @@ Bu proje **YMH 219 Nesne Tabanlı Programlama** dersi kapsamında geliştirilmi�
 │  UnitOfWork                            │  └── GitHubIntegration             │
 │  └── Transaction yönetimi              │                                    │
 └─────────────────────────────────────────────────────────────────────────────┘
-                         │                                    
-                         ▼                                    
+                         │
+                         ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                       4. ÇEKİRDEK KATMAN (CORE)                             │
 ├─────────────────────────────────────────────────────────────────────────────┤
@@ -270,14 +282,14 @@ Bu proje **YMH 219 Nesne Tabanlı Programlama** dersi kapsamında geliştirilmi�
 │  └── GitHubToken, GitRepository,       │  ├── IGitCommitRepository          │
 │      GitCommit, GitFileChange          │  └── IGitFileChangeRepository      │
 │                                        │                                    │
-│  Enums (7 Enum)                        │  Hiçbir katmana bağımlı değil!     │
+│  Enums (7 Enum)                        │  Hiçbir katmana bağımlı değil      │
 │  ├── ProjectStatus, TaskStatus         │  (Zero Dependencies)               │
 │  ├── Priority, TeamRole                │                                    │
 │  ├── InvitationStatus                  │                                    │
 │  ├── ActivityType, NotificationType    │                                    │
 └─────────────────────────────────────────────────────────────────────────────┘
-                         │                                    
-                         ▼                                    
+                         │
+                         ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                          VERİTABANI (DATABASE)                              │
 ├─────────────────────────────────────────────────────────────────────────────┤
@@ -291,7 +303,7 @@ Bu proje **YMH 219 Nesne Tabanlı Programlama** dersi kapsamında geliştirilmi�
 
 ### Davet Sistemi Akışı
 
-```
+```text
 ┌──────────────┐     ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
 │   WinForms   │────▶│ EmailService │────▶│  Gmail SMTP  │────▶│  Kullanıcı   │
 │ Davet Oluştur│     │ (HTML Email) │     │  (Port 587)  │     │  E-postası   │
@@ -314,47 +326,47 @@ Bu proje **YMH 219 Nesne Tabanlı Programlama** dersi kapsamında geliştirilmi�
 
 ---
 
-## 💻 Teknoloji Stack
+## Teknoloji Stack
 
 ### Framework & Runtime
 
 | Teknoloji | Versiyon | Açıklama |
 |-----------|----------|----------|
-| .NET | 8.0 LTS | Microsoft'un en güncel cross-platform framework'ü |
+| .NET | 8.0 LTS | Cross-platform uygulama geliştirme platformu |
 | ASP.NET Core | 8.0 | Web API framework (Minimal API) |
-| Windows Forms | .NET 8.0 | Native Windows masaüstü uygulama framework'ü |
-| C# | 12.0 | Modern syntax features (primary constructors, collection expressions) |
+| Windows Forms | .NET 8.0 | Native Windows masaüstü uygulama arayüzü |
+| C# | 12.0 | Modern dil özellikleri (primary constructors, collection expressions) |
 
 ### UI Framework
 
 | Teknoloji | Versiyon | Kullanım Alanı |
 |-----------|----------|----------------|
-| DevExpress WinForms | 25.1.7 | Professional UI controls |
-| DevExpress GridControl | 25.1.7 | Data grids, Kanban board |
-| DevExpress Charts | 25.1.7 | Pie chart, bar chart, line chart |
+| DevExpress WinForms | 25.1.7 | Profesyonel UI bileşenleri |
+| DevExpress GridControl | 25.1.7 | Veri tabloları ve Kanban görünümü |
+| DevExpress Charts | 25.1.7 | Pasta, sütun ve çizgi grafikleri |
 | DevExpress Gauges | 25.1.7 | KPI göstergeleri |
-| DevExpress XtraEditors | 25.1.7 | TextEdit, DateEdit, ComboBox |
+| DevExpress XtraEditors | 25.1.7 | TextEdit, DateEdit, ComboBox kontrolleri |
 
-### Database & ORM
+### Veritabanı & ORM
 
 | Teknoloji | Versiyon | Açıklama |
 |-----------|----------|----------|
-| SQL Server | 2019+ | RDBMS (Yerel + Plesk) |
-| Entity Framework Core | 8.0.0 | ORM (Code-First) |
+| SQL Server | 2019+ | İlişkisel veritabanı (Yerel + Plesk) |
+| Entity Framework Core | 8.0.0 | Code-First ORM |
 | EF Core Proxies | 8.0.0 | Lazy Loading desteği |
-| EF Core SqlServer | 8.0.0 | SQL Server provider |
+| EF Core SqlServer | 8.0.0 | SQL Server sağlayıcısı |
 
 ### Kütüphaneler
 
 | Kütüphane | Versiyon | Kullanım Amacı |
 |-----------|----------|----------------|
-| AutoMapper | 12.0.1 | Entity-DTO dönüşümleri |
+| AutoMapper | 12.0.1 | Entity - DTO dönüşümleri |
 | FluentValidation | 11.9.0 | İş kuralları doğrulama |
 | BCrypt.Net-Next | 4.0.3 | Güvenli şifre hashleme |
-| EPPlus | 6.2.4 | Excel dosya oluşturma ve export |
+| EPPlus | 6.2.4 | Excel dosya oluşturma ve dışa aktarma |
 | iTextSharp | 5.5.13.3 | PDF rapor oluşturma |
-| Octokit | 9.1.2 | GitHub API client |
-| Swashbuckle | 6.5.0 | Swagger/OpenAPI desteği |
+| Octokit | 9.1.2 | GitHub API istemcisi |
+| Swashbuckle | 6.5.0 | Swagger / OpenAPI dokümantasyonu |
 
 ### Dependency Injection
 
@@ -366,11 +378,11 @@ Bu proje **YMH 219 Nesne Tabanlı Programlama** dersi kapsamında geliştirilmi�
 
 ---
 
-## 🗄️ Veritabanı Tasarımı
+## Veritabanı Tasarımı
 
-### Entity Relationship Diagram (Özet)
+### Entity Relationship Özeti
 
-```
+```text
 ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
 │    Users    │────▶│    Roles    │     │    Teams    │
 │             │     │             │     │             │
@@ -406,24 +418,24 @@ Bu proje **YMH 219 Nesne Tabanlı Programlama** dersi kapsamında geliştirilmi�
 
 | Tablo | Açıklama | İlişkiler |
 |-------|----------|-----------|
-| **Users** | Kullanıcı bilgileri | → Roles, Teams, Tasks |
-| **Roles** | Sistem rolleri (Admin, PM, Dev, Pending) | ← Users |
-| **Teams** | Takım/workspace bilgileri | → Users, Projects |
-| **TeamMembers** | Takım üyelikleri (M:N) | → Teams, Users |
-| **TeamInvitations** | Takım davetleri | → Teams, Users |
-| **Projects** | Proje bilgileri | → Teams, Users, Tasks |
-| **Tasks** | Görev bilgileri | → Projects, Users |
-| **TaskComments** | Görev yorumları | → Tasks, Users |
-| **ProjectTeamMembers** | Proje-Kullanıcı ilişkileri | → Projects, Users |
-| **ProjectRisks** | Risk kayıtları | → Projects |
-| **ProjectSnapshots** | Günlük anlık görüntüler | → Projects |
-| **Notifications** | Bildirimler | → Users |
-| **TimeEntries** | Zaman kayıtları | → Tasks, Users |
-| **AuditLogs** | Denetim kayıtları | → Users, Teams |
-| **GitHubTokens** | GitHub token havuzu | → Users |
-| **GitRepositories** | GitHub repo bağlantıları | → Projects |
-| **GitCommits** | Commit cache | → GitRepositories, Tasks |
-| **GitFileChanges** | Dosya değişiklikleri | → GitCommits |
+| **Users** | Kullanıcı bilgileri | Roles, Teams, Tasks |
+| **Roles** | Sistem rolleri (Admin, PM, Dev, Pending) | Users |
+| **Teams** | Takım/workspace bilgileri | Users, Projects |
+| **TeamMembers** | Takım üyelikleri (M:N) | Teams, Users |
+| **TeamInvitations** | Takım davetleri | Teams, Users |
+| **Projects** | Proje bilgileri | Teams, Users, Tasks |
+| **Tasks** | Görev bilgileri | Projects, Users |
+| **TaskComments** | Görev yorumları | Tasks, Users |
+| **ProjectTeamMembers** | Proje-Kullanıcı ilişkileri | Projects, Users |
+| **ProjectRisks** | Risk kayıtları | Projects |
+| **ProjectSnapshots** | Günlük anlık görüntüler | Projects |
+| **Notifications** | Bildirimler | Users |
+| **TimeEntries** | Zaman kayıtları | Tasks, Users |
+| **AuditLogs** | Denetim kayıtları | Users, Teams |
+| **GitHubTokens** | GitHub token havuzu | Users |
+| **GitRepositories** | GitHub repo bağlantıları | Projects |
+| **GitCommits** | Commit önbelleği | GitRepositories, Tasks |
+| **GitFileChanges** | Dosya değişiklikleri | GitCommits |
 
 ### Enum Tanımları
 
@@ -451,15 +463,15 @@ TeamCreated, MemberAdded, MemberRemoved, MemberRoleChanged, ...
 
 ---
 
-## 📁 Proje Yapısı
+## Proje Yapısı
 
-```
+```text
 ProjectTracker/
 │
-├── 📂 src/                                    [Kaynak Kod]
+├── src/                                       [Kaynak Kod]
 │   │
-│   ├── 📂 ProjectTracker.Core/                [Domain Layer - Entity & Interface]
-│   │   ├── 📂 Entities/                       [18 Entity Sınıfı]
+│   ├── ProjectTracker.Core/                   [Domain Layer - Entity & Interface]
+│   │   ├── Entities/                          [18 Entity Sınıfı]
 │   │   │   ├── User.cs                        # Kullanıcı entity
 │   │   │   ├── Role.cs                        # Rol entity
 │   │   │   ├── Team.cs                        # Takım entity
@@ -479,7 +491,7 @@ ProjectTracker/
 │   │   │   ├── GitCommit.cs                   # Commit cache
 │   │   │   └── GitFileChange.cs               # Dosya değişikliği
 │   │   │
-│   │   ├── 📂 Enums/                          [7 Enum Tanımı]
+│   │   ├── Enums/                             [7 Enum Tanımı]
 │   │   │   ├── ProjectStatus.cs
 │   │   │   ├── TaskStatus.cs
 │   │   │   ├── Priority.cs
@@ -488,8 +500,8 @@ ProjectTracker/
 │   │   │   ├── ActivityType.cs
 │   │   │   └── NotificationType.cs
 │   │   │
-│   │   └── 📂 Interfaces/                     [Repository Interfaces]
-│   │       └── 📂 Repositories/
+│   │   └── Interfaces/                        [Repository Interfaces]
+│   │       └── Repositories/
 │   │           ├── IRepository.cs             # Generic repository
 │   │           ├── IUnitOfWork.cs             # Unit of Work
 │   │           ├── IProjectRepository.cs
@@ -499,12 +511,12 @@ ProjectTracker/
 │   │           ├── IGitCommitRepository.cs
 │   │           └── IGitFileChangeRepository.cs
 │   │
-│   ├── 📂 ProjectTracker.Data/                [Data Access Layer]
-│   │   ├── 📂 Context/
+│   ├── ProjectTracker.Data/                   [Data Access Layer]
+│   │   ├── Context/
 │   │   │   ├── AppDbContext.cs                # Ana DbContext (18 DbSet)
 │   │   │   └── AppDbContextFactory.cs         # Design-time factory
 │   │   │
-│   │   ├── 📂 Repositories/                   [Repository Implementations]
+│   │   ├── Repositories/                      [Repository Implementations]
 │   │   │   ├── Repository.cs                  # Generic repository
 │   │   │   ├── ProjectRepository.cs
 │   │   │   ├── TaskRepository.cs
@@ -513,7 +525,7 @@ ProjectTracker/
 │   │   │   ├── GitCommitRepository.cs
 │   │   │   └── GitFileChangeRepository.cs
 │   │   │
-│   │   ├── 📂 Migrations/                     [EF Core Migrations]
+│   │   ├── Migrations/                        [EF Core Migrations]
 │   │   │   ├── 20251229_AddTeamManagementSystem.cs
 │   │   │   ├── 20260101_AddAdvancedAnalyticsTables.cs
 │   │   │   ├── 20260102_AddRoleEdit.cs
@@ -522,23 +534,23 @@ ProjectTracker/
 │   │   │
 │   │   └── UnitOfWork.cs                      # Unit of Work implementation
 │   │
-│   ├── 📂 ProjectTracker.Business/            [Business Logic Layer]
-│   │   ├── 📂 DTOs/                           [Data Transfer Objects]
+│   ├── ProjectTracker.Business/               [Business Logic Layer]
+│   │   ├── DTOs/                              [Data Transfer Objects]
 │   │   │   ├── UserDto.cs, LoginDto.cs, RegisterDto.cs
 │   │   │   ├── ProjectDto.cs, CreateProjectDto.cs, UpdateProjectDto.cs
 │   │   │   ├── TaskDto.cs, CreateTaskDto.cs, UpdateTaskDto.cs
 │   │   │   ├── TeamDto.cs, CreateTeamDto.cs, UpdateTeamDto.cs
 │   │   │   ├── TeamMemberDto.cs, TeamInvitationDto.cs
-│   │   │   ├── GitHubDtos.cs                  # GitHub related DTOs
+│   │   │   ├── GitHubDtos.cs                  # GitHub DTO tanımları
 │   │   │   ├── ActivityDto.cs, RoleDto.cs
-│   │   │   └── 📂 Analytics/                  # Analitik DTOs
+│   │   │   └── Analytics/                     # Analitik DTO tanımları
 │   │   │       ├── BurndownChartDto.cs
 │   │   │       ├── VelocityDto.cs
 │   │   │       ├── EarnedValueDto.cs
 │   │   │       └── FinancialOverviewDto.cs
 │   │   │
-│   │   ├── 📂 Interfaces/                     [Service Interfaces]
-│   │   │   ├── 📂 Services/
+│   │   ├── Interfaces/                        [Service Interfaces]
+│   │   │   ├── Services/
 │   │   │   │   ├── IUserService.cs
 │   │   │   │   ├── IProjectService.cs
 │   │   │   │   ├── ITaskService.cs
@@ -551,7 +563,7 @@ ProjectTracker/
 │   │   │   ├── IAdvancedReportService.cs
 │   │   │   └── IGitHubService.cs
 │   │   │
-│   │   ├── 📂 Services/                       [14 Service Implementation]
+│   │   ├── Services/                          [Service Implementations]
 │   │   │   ├── UserService.cs                 # Kullanıcı işlemleri
 │   │   │   ├── ProjectService.cs              # Proje CRUD + Risk hesaplama
 │   │   │   ├── TaskService.cs                 # Görev CRUD + Kanban
@@ -567,27 +579,27 @@ ProjectTracker/
 │   │   │   ├── TokenPoolService.cs            # Token havuzu yönetimi
 │   │   │   └── TaskMatchingService.cs         # Task-Commit eşleştirme
 │   │   │
-│   │   ├── 📂 Validators/                     [FluentValidation Rules]
+│   │   ├── Validators/                        [FluentValidation Rules]
 │   │   │   ├── LoginValidator.cs
 │   │   │   ├── RegisterValidator.cs
 │   │   │   └── ProjectValidator.cs
 │   │   │
-│   │   ├── 📂 Mappings/
+│   │   ├── Mappings/
 │   │   │   └── MappingProfile.cs              # AutoMapper profili
 │   │   │
-│   │   └── 📂 BackgroundServices/
+│   │   └── BackgroundServices/
 │   │       └── SnapshotBackgroundService.cs   # Günlük snapshot servisi
 │   │
-│   ├── 📂 ProjectTracker.UI/                  [Presentation Layer - WinForms]
-│   │   ├── 📂 Forms/
-│   │   │   ├── 📂 Login/
+│   ├── ProjectTracker.UI/                     [Presentation Layer - WinForms]
+│   │   ├── Forms/
+│   │   │   ├── Login/
 │   │   │   │   ├── FrmLogin.cs                # Giriş formu
 │   │   │   │   ├── FrmRegister.cs             # Kayıt formu
 │   │   │   │   └── FrmPendingWaitlist.cs      # Onay bekleme ekranı
 │   │   │   │
-│   │   │   ├── 📂 Dashboard/
+│   │   │   ├── Dashboard/
 │   │   │   │   ├── FrmDashboard.cs            # Ana dashboard (sidebar + content)
-│   │   │   │   └── 📂 Content/                [12 UserControl]
+│   │   │   │   └── Content/                   [UserControl Görünümleri]
 │   │   │   │       ├── DashboardContent.cs    # Ana sayfa KPI'ları
 │   │   │   │       ├── ProjectsContent.cs     # Proje listesi
 │   │   │   │       ├── ProjectDetailControl.cs# Proje detayı
@@ -602,38 +614,38 @@ ProjectTracker/
 │   │   │   │       ├── GitHubContent.cs       # GitHub analytics
 │   │   │   │       └── UserSettingsContent.cs # Kullanıcı ayarları
 │   │   │   │
-│   │   │   └── 📂 Common/
+│   │   │   └── Common/
 │   │   │       └── FrmMessage.cs              # Özel mesaj kutusu
 │   │   │
-│   │   ├── 📂 Helpers/
+│   │   ├── Helpers/
 │   │   │   ├── ColorPalette.cs                # Renk paleti (Slate Blue Theme)
 │   │   │   ├── FormStyleHelper.cs             # Form stil yardımcıları
 │   │   │   ├── SessionManager.cs              # Oturum yönetimi
 │   │   │   └── CurrentUserService.cs          # Mevcut kullanıcı servisi
 │   │   │
-│   │   ├── 📂 Resources/
-│   │   │   └── LoginFormLeft.png              # Login ekranı görseli
+│   │   ├── Resources/
+│   │   │   └── LoginFormLeft.png              # Giriş ekranı görseli
 │   │   │
 │   │   ├── Program.cs                         # DI Container yapılandırması
 │   │   └── appsettings.example.json           # Örnek yapılandırma
 │   │
-│   └── 📂 ProjectTracker.API/                 [Web API Layer]
-│       ├── 📂 Controllers/
+│   └── ProjectTracker.API/                    [Web API Layer]
+│       ├── Controllers/
 │       │   └── InvitationsController.cs       # Davet API endpoint'leri
 │       │
-│       ├── 📂 Data/
-│       │   └── InvitationDbContext.cs         # Sadece Invitations için DbContext
+│       ├── Data/
+│       │   └── InvitationDbContext.cs         # Invitations için DbContext
 │       │
-│       ├── 📂 Models/
+│       ├── Models/
 │       │   └── InvitationModel.cs             # API model
 │       │
 │       ├── Program.cs                         # Minimal API yapılandırması
 │       ├── appsettings.json
 │       └── appsettings.Production.json
 │
-├── 📂 tests/
-│   └── 📂 ProjectTracker.Tests/               [Unit Test Projesi - 177 Test]
-│       └── 📂 Services/                       [14 Service Test Sınıfı]
+├── tests/
+│   └── ProjectTracker.Tests/                  [Unit Test Projesi]
+│       └── Services/                          [Service Test Sınıfları]
 │           ├── UserServiceTests.cs
 │           ├── ProjectServiceTests.cs
 │           ├── TaskServiceTests.cs
@@ -649,39 +661,39 @@ ProjectTracker/
 │           ├── TaskMatchingServiceTests.cs
 │           └── RemoteInvitationServiceTests.cs
 │
-├── 📂 docs/                                   [GitHub Pages + Dokümantasyon]
+├── docs/                                      [GitHub Pages + Dokümantasyon]
 │   ├── index.html                             # Tanıtım sayfası
 │   ├── accept-invite.html                     # Davet kabul sayfası
 │   ├── CNAME                                  # pt.mehmeteminyilmaz.com
-│   ├── 📂 css/
-│   ├── 📂 js/
+│   ├── css/
+│   ├── js/
 │   │   └── config.js                          # API URL yapılandırması
-│   ├── 📂 UML/
-│   ├── 📂 Screenshots/
-│   └── 📂 Reports/
+│   ├── UML/
+│   ├── Screenshots/
+│   └── Reports/
 │
-├── 📂 web/                                    [Web Sitesi - Geliştirme]
+├── web/                                       [Web Sitesi - Geliştirme]
 │   ├── index.html
 │   ├── accept-invite.html
-│   ├── 📂 css/
-│   └── 📂 js/
+│   ├── css/
+│   └── js/
 │
-├── 📂 bank/                                   [Geliştirme Notları]
+├── bank/                                      [Geliştirme Notları]
 │   ├── GITHUB_INTEGRATION_README.md
 │   ├── GITHUB_INTEGRATION_ROADMAP.md
 │   ├── PROJE_TANITIM_RAPORU.md
-│   └── ... (diğer phase dokümanları)
+│   └── ... (diğer faz dokümanları)
 │
-├── 📂 SeedDataScript/
+├── SeedDataScript/
 │   ├── seed.sql                               # Başlangıç verileri
 │   ├── add_pending_role.sql                   # Pending rol ekleme
-│   └── plesk_invitations_table.sql            # Plesk DB scripti
+│   └── plesk_invitations_table.sql            # Plesk veritabanı scripti
 │
-├── 📂 publish/
-│   └── 📂 api/                                # API publish çıktısı
+├── publish/
+│   └── api/                                   # API yayın çıktısı
 │
 ├── ProjectTracker.sln                         # Solution dosyası
-├── README.md                                  # Bu dosya
+├── README.md                                  # Proje dokümantasyonu
 ├── CODING_STANDARDS.md                        # Kod standartları
 ├── TEKNOLOJI_KARARLARI.md                     # Teknoloji kararları
 └── LICENSE.txt                                # Apache 2.0 Lisansı
@@ -689,23 +701,17 @@ ProjectTracker/
 
 ---
 
-## 🛠️ Kurulum
+## Kurulum
 
-### 📦 Son Kullanıcı Kurulumu (Setup.exe)
+### Son Kullanıcı Kurulumu (Setup.exe)
 
-Uygulamayı kullanmak için kaynak koda ihtiyacınız yok. Aşağıdaki adımları takip edin:
+Uygulamayı doğrudan çalıştırmak için aşağıdaki adımları takip edebilirsiniz:
 
-#### 1. Setup Dosyasını İndirin
-[📥 ProjectTracker v1.0.0 İndir](https://github.com/mehmeteminyilmaz/ProjectTracker/releases/tag/v1.0.0)
+1. **Kurulum Paketi:** [ProjectTracker v1.0.0 İndir](https://github.com/mehmeteminyilmaz/ProjectTracker/releases/tag/v1.0.0) bağlantısından kurulum dosyasını indirin.
+2. **Kurulum Sihirbazı:** `ProjectTrackerSetup.exe` dosyasını çalıştırın ve kurulum adımlarını tamamlayın (**Next > Next > Install > Finish**).
+3. **SQL Server Gereksinimi:** Sisteminizde SQL Server yüklü değilse ücretsiz [SQL Server Express](https://www.microsoft.com/sql-server/sql-server-downloads) sürümünü kurun.
+4. **Veritabanı Bağlantısı:** Uygulama klasöründeki `appsettings.json` dosyasını açarak bağlantı cümlenizi yapılandırın:
 
-#### 2. Kurulum Sihirbazını Çalıştırın
-`ProjectTrackerSetup.exe` dosyasını çalıştırın → **Next → Next → Install → Finish**
-
-#### 3. SQL Server Gereksinimi
-Eğer SQL Server yüklü değilse [SQL Server Express](https://www.microsoft.com/sql-server/sql-server-downloads) (ücretsiz) indirin.
-
-#### 4. Veritabanı Bağlantısını Ayarlayın
-Uygulama klasöründeki `appsettings.json` dosyasını açın:
 ```json
 {
   "ConnectionStrings": {
@@ -713,56 +719,61 @@ Uygulama klasöründeki `appsettings.json` dosyasını açın:
   }
 }
 ```
-* Yerel: `Server=.` veya `Server=(localdb)\MSSQLLocalDB`
-* SQL Express: `Server=.\SQLEXPRESS`
 
-#### 5. Uygulamayı Başlatın
-Masaüstündeki kısayoldan uygulamayı açın. **Veritabanı ve tablolar otomatik oluşturulur.**
+- Yerel örnekler: `Server=.` veya `Server=(localdb)\MSSQLLocalDB`
+- SQL Express: `Server=.\SQLEXPRESS`
 
-#### 🔐 Varsayılan Giriş Bilgileri
+5. **Uygulamayı Başlatma:** Masaüstü kısayolundan uygulamayı açın. Veritabanı ve tablolar ilk açılışta otomatik olarak oluşturulur.
+
+#### Varsayılan Giriş Bilgileri
+
 | Alan | Değer |
 |------|-------|
 | Kullanıcı Adı | `admin` |
 | Şifre | `admin123` |
 
-⚠️ İlk girişten sonra şifrenizi değiştirmeniz önerilir.
+> [!IMPORTANT]
+> Güvenliğiniz için ilk girişten sonra varsayılan yönetici şifresini değiştirmeniz önerilir.
 
 ---
 
-### 👨‍💻 Geliştirici Kurulumu (Kaynak Koddan)
+### Geliştirici Kurulumu (Kaynak Koddan)
 
-Projeyi geliştirmek veya katkıda bulunmak istiyorsanız:
+Projeyi yerel ortamınızda derlemek veya geliştirmek için aşağıdaki adımları izleyin.
 
 #### Gereksinimler
 
 | Gereksinim | Minimum Versiyon | Açıklama |
 |------------|------------------|----------|
-| Windows | 10/11 (64-bit) | İşletim sistemi |
-| Visual Studio | 2022 (17.8+) | IDE |
+| Windows | 10 / 11 (64-bit) | İşletim sistemi |
+| Visual Studio | 2022 (17.8+) | Geliştirme ortamı (IDE) |
 | .NET SDK | 8.0 | Runtime ve SDK |
-| SQL Server | 2019+ | Veritabanı (Express yeterli) |
-| DevExpress | 25.1.7 | UI kontrolleri (Trial veya Full) |
+| SQL Server | 2019+ | Veritabanı (LocalDB veya Express yeterli) |
+| DevExpress | 25.1.7 | WinForms UI bileşenleri (Trial veya Tam Sürüm) |
 
 #### Adım Adım Kurulum
 
-##### 1. Repository'yi Klonla
+##### 1. Depoyu Klonlayın
+
 ```bash
 git clone https://github.com/mehmeteminyilmaz/ProjectTracker.git
 cd ProjectTracker
 ```
 
-##### 2. NuGet Paketlerini Geri Yükle
+##### 2. NuGet Paketlerini Geri Yükleyin
+
 ```bash
 dotnet restore
 ```
 
-##### 3. appsettings.json Yapılandır
+##### 3. Yapılandırma Dosyasını Oluşturun
+
 ```bash
-# Örnek dosyayı kopyala
 copy src\ProjectTracker.UI\appsettings.example.json src\ProjectTracker.UI\appsettings.json
 ```
 
-Dosyayı düzenle:
+`src\ProjectTracker.UI\appsettings.json` dosyasını ortamınıza göre düzenleyin:
+
 ```json
 {
   "ConnectionStrings": {
@@ -788,25 +799,27 @@ Dosyayı düzenle:
 }
 ```
 
-##### 4. Projeyi Çalıştır
+##### 4. Projeyi Çalıştırın
+
 ```bash
 dotnet run --project src/ProjectTracker.UI
 ```
 
-> 💡 **Not:** Uygulama ilk çalıştırıldığında veritabanı ve tablolar `EnsureCreated()` ile otomatik oluşturulur. Manuel migration gerekmez.
+> [!NOTE]
+> Uygulama ilk çalıştırıldığında veritabanı ve tablolar `EnsureCreated()` ile otomatik oluşturulur. Manuel migration işlemi gerekmez.
 
-### Gmail App Password Oluşturma
+#### Gmail Uygulama Şifresi Oluşturma
 
-E-posta davet sistemi için Gmail App Password gereklidir:
+E-posta davet sistemini kullanmak için Gmail Uygulama Şifresi gereklidir:
 
-1. [Google Hesabı](https://myaccount.google.com/) → Güvenlik
-2. 2 Adımlı Doğrulama'yı aktif et
-3. Uygulama Şifreleri → Yeni şifre oluştur
-4. 16 karakterlik şifreyi `appsettings.json`'a yapıştır
+1. [Google Hesabı](https://myaccount.google.com/) > **Güvenlik** sekmesine gidin.
+2. **2 Adımlı Doğrulama** özelliğini etkinleştirin.
+3. **Uygulama Şifreleri** bölümünden yeni bir şifre oluşturun.
+4. Oluşturulan 16 karakterlik şifreyi `appsettings.json` dosyasındaki `Email:Password` alanına tanımlayın.
 
 ---
 
-## 🔌 API Dokümantasyonu
+## API Dokümantasyonu
 
 ### Genel Bilgiler
 
@@ -817,27 +830,27 @@ E-posta davet sistemi için Gmail App Password gereklidir:
 | **Production URL** | https://mehmeteminyilmaz.com/api |
 | **Swagger** | Development ortamında aktif |
 
-### Endpoints
+### Endpoint Listesi
 
-| Method | Endpoint | Açıklama | Request Body |
-|--------|----------|----------|--------------|
-| `GET` | `/` | API bilgi | - |
-| `GET` | `/ping` | Sağlık kontrolü (DB gerektirmez) | - |
-| `GET` | `/api/invitations/health` | DB sağlık kontrolü | - |
+| Metot | Endpoint | Açıklama | İstek Gövdesi |
+|-------|----------|----------|---------------|
+| `GET` | `/` | API durum bilgisi | - |
+| `GET` | `/ping` | Sağlık kontrolü (veritabanı gerektirmez) | - |
+| `GET` | `/api/invitations/health` | Veritabanı sağlık kontrolü | - |
 | `GET` | `/api/invitations/validate?token=xxx` | Davet doğrulama | - |
 | `POST` | `/api/invitations/create` | Davet oluşturma | `CreateInvitationRequest` |
-| `POST` | `/api/invitations/accept` | Davet kabul | `AcceptInvitationRequest` |
+| `POST` | `/api/invitations/accept` | Davet kabul etme | `AcceptInvitationRequest` |
 | `POST` | `/api/invitations/decline` | Davet reddetme | `DeclineInvitationRequest` |
 
-### Request/Response Örnekleri
+### İstek ve Yanıt Örnekleri
 
 #### Davet Doğrulama
+
 ```http
 GET /api/invitations/validate?token=abc123def456
 ```
 
 ```json
-// Response (200 OK)
 {
   "isValid": true,
   "teamName": "Development Team",
@@ -849,6 +862,7 @@ GET /api/invitations/validate?token=abc123def456
 ```
 
 #### Davet Oluşturma
+
 ```http
 POST /api/invitations/create
 Content-Type: application/json
@@ -863,7 +877,6 @@ Content-Type: application/json
 ```
 
 ```json
-// Response (200 OK)
 {
   "success": true,
   "token": "abc123def456",
@@ -872,6 +885,7 @@ Content-Type: application/json
 ```
 
 #### Davet Kabul
+
 ```http
 POST /api/invitations/accept
 Content-Type: application/json
@@ -882,7 +896,6 @@ Content-Type: application/json
 ```
 
 ```json
-// Response (200 OK)
 {
   "success": true,
   "message": "Davet kabul edildi!",
@@ -890,73 +903,74 @@ Content-Type: application/json
 }
 ```
 
-### API Deployment (Plesk)
+### API Dağıtımı (Plesk)
 
 ```bash
-# 1. API'yi publish et
+# 1. API projesini derleyin ve yayınlayın
 dotnet publish src/ProjectTracker.API -c Release -o publish/api
 
-# 2. publish/api/ içeriğini Plesk'e yükle
-# 3. .NET Core ayarlarını yapılandır
-# 4. appsettings.Production.json dosyasını düzenle
+# 2. publish/api/ içeriğini Plesk sunucusuna yükleyin
+# 3. .NET Core uygulama havuzu ayarlarını yapılandırın
+# 4. appsettings.Production.json bağlantı ayarlarını düzenleyin
 ```
 
 ---
 
-## 👥 Kullanıcı Rolleri
+## Kullanıcı Rolleri
 
 ### Sistem Rolleri
 
 | Rol | Açıklama | Yetkiler |
 |-----|----------|----------|
-| **Admin** | Sistem yöneticisi | Tüm yetkiler, kullanıcı yönetimi, sistem ayarları, audit log |
+| **Admin** | Sistem yöneticisi | Tüm yetkiler, kullanıcı yönetimi, sistem ayarları, denetim kayıtları |
 | **ProjectManager** | Proje yöneticisi | Proje CRUD, görev atama, takım yönetimi, raporlar |
-| **Developer** | Geliştirici | Atanan görevleri güncelleme, yorum yazma, kendi istatistikleri |
-| **Pending** | Onay bekleyen | Sisteme erişim yok, admin onayı bekliyor |
+| **Developer** | Geliştirici | Atanan görevleri güncelleme, yorum yazma, kişisel istatistikler |
+| **Pending** | Onay bekleyen | Sisteme erişim kısıtlı, yönetici onayı bekliyor |
 
 ### Takım Rolleri
 
 | Rol | Açıklama | Yetkiler |
 |-----|----------|----------|
-| **Owner** | Takım sahibi | Takımı silme, tüm üye yetkileri |
-| **Admin** | Takım yöneticisi | Üye ekleme/çıkarma, rol değiştirme |
-| **Member** | Takım üyesi | Projelere erişim, görev güncelleme |
+| **Owner** | Takım sahibi | Takımı silme ve tüm yönetim yetkileri |
+| **Admin** | Takım yöneticisi | Üye ekleme/çıkarma ve rol değiştirme |
+| **Member** | Takım üyesi | Projelere erişim ve görev güncelleme |
 
 ### Yetki Matrisi
 
-| İşlem | Admin | PM | Developer | Pending |
-|-------|-------|-----|-----------|---------|
-| Kullanıcı Yönetimi | ✅ | ❌ | ❌ | ❌ |
-| Proje Oluşturma | ✅ | ✅ | ❌ | ❌ |
-| Proje Düzenleme | ✅ | ✅ | ❌ | ❌ |
-| Görev Oluşturma | ✅ | ✅ | ❌ | ❌ |
-| Görev Güncelleme | ✅ | ✅ | ✅* | ❌ |
-| Takım Oluşturma | ✅ | ✅ | ❌ | ❌ |
-| Raporları Görme | ✅ | ✅ | ✅* | ❌ |
-| Audit Log | ✅ | ❌ | ❌ | ❌ |
+| İşlem | Admin | ProjectManager | Developer | Pending |
+|-------|:-----:|:--------------:|:---------:|:-------:|
+| Kullanıcı Yönetimi | Evet | Hayır | Hayır | Hayır |
+| Proje Oluşturma | Evet | Evet | Hayır | Hayır |
+| Proje Düzenleme | Evet | Evet | Hayır | Hayır |
+| Görev Oluşturma | Evet | Evet | Hayır | Hayır |
+| Görev Güncelleme | Evet | Evet | Kısıtlı* | Hayır |
+| Takım Oluşturma | Evet | Evet | Hayır | Hayır |
+| Raporları Görme | Evet | Evet | Kısıtlı* | Hayır |
+| Audit Log | Evet | Hayır | Hayır | Hayır |
 
-*Sadece atanan görevler ve üyesi olduğu takımlar için
+*\*Sadece atanan görevler ve üyesi olduğu takımlar için geçerlidir.*
 
 ---
 
-## 🎨 Tasarım Kalıpları
+## Tasarım Kalıpları
 
 ### Uygulanan Kalıplar
 
-| Pattern | Katman | Açıklama |
-|---------|--------|----------|
+| Kalıp | Katman | Açıklama |
+|-------|--------|----------|
 | **Repository Pattern** | Data | Veri erişim mantığının soyutlanması |
-| **Unit of Work** | Data | Transaction yönetimi, toplu kaydetme |
-| **Dependency Injection** | Tüm | Gevşek bağlı (loosely coupled) mimari |
-| **DTO Pattern** | Business | Katmanlar arası veri transferi |
+| **Unit of Work** | Data | Transaction yönetimi ve toplu kaydetme |
+| **Dependency Injection** | Tüm Katmanlar | Gevşek bağlı (loosely coupled) mimari |
+| **DTO Pattern** | Business | Katmanlar arası güvenli veri transferi |
 | **Service Layer** | Business | İş mantığının merkezi yönetimi |
-| **Singleton** | UI | Session ve configuration yönetimi |
-| **Factory** | Data | DbContext factory (design-time) |
-| **Observer** | UI | Event-driven UI güncellemeleri |
+| **Singleton** | UI | Oturum ve yapılandırma yönetimi |
+| **Factory** | Data | Design-time DbContext üretimi |
+| **Observer** | UI | Olay tabanlı arayüz güncellemeleri |
 
 ### Kod Örnekleri
 
 #### Repository Pattern
+
 ```csharp
 public interface IRepository<T> where T : class
 {
@@ -970,6 +984,7 @@ public interface IRepository<T> where T : class
 ```
 
 #### Unit of Work
+
 ```csharp
 public interface IUnitOfWork : IDisposable
 {
@@ -978,12 +993,13 @@ public interface IUnitOfWork : IDisposable
     IRepository<Task> Tasks { get; }
     IRepository<Team> Teams { get; }
     // ... diğer repository'ler
-    
+
     Task<int> SaveChangesAsync();
 }
 ```
 
-#### Dependency Injection (Program.cs)
+#### Dependency Injection (`Program.cs`)
+
 ```csharp
 // Services
 services.AddScoped<IUserService, UserService>();
@@ -1002,7 +1018,7 @@ services.AddAutoMapper(typeof(MappingProfile));
 
 ---
 
-## 🎨 UI Tema Sistemi
+## UI Tema Sistemi
 
 ### Renk Paleti (Slate Blue Theme)
 
@@ -1010,30 +1026,31 @@ services.AddAutoMapper(typeof(MappingProfile));
 // Background Colors
 BackgroundDeepNavy    = #1A1F26  // Ana arka plan
 BackgroundSlateDark   = #242B3D  // Panel, sidebar
-BackgroundSlateMedium = #1E2A3A  // Modal, elevated panels
-BackgroundSlateLight  = #2A3F5F  // Input controls
-BorderSlate           = #334155  // Borders, separators
+BackgroundSlateMedium = #1E2A3A  // Modal, yükseltilmiş paneller
+BackgroundSlateLight  = #2A3F5F  // Giriş kontrolleri
+BorderSlate           = #334155  // Kenarlıklar ve ayırıcılar
 
 // Accent Colors
-AccentRoyalBlue = #5B8DEF  // Primary buttons, CTAs
-AccentSkyBlue   = #7BA8F7  // Hover states
-AccentLightBlue = #8ABAFC  // Links, active tabs
-AccentBlueGlow  = #4A6FD4  // Pressed/active state
+AccentRoyalBlue = #5B8DEF  // Birincil butonlar, aksiyonlar
+AccentSkyBlue   = #7BA8F7  // Hover durumları
+AccentLightBlue = #8ABAFC  // Bağlantılar, aktif sekmeler
+AccentBlueGlow  = #4A6FD4  // Basılı / aktif durum
 
 // Semantic Colors
-SuccessGreen  = #10B981  // Completed, success
-WarningOrange = #F97316  // Pending, warnings
-WarningAmber  = #FBB034  // In-progress
-DangerRed     = #EF4444  // Errors, cancelled
+SuccessGreen  = #10B981  // Tamamlandı, başarılı
+WarningOrange = #F97316  // Beklemede, uyarılar
+WarningAmber  = #FBB034  // Devam ediyor
+DangerRed     = #EF4444  // Hatalar, iptal edildi
 
 // Text Colors
-TextPrimary   = #F8FAFC  // Headings (AAA contrast)
-TextSecondary = #CBD5E1  // Descriptions (AA contrast)
-TextTertiary  = #94A3B8  // Placeholders
-TextMuted     = #64748B  // Disabled
+TextPrimary   = #F8FAFC  // Başlıklar (AAA kontrast)
+TextSecondary = #CBD5E1  // Açıklamalar (AA kontrast)
+TextTertiary  = #94A3B8  // İpucu metinleri
+TextMuted     = #64748B  // Pasif öğeler
 ```
 
 ### Kullanım Örneği
+
 ```csharp
 // Panel arka planı
 panel.BackColor = ColorPalette.BackgroundSlateDark;
@@ -1041,7 +1058,7 @@ panel.BackColor = ColorPalette.BackgroundSlateDark;
 // Başlık metni
 label.ForeColor = ColorPalette.TextPrimary;
 
-// Primary buton
+// Birincil buton
 button.BackColor = ColorPalette.AccentRoyalBlue;
 
 // Durum rengi
@@ -1050,67 +1067,70 @@ var statusColor = ColorPalette.GetProjectStatusColor(project.Status);
 
 ---
 
-## 🚀 Sürüm Notları
+## Sürüm Notları
 
-### v1.2.0 (8 Ocak 2026) - Final Release 🎉
+### v1.2.0 (8 Ocak 2026) - Final Release
 
 #### Yeni Özellikler
-- ✅ 14 servis için kapsamlı unit test coverage (177 test)
-- ✅ UML diyagramları (UseCase, Class, Sequence, Activity, ER)
-- ✅ GANTT iş akış diyagramı
-- ✅ Maliyet kestirim raporu
-- ✅ Test dokümantasyonu
-- ✅ Akademik proje raporu (Markdown)
+- 14 servis için kapsamlı unit test kapsamı
+- UML diyagramları (UseCase, Class, Sequence, Activity, ER)
+- GANTT iş akış diyagramı
+- Maliyet kestirim raporu
+- Test dokümantasyonu
+- Akademik proje raporu (Markdown)
 
 #### Dokümantasyon
 - Tüm UML diyagramları tamamlandı
 - Ekran görüntüleri güncellendi (24 adet)
-- README kapsamlı şekilde güncellendi
+- README kapsamlı şekilde yenilendi
 
 ### v1.1.0 (5 Ocak 2026) - Web API & Davet Sistemi
 
 #### Yeni Özellikler
-- ✅ ASP.NET Core 8.0 Web API - Davet yönetimi için RESTful API
-- ✅ GitHub Pages Web Sitesi - Tanıtım ve davet kabul sayfası
-- ✅ Gmail SMTP Entegrasyonu - HTML template ile e-posta gönderimi
-- ✅ Çift Veritabanı Mimarisi - Yerel + Uzak (Plesk) DB desteği
-- ✅ RemoteInvitationService - WinForms'tan API'ye davet gönderimi
-- ✅ Custom Domain - pt.mehmeteminyilmaz.com
+- ASP.NET Core 8.0 Web API - Davet yönetimi için RESTful API
+- GitHub Pages Web Sitesi - Tanıtım ve davet kabul sayfası
+- Gmail SMTP Entegrasyonu - HTML şablonlu e-posta gönderimi
+- Çift Veritabanı Mimarisi - Yerel + Uzak (Plesk) veritabanı desteği
+- RemoteInvitationService - Masaüstü uygulamasından API'ye davet gönderimi
+- Özel Alan Adı - `pt.mehmeteminyilmaz.com`
 
 #### Teknik Detaylar
-- Minimal API pattern kullanımı
-- CORS desteği (AllowAll policy)
-- EnsureCreated() ile otomatik tablo oluşturma
-- Fire-and-forget async pattern
+- Minimal API mimarisi
+- CORS desteği (`AllowAll` politikası)
+- `EnsureCreated()` ile otomatik tablo oluşturma
+- Asenkron arka plan bildirim akışı
 
 ### v1.0.0 (3 Ocak 2026) - İlk Sürüm
 
 #### Temel Özellikler
-- ✅ Proje, görev, takım yönetimi
-- ✅ GitHub entegrasyonu (Octokit)
-- ✅ Rol tabanlı yetkilendirme
-- ✅ Audit log sistemi
-- ✅ DevExpress UI (Dark Theme)
-- ✅ PDF/Excel export
-- ✅ Kanban board
+- Proje, görev ve takım yönetimi
+- GitHub entegrasyonu (Octokit)
+- Rol tabanlı yetkilendirme
+- Audit log sistemi
+- DevExpress UI (Dark Theme)
+- PDF ve Excel dışa aktarma
+- Kanban board
 
 ---
 
-## 📚 Ek Dokümantasyon
+## Ek Dokümantasyon
 
-### 📄 Proje Raporu
+### Proje Raporları
+
 | Dosya | Açıklama |
 |-------|----------|
 | [docs/Reports/FINAL_RAPOR.md](docs/Reports/FINAL_RAPOR.md) | Akademik proje raporu |
 | [docs/WORD_RAPOR_FINAL.md](docs/WORD_RAPOR_FINAL.md) | Detaylı proje dokümantasyonu |
 
-### 📋 Teknik Dokümantasyon
+### Teknik Dokümantasyon
+
 | Dosya | Açıklama |
 |-------|----------|
-| [CODING_STANDARDS.md](CODING_STANDARDS.md) | Kod standartları ve best practices |
+| [CODING_STANDARDS.md](CODING_STANDARDS.md) | Kod standartları ve iyi pratikler |
 | [TEKNOLOJI_KARARLARI.md](TEKNOLOJI_KARARLARI.md) | Teknoloji seçim kararları |
 
-### 📊 UML Diyagramları
+### UML Diyagramları
+
 | Dosya | Açıklama |
 |-------|----------|
 | [docs/UML/UseCase_Diagram.md](docs/UML/UseCase_Diagram.md) | Kullanım senaryoları diyagramı |
@@ -1119,7 +1139,8 @@ var statusColor = ColorPalette.GetProjectStatusColor(project.Status);
 | [docs/UML/Activity_Diagram.md](docs/UML/Activity_Diagram.md) | Aktivite diyagramı |
 | [docs/UML/ER_Diagram.md](docs/UML/ER_Diagram.md) | Entity-Relationship diyagramı |
 
-### 🧪 Test Dokümantasyonu
+### Test ve Planlama Dokümantasyonu
+
 | Dosya | Açıklama |
 |-------|----------|
 | [docs/Reports/TEST_DOKUMANI.md](docs/Reports/TEST_DOKUMANI.md) | Unit test dokümantasyonu |
@@ -1127,10 +1148,10 @@ var statusColor = ColorPalette.GetProjectStatusColor(project.Status);
 
 ---
 
-## 👨‍💻 Geliştirici
+## Geliştirici
 
-| | |
-|---|---|
+| Alan | Bilgi |
+|------|-------|
 | **Proje** | YMH 219 Nesne Tabanlı Programlama |
 | **Dönem** | 2024-2025 Güz |
 | **Üniversite** | Fırat Üniversitesi - Teknoloji Fakültesi |
@@ -1141,22 +1162,6 @@ var statusColor = ColorPalette.GetProjectStatusColor(project.Status);
 
 ---
 
-## 📄 Lisans
+## Lisans
 
 Bu proje [Apache License 2.0](LICENSE.txt) altında lisanslanmıştır.
-
----
-
-**📌 Güncel Durum:** Proje tamamlandı ✅  
-**📈 İlerleme:** 100%  
-**📅 Son Güncelleme:** 8 Ocak 2026
-
----
-
-<div align="center">
-
-🚀 **Happy Coding!**
-
-Made with ❤️ by [Mehmet Emin Yılmaz](https://github.com/mehmeteminyilmaz)
-
-</div>
