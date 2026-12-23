@@ -80,12 +80,12 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             repositoryItemButtonEdit.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
                 new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph) { 
                     Caption = "✎", 
-                    ToolTip = "Edit Project", 
+                    ToolTip = "Projeyi Düzenle", 
                     Width = 28
                 },
                 new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph) { 
                     Caption = "✕", 
-                    ToolTip = "Delete Project", 
+                    ToolTip = "Projeyi Sil", 
                     Width = 28
                 }
             });
@@ -101,6 +101,15 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
 
             // Custom draw for Status column
             gridView.CustomDrawCell += gridView1_CustomDrawCell;
+
+            // Translate status/priority display text to Turkish (FIX-6)
+            gridView.CustomColumnDisplayText += (s, e) =>
+            {
+                if (e.Column.FieldName == "Status")
+                    e.DisplayText = TurkishTextHelper.TranslateStatus(e.Value?.ToString());
+                else if (e.Column.FieldName == "Priority")
+                    e.DisplayText = TurkishTextHelper.TranslatePriority(e.Value?.ToString());
+            };
 
             // Row click event
             gridView.RowClick += gridView1_RowClick;

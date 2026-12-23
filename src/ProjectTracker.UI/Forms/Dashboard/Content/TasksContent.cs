@@ -83,6 +83,15 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             gridView1.CustomDrawCell += GridView1_CustomDrawCell;
             gridView1.RowClick += GridView1_RowClick;
 
+            // Translate status/priority display text to Turkish (FIX-6)
+            gridView1.CustomColumnDisplayText += (s, e) =>
+            {
+                if (e.Column.FieldName == "Status")
+                    e.DisplayText = TurkishTextHelper.TranslateStatus(e.Value?.ToString());
+                else if (e.Column.FieldName == "Priority")
+                    e.DisplayText = TurkishTextHelper.TranslatePriority(e.Value?.ToString());
+            };
+
             // Search & Filter Events
             txtSearch.EditValueChanged += (s, e) => ApplyFilters();
             cmbProjectFilter.SelectedIndexChanged += (s, e) => ApplyFilters();

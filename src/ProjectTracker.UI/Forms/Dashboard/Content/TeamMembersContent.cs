@@ -50,6 +50,13 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         {
             // Custom drawing for initials
             grvMembers.CustomDrawCell += GridView_CustomDrawCell;
+
+            // Translate role display text to Turkish (FIX-6)
+            grvMembers.CustomColumnDisplayText += (s, e) =>
+            {
+                if (e.Column.FieldName == "Role")
+                    e.DisplayText = TurkishTextHelper.TranslateRole(e.Value?.ToString());
+            };
             
             // Make role column editable
             grvMembers.OptionsBehavior.Editable = true;
