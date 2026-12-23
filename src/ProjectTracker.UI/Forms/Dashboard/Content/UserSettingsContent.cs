@@ -113,7 +113,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Failed to load settings: {ex.Message}");
+                FormStyleHelper.ShowError($"Ayarlar yüklenemedi: {ex.Message}");
             }
         }
 
@@ -190,7 +190,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (AuthorizationException)
             {
-                FormStyleHelper.ShowError("Invalid token. Please check your GitHub Personal Access Token.");
+                FormStyleHelper.ShowError("Geçersiz token. Lütfen GitHub Kişisel Erişim Belirtecinizi (PAT) kontrol edin.");
                 lblTokenStatus.Text = "Token Durumu: ❌ Geçersiz token";
                 lblTokenStatus.Appearance.ForeColor = ColorPalette.DangerRed;
                 lblTokenStatus.Appearance.Options.UseForeColor = true;
@@ -268,7 +268,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Failed to save settings: {ex.Message}");
+                FormStyleHelper.ShowError($"Ayarlar kaydedilemedi: {ex.Message}");
             }
             finally
             {

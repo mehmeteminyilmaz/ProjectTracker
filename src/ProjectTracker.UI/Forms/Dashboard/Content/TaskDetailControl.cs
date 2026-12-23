@@ -107,7 +107,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Error loading data: {ex.Message}");
+                FormStyleHelper.ShowError($"Veriler yüklenirken hata oluştu: {ex.Message}");
             }
         }
 
@@ -205,7 +205,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Error loading task: {ex.Message}");
+                FormStyleHelper.ShowError($"Görev yüklenirken hata oluştu: {ex.Message}");
             }
         }
 
@@ -438,7 +438,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Error saving task: {ex.Message}");
+                FormStyleHelper.ShowError($"Görev kaydedilirken hata oluştu: {ex.Message}");
             }
         }
 

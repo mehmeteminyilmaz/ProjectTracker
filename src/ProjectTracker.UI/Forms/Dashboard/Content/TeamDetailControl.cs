@@ -88,7 +88,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Error loading team: {ex.Message}");
+                FormStyleHelper.ShowError($"Takım yüklenirken hata oluştu: {ex.Message}");
             }
             finally
             {
@@ -156,7 +156,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Error saving team: {ex.Message}");
+                FormStyleHelper.ShowError($"Takım kaydedilirken hata oluştu: {ex.Message}");
             }
             finally
             {
@@ -197,7 +197,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Error deleting team: {ex.Message}");
+                FormStyleHelper.ShowError($"Takım silinirken hata oluştu: {ex.Message}");
             }
             finally
             {
@@ -223,7 +223,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Error opening members: {ex.Message}");
+                FormStyleHelper.ShowError($"Üyeler ekranı açılamadı: {ex.Message}");
             }
         }
 
@@ -246,7 +246,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Error opening invitations: {ex.Message}");
+                FormStyleHelper.ShowError($"Davetler ekranı açılamadı: {ex.Message}");
             }
         }
     }

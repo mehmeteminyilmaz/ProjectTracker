@@ -349,7 +349,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Error loading data: {ex.Message}");
+                FormStyleHelper.ShowError($"Veriler yüklenirken hata oluştu: {ex.Message}");
             }
             finally
             {
@@ -1070,7 +1070,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Error exporting PDF: {ex.Message}");
+                FormStyleHelper.ShowError($"PDF dışa aktarılırken hata oluştu: {ex.Message}");
             }
             finally
             {
@@ -1115,7 +1115,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Error exporting Excel: {ex.Message}");
+                FormStyleHelper.ShowError($"Excel dışa aktarılırken hata oluştu: {ex.Message}");
             }
             finally
             {

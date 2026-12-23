@@ -499,7 +499,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine($"GitHub ERROR: {ex.Message}");
-                FormStyleHelper.ShowError($"Failed to load projects: {ex.Message}");
+                FormStyleHelper.ShowError($"Projeler yüklenemedi: {ex.Message}");
             }
         }
 
@@ -535,7 +535,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Failed to load repository: {ex.Message}");
+                FormStyleHelper.ShowError($"Repo bilgileri yüklenemedi: {ex.Message}");
                 ShowSelectProjectState();
             }
         }
@@ -582,7 +582,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Failed to load analytics: {ex.Message}");
+                FormStyleHelper.ShowError($"Analiz verileri yüklenemedi: {ex.Message}");
             }
         }
 
@@ -629,12 +629,12 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
                 }
                 else
                 {
-                    FormStyleHelper.ShowError($"Sync failed: {result.Message}");
+                    FormStyleHelper.ShowError($"Eşitleme başarısız: {result.Message}");
                 }
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Sync failed: {ex.Message}");
+                FormStyleHelper.ShowError($"Eşitleme başarısız: {ex.Message}");
             }
             finally
             {
@@ -671,12 +671,12 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
 
                 var repo = await _syncService.LinkRepositoryAsync(_selectedProjectId.Value, repoUrl);
                 
-                FormStyleHelper.ShowSuccess($"Repository linked: {repo.RepoOwner}/{repo.RepoName}");
+                FormStyleHelper.ShowSuccess($"Repo bağlandı: {repo.RepoOwner}/{repo.RepoName}");
                 await LoadRepositoryDataAsync();
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Failed to link repository: {ex.Message}");
+                FormStyleHelper.ShowError($"Repo bağlanamadı: {ex.Message}");
             }
             finally
             {

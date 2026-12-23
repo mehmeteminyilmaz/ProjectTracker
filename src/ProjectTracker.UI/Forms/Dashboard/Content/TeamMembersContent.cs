@@ -1,4 +1,4 @@
-﻿using DevExpress.XtraEditors;
+using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Repository;
 using ProjectTracker.Business.DTOs;
 using ProjectTracker.Business.Interfaces;
@@ -108,7 +108,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Error loading members: {ex.Message}");
+                FormStyleHelper.ShowError($"Üyeler yüklenirken hata oluştu: {ex.Message}");
             }
             finally
             {
@@ -185,7 +185,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Error updating role: {ex.Message}");
+                FormStyleHelper.ShowError($"Rol güncellenirken hata oluştu: {ex.Message}");
                 grvMembers.CancelUpdateCurrentRow();
             }
         }

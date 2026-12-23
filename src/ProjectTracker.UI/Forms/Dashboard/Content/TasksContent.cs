@@ -126,7 +126,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Error: {ex.Message}");
+                FormStyleHelper.ShowError($"Hata: {ex.Message}");
             }
             finally
             {
@@ -161,7 +161,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Error loading projects: {ex.Message}");
+                FormStyleHelper.ShowError($"Projeler yüklenirken hata oluştu: {ex.Message}");
             }
         }
 
@@ -285,7 +285,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Error: {ex.Message}");
+                FormStyleHelper.ShowError($"Hata: {ex.Message}");
             }
         }
 
@@ -470,7 +470,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Failed to update task status: {ex.Message}");
+                FormStyleHelper.ShowError($"Görev durumu güncellenemedi: {ex.Message}");
                 
                 // Try to cancel drag operation
                 try 

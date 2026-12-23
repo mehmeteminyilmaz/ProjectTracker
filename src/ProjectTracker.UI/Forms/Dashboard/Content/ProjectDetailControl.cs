@@ -166,7 +166,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Error loading teams: {ex.Message}");
+                FormStyleHelper.ShowError($"Takımlar yüklenirken hata oluştu: {ex.Message}");
             }
         }
 
@@ -378,7 +378,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Error: {ex.Message}");
+                FormStyleHelper.ShowError($"Hata: {ex.Message}");
             }
             finally
             {

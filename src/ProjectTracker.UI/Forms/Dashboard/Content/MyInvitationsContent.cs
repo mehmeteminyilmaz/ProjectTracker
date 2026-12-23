@@ -58,7 +58,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Error loading invitations: {ex.Message}");
+                FormStyleHelper.ShowError($"Davetler yüklenirken hata oluştu: {ex.Message}");
             }
             finally
             {
@@ -273,7 +273,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Error: {ex.Message}");
+                FormStyleHelper.ShowError($"Hata: {ex.Message}");
             }
             finally
             {
@@ -303,7 +303,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Error: {ex.Message}");
+                FormStyleHelper.ShowError($"Hata: {ex.Message}");
             }
             finally
             {

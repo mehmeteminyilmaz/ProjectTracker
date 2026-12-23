@@ -1,4 +1,4 @@
-﻿using DevExpress.XtraEditors;
+using DevExpress.XtraEditors;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
 using ProjectTracker.Business.DTOs;
@@ -215,7 +215,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Error loading projects: {ex.Message}");
+                FormStyleHelper.ShowError($"Projeler yüklenirken hata oluştu: {ex.Message}");
             }
             finally
             {
@@ -506,7 +506,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
             catch (Exception ex)
             {
-                FormStyleHelper.ShowError($"Error deleting project: {ex.Message}");
+                FormStyleHelper.ShowError($"Proje silinirken hata oluştu: {ex.Message}");
             }
         }
 

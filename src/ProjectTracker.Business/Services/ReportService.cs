@@ -168,7 +168,7 @@ namespace ProjectTracker.Business.Services
                 ws2.Cells["A2"].Value = "Total Tasks"; ws2.Cells["B2"].Value = taskStats.TotalTasks;
                 ws2.Cells["A3"].Value = "Completed Tasks"; ws2.Cells["B3"].Value = taskStats.CompletedTasks;
                 ws2.Cells["A4"].Value = "In Progress Tasks"; ws2.Cells["B4"].Value = taskStats.InProgressTasks;
-                ws2.Cells["A5"].Value = "To Do Tasks"; ws2.Cells["B5"].Value = taskStats.TodoTasks;
+                ws2.Cells["A5"].Value = "Yapılacak Görevler"; ws2.Cells["B5"].Value = taskStats.TodoTasks;
                 ws2.Cells["A6"].Value = "Overdue Tasks"; ws2.Cells["B6"].Value = taskStats.OverdueTasks;
                 ws2.Cells[ws2.Dimension.Address].AutoFitColumns();
 
