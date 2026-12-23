@@ -634,14 +634,14 @@ namespace ProjectTracker.Data.Context
                 { 
                     ProjectId = 1, 
                     TeamId = 1,
-                    ProjectName = "E-Commerce Platform", 
-                    Description = "Building a modern e-commerce platform with microservices architecture",
+                    ProjectName = "Görev Takip Masaüstü Uygulaması", 
+                    Description = "Günlük işleri, görev durumlarını ve ekip ilerlemesini takip eden masaüstü uygulaması",
                     Status = "Active",
                     Priority = Priority.High,
                     StartDate = new DateTime(2025, 10, 29),
                     EndDate = new DateTime(2026, 4, 29),
-                    Budget = 150000,
-                    CompletionPercentage = 35,
+                    Budget = 40000,
+                    CompletionPercentage = 45,
                     CreatedByUserId = 1,
                     CreatedAt = new DateTime(2025, 10, 29)
                 },
@@ -649,14 +649,14 @@ namespace ProjectTracker.Data.Context
                 { 
                     ProjectId = 2, 
                     TeamId = 1,
-                    ProjectName = "Mobile Banking App", 
-                    Description = "iOS and Android banking application with biometric authentication",
+                    ProjectName = "Kişisel Portföy Web Sitesi", 
+                    Description = "Projeleri, özgeçmişi ve iletişim bilgilerini sergileyen modern web sitesi",
                     Status = "Active",
                     Priority = Priority.Critical,
                     StartDate = new DateTime(2025, 11 , 29),
                     EndDate = new DateTime(2026, 3, 29),
-                    Budget = 200000,
-                    CompletionPercentage = 20,
+                    Budget = 15000,
+                    CompletionPercentage = 65,
                     CreatedByUserId = 1,
                     CreatedAt = new DateTime(2025, 11, 29)
                 },
@@ -664,13 +664,13 @@ namespace ProjectTracker.Data.Context
                 { 
                     ProjectId = 3, 
                     TeamId = 1,
-                    ProjectName = "Internal CRM System", 
-                    Description = "Customer relationship management system for internal use",
+                    ProjectName = "Mobil Not Uygulaması", 
+                    Description = "Kategorize edilmiş hızlı not alma ve hatırlatıcı içeren küçük mobil uygulama",
                     Status = "Planned",
                     Priority = Priority.Medium,
                     StartDate = new DateTime(2026, 1, 13),
                     EndDate = new DateTime(2026, 6, 29),
-                    Budget = 80000,
+                    Budget = 25000,
                     CompletionPercentage = 0,
                     CreatedByUserId = 1,
                     CreatedAt = new DateTime(2025, 12, 29)
@@ -679,14 +679,14 @@ namespace ProjectTracker.Data.Context
 
             // Seed Tasks
             modelBuilder.Entity<Core.Entities.Task>().HasData(
-                // E-Commerce Platform Tasks
+                // Görev Takip Masaüstü Uygulaması
                 new Core.Entities.Task 
                 { 
                     TaskId = 1, 
                     ProjectId = 1,
                     AssignedToUserId = 1, // Assigned to admin
-                    TaskName = "Design Product Catalog UI", 
-                    Description = "Create wireframes and mockups for product listing pages",
+                    TaskName = "Giriş ve Kayıt Ekranı Tasarımı", 
+                    Description = "Kullanıcı giriş ve kayıt arayüzlerinin hazırlanması",
                     Priority = Priority.High,
                     Status = Core.Enums.TaskStatus.Completed,
                     StartDate = new DateTime(2025, 10, 29),
@@ -700,8 +700,8 @@ namespace ProjectTracker.Data.Context
                     TaskId = 2, 
                     ProjectId = 1,
                     AssignedToUserId = 1, // Assigned to admin
-                    TaskName = "Implement Shopping Cart", 
-                    Description = "Build shopping cart functionality with session management",
+                    TaskName = "Görev Listesi ve Kanban Panosu", 
+                    Description = "Sürükle-bırak destekli görev panosunun geliştirilmesi",
                     Priority = Priority.Critical,
                     Status = Core.Enums.TaskStatus.InProgress,
                     StartDate = new DateTime(2025, 12, 19),
@@ -713,8 +713,8 @@ namespace ProjectTracker.Data.Context
                 { 
                     TaskId = 3, 
                     ProjectId = 1, 
-                    TaskName = "Setup Payment Gateway", 
-                    Description = "Integrate Stripe payment gateway for checkout",
+                    TaskName = "GitHub Repo Bağlantı Testi", 
+                    Description = "Canlı bir GitHub reposu bağlanarak commit senkronizasyonunun denenmesi",
                     Priority = Priority.High,
                     Status = Core.Enums.TaskStatus.Pending,
                     StartDate = new DateTime(2026, 1, 3),
@@ -726,8 +726,8 @@ namespace ProjectTracker.Data.Context
                 { 
                     TaskId = 4, 
                     ProjectId = 1, 
-                    TaskName = "Performance Testing", 
-                    Description = "Load testing for 10000 concurrent users",
+                    TaskName = "Performans ve Hata Testleri", 
+                    Description = "Ekran geçişleri ve veritabanı sorgularının kontrol edilmesi",
                     Priority = Priority.Medium,
                     Status = Core.Enums.TaskStatus.Blocked,
                     StartDate = new DateTime(2025, 12, 29),
@@ -736,13 +736,13 @@ namespace ProjectTracker.Data.Context
                     CreatedAt = new DateTime(2025, 12, 29)
                 },
                 
-                // Mobile Banking App Tasks
+                // Kişisel Portföy Web Sitesi
                 new Core.Entities.Task 
                 { 
                     TaskId = 5, 
                     ProjectId = 2, 
-                    TaskName = "Biometric Authentication", 
-                    Description = "Implement fingerprint and face recognition",
+                    TaskName = "Ana Sayfa ve Hakkımda Bölümü", 
+                    Description = "Duyarlı tasarım ile giriş ve tanıtım alanlarının kodlanması",
                     Priority = Priority.Critical,
                     Status = Core.Enums.TaskStatus.InProgress,
                     StartDate = new DateTime(2025, 12, 24),
@@ -754,8 +754,8 @@ namespace ProjectTracker.Data.Context
                 { 
                     TaskId = 6, 
                     ProjectId = 2, 
-                    TaskName = "Transaction History UI", 
-                    Description = "Design and implement transaction history screen",
+                    TaskName = "Proje Galerisi Sayfası", 
+                    Description = "Tamamlanan projelerin kart yapısında listelenmesi",
                     Priority = Priority.High,
                     Status = Core.Enums.TaskStatus.Pending,
                     StartDate = new DateTime(2026, 1, 1),
@@ -764,13 +764,13 @@ namespace ProjectTracker.Data.Context
                     CreatedAt = new DateTime(2025, 12, 29)
                 },
                 
-                // Internal CRM Tasks
+                // Mobil Not Uygulaması
                 new Core.Entities.Task 
                 { 
                     TaskId = 7, 
                     ProjectId = 3, 
-                    TaskName = "Requirements Gathering", 
-                    Description = "Meet with stakeholders to gather CRM requirements",
+                    TaskName = "Gereksinim ve Ekran Taslağı", 
+                    Description = "Temel not alma özelliklerinin ve ekran akışının belirlenmesi",
                     Priority = Priority.High,
                     Status = Core.Enums.TaskStatus.Pending,
                     StartDate = new DateTime(2026, 1, 13),
