@@ -209,7 +209,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             lblStats.Name = "lblStats";
             lblStats.Size = new Size(480, 120);
             lblStats.TabIndex = 0;
-            lblStats.Text = "📊 Team Overview:\r\n\r\n• Members: 0\r\n• Active Projects: 0\r\n• Created: N/A\r\n• Owner: N/A";
+            lblStats.Text = "Takım Özeti:\r\n\r\n• Üye Sayısı: 0\r\n• Aktif Projeler: 0\r\n• Oluşturulma: -\r\n• Takım Sahibi: -";
             // 
             // btnViewMembers
             // 

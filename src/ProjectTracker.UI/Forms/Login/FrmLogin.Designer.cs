@@ -154,7 +154,7 @@ namespace ProjectTracker.UI.Forms.Login
             lblDesigner.Name = "lblDesigner";
             lblDesigner.Size = new Size(225, 20);
             lblDesigner.TabIndex = 4;
-            lblDesigner.Text = "by Mehmet Emin Yılmaz";
+            lblDesigner.Text = "Mehmet Emin Yılmaz";
             // 
             // lblStats
             // 
@@ -173,7 +173,7 @@ namespace ProjectTracker.UI.Forms.Login
             lblStats.Name = "lblStats";
             lblStats.Size = new Size(350, 20);
             lblStats.TabIndex = 5;
-            lblStats.Text = "📊 Merkezi Proje ve Görev Takibi";
+            lblStats.Text = "Merkezi Proje ve Görev Takibi";
             // 
             // lblAcademic
             // 
@@ -192,7 +192,7 @@ namespace ProjectTracker.UI.Forms.Login
             lblAcademic.Name = "lblAcademic";
             lblAcademic.Size = new Size(350, 15);
             lblAcademic.TabIndex = 6;
-            lblAcademic.Text = "YMH 219 - Nesne Tabanlı Programlama Projesi";
+            lblAcademic.Text = "Kurumsal Proje Yönetim Sistemi";
             // 
             // lblTitle
             // 

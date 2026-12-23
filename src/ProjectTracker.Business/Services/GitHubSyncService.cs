@@ -258,15 +258,15 @@ namespace ProjectTracker.Business.Services
             }
             catch (RateLimitExceededException)
             {
-                throw new Exception("GitHub API rate limit exceeded. Please try again later.");
+                throw new Exception("GitHub API istek limiti aşıldı. Lütfen daha sonra tekrar deneyin.");
             }
             catch (NotFoundException ex)
             {
-                throw new Exception($"Repository not found: {repo.RepoOwner}/{repo.RepoName}. Please check the repository URL. Details: {ex.Message}");
+                throw new Exception($"Depo bulunamadı: {repo.RepoOwner}/{repo.RepoName}. Lütfen depo bağlantısını kontrol edin. Detay: {ex.Message}");
             }
             catch (AuthorizationException ex)
             {
-                throw new Exception($"GitHub authorization failed. Token may be invalid or expired. Details: {ex.Message}");
+                throw new Exception($"GitHub yetkilendirmesi başarısız oldu. Token geçersiz veya süresi dolmuş olabilir. Detay: {ex.Message}");
             }
 
             return (newCount, updatedCount, matchedCount);

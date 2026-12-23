@@ -128,7 +128,7 @@ namespace ProjectTracker.Business.Services
             var project = await _unitOfWork.Projects.GetByIdAsync(projectDto.ProjectId);
             if (project == null)
             {
-                throw new InvalidOperationException("Project not found");
+                throw new InvalidOperationException("Proje bulunamadı");
             }
 
             var oldStatus = project.Status;

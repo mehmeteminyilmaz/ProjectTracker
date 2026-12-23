@@ -803,7 +803,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             lblEmptyMessage.Name = "lblEmptyMessage";
             lblEmptyMessage.Size = new Size(784, 65);
             lblEmptyMessage.TabIndex = 2;
-            lblEmptyMessage.Text = "Please select a project from the dropdown above to view GitHub analytics.";
+            lblEmptyMessage.Text = "GitHub analizlerini görüntülemek için lütfen yukarıdaki listeden bir proje seçin.";
             // 
             // lblEmptyTitle
             // 

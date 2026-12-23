@@ -56,7 +56,7 @@ namespace ProjectTracker.Business.Services
                         && tm.IsActive);
 
                 if (member == null || (member.Role != TeamRole.Owner && member.Role != TeamRole.Admin))
-                    throw new UnauthorizedAccessException("You don't have permission to send invitations");
+                    throw new UnauthorizedAccessException("Davet gönderme yetkiniz bulunmuyor");
             }
 
             // Check if user already exists and is already a member
@@ -71,7 +71,7 @@ namespace ProjectTracker.Business.Services
                         && tm.IsActive);
 
                 if (existingMember != null)
-                    throw new InvalidOperationException("User is already a member of this team");
+                    throw new InvalidOperationException("Kullanıcı zaten bu takımın üyesi");
             }
 
             // Check if there's already a pending invitation
@@ -82,7 +82,7 @@ namespace ProjectTracker.Business.Services
                     && ti.ExpiresAt > DateTime.Now);
 
             if (pendingInvitation != null)
-                throw new InvalidOperationException("There is already a pending invitation for this email");
+                throw new InvalidOperationException("Bu e-posta adresi için zaten bekleyen bir davet bulunuyor");
 
             // Get team and inviter info for email
             var team = await _unitOfWork.Teams.GetByIdAsync(invitationDto.TeamId);
@@ -111,8 +111,8 @@ namespace ProjectTracker.Business.Services
                 {
                     await _emailService.SendTeamInvitationEmailAsync(
                         toEmail: invitation.Email,
-                        teamName: team?.TeamName ?? "Unknown Team",
-                        invitedByName: inviter?.FullName ?? "Team Admin",
+                        teamName: team?.TeamName ?? "Bilinmeyen Takım",
+                        invitedByName: inviter?.FullName ?? "Takım Yöneticisi",
                         role: invitation.ProposedRole.ToString(),
                         invitationToken: invitation.Token,
                         expiresAt: invitation.ExpiresAt
@@ -133,8 +133,8 @@ namespace ProjectTracker.Business.Services
                     await _remoteInvitationService.SendInvitationToRemoteAsync(
                         token: invitation.Token,
                         email: invitation.Email,
-                        teamName: team?.TeamName ?? "Unknown Team",
-                        invitedByName: inviter?.FullName ?? "Team Admin",
+                        teamName: team?.TeamName ?? "Bilinmeyen Takım",
+                        invitedByName: inviter?.FullName ?? "Takım Yöneticisi",
                         proposedRole: invitation.ProposedRole.ToString(),
                         expiresAt: invitation.ExpiresAt
                     );
@@ -221,11 +221,11 @@ namespace ProjectTracker.Business.Services
                         && tm.IsActive);
 
                 if (member == null || (member.Role != TeamRole.Owner && member.Role != TeamRole.Admin))
-                    throw new UnauthorizedAccessException("You don't have permission to resend invitations");
+                    throw new UnauthorizedAccessException("Davetleri yeniden gönderme yetkiniz bulunmuyor");
             }
 
             if (invitation.Status != InvitationStatus.Pending)
-                throw new InvalidOperationException("Can only resend pending invitations");
+                throw new InvalidOperationException("Yalnızca bekleyen davetler yeniden gönderilebilir");
 
             // Update invitation
             invitation.Token = GenerateInvitationToken();
@@ -280,11 +280,11 @@ namespace ProjectTracker.Business.Services
                         && tm.IsActive);
 
                 if (member == null || (member.Role != TeamRole.Owner && member.Role != TeamRole.Admin))
-                    throw new UnauthorizedAccessException("You don't have permission to cancel invitations");
+                    throw new UnauthorizedAccessException("Davetleri iptal etme yetkiniz bulunmuyor");
             }
 
             if (invitation.Status != InvitationStatus.Pending)
-                throw new InvalidOperationException("Can only cancel pending invitations");
+                throw new InvalidOperationException("Yalnızca bekleyen davetler iptal edilebilir");
 
             invitation.Status = InvitationStatus.Cancelled;
             invitation.RespondedAt = DateTime.Now;
@@ -304,7 +304,7 @@ namespace ProjectTracker.Business.Services
                 .FirstOrDefaultAsync(ti => ti.Token == token);
 
             if (invitation == null)
-                throw new InvalidOperationException("Invalid invitation token");
+                throw new InvalidOperationException("Geçersiz davet anahtarı");
 
             return await AcceptInvitationAsync(invitation.InvitationId);
         }
@@ -317,20 +317,20 @@ namespace ProjectTracker.Business.Services
             var invitation = await _unitOfWork.TeamInvitations.GetByIdAsync(invitationId);
 
             if (invitation == null)
-                throw new InvalidOperationException("Invitation not found");
+                throw new InvalidOperationException("Davet bulunamadı");
 
             if (invitation.Status != InvitationStatus.Pending)
-                throw new InvalidOperationException("Invitation is no longer pending");
+                throw new InvalidOperationException("Bu davet artık beklemede değil");
 
             if (invitation.ExpiresAt < DateTime.Now)
-                throw new InvalidOperationException("Invitation has expired");
+                throw new InvalidOperationException("Davetin geçerlilik süresi dolmuş");
 
             // Find user by email
             var user = await _unitOfWork.Users
                 .FirstOrDefaultAsync(u => u.Email == invitation.Email);
 
             if (user == null)
-                throw new InvalidOperationException("User not found. Please register first.");
+                throw new InvalidOperationException("Kullanıcı bulunamadı. Lütfen önce kayıt olun.");
 
             // Check if already a member
             var existingMember = await _unitOfWork.TeamMembers
@@ -339,7 +339,7 @@ namespace ProjectTracker.Business.Services
                     && tm.IsActive);
 
             if (existingMember != null)
-                throw new InvalidOperationException("You are already a member of this team");
+                throw new InvalidOperationException("Zaten bu takımın üyesisiniz");
 
             // Add user as team member
             var teamMember = new ProjectTracker.Core.Entities.TeamMember
@@ -372,7 +372,7 @@ namespace ProjectTracker.Business.Services
                 .FirstOrDefaultAsync(ti => ti.Token == token);
 
             if (invitation == null)
-                throw new InvalidOperationException("Invalid invitation token");
+                throw new InvalidOperationException("Geçersiz davet anahtarı");
 
             return await DeclineInvitationAsync(invitation.InvitationId);
         }
@@ -385,10 +385,10 @@ namespace ProjectTracker.Business.Services
             var invitation = await _unitOfWork.TeamInvitations.GetByIdAsync(invitationId);
 
             if (invitation == null)
-                throw new InvalidOperationException("Invitation not found");
+                throw new InvalidOperationException("Davet bulunamadı");
 
             if (invitation.Status != InvitationStatus.Pending)
-                throw new InvalidOperationException("Invitation is no longer pending");
+                throw new InvalidOperationException("Bu davet artık beklemede değil");
 
             // Update invitation status
             invitation.Status = InvitationStatus.Declined;

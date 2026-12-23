@@ -129,13 +129,13 @@ namespace ProjectTracker.Business.Services
             // Check if username exists
             if (await UsernameExistsAsync(userDto.Username))
             {
-                throw new InvalidOperationException("Username already exists");
+                throw new InvalidOperationException("Bu kullanıcı adı zaten kullanılıyor");
             }
 
             // Check if email exists
             if (await EmailExistsAsync(userDto.Email))
             {
-                throw new InvalidOperationException("Email already exists");
+                throw new InvalidOperationException("Bu e-posta adresi zaten kullanılıyor");
             }
 
             // Map DTO to Entity
@@ -163,7 +163,7 @@ namespace ProjectTracker.Business.Services
             var user = await _unitOfWork.Users.GetByIdAsync(userDto.UserId);
             if (user == null)
             {
-                throw new InvalidOperationException("User not found");
+                throw new InvalidOperationException("Kullanıcı bulunamadı");
             }
 
             // Update properties
@@ -228,7 +228,7 @@ namespace ProjectTracker.Business.Services
                 .FirstOrDefaultAsync(u => u.Username == registerDto.Username);
             if (existingUser != null)
             {
-                throw new Exception("Username already exists");
+                throw new Exception("Bu kullanıcı adı zaten kullanılıyor");
             }
 
             // 3. Check email uniqueness
@@ -236,7 +236,7 @@ namespace ProjectTracker.Business.Services
                 .FirstOrDefaultAsync(u => u.Email == registerDto.Email);
             if (existingUser != null)
             {
-                throw new Exception("Email already exists");
+                throw new Exception("Bu e-posta adresi zaten kullanılıyor");
             }
 
             // 4. Determine role based on invitation token OR pending invitation for this email
@@ -358,7 +358,7 @@ namespace ProjectTracker.Business.Services
             var user = await _unitOfWork.Users.GetByIdAsync(userId);
             if (user == null)
             {
-                throw new InvalidOperationException("User not found");
+                throw new InvalidOperationException("Kullanıcı bulunamadı");
             }
 
             // Update profile fields

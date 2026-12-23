@@ -213,7 +213,7 @@ namespace ProjectTracker.Business.Services
         {
             var team = await _unitOfWork.Teams.GetByIdAsync(updateDto.TeamId);
             if (team == null)
-                throw new InvalidOperationException("Team not found");
+                throw new InvalidOperationException("Takım bulunamadı");
 
             // Check if user has permission (owner or admin)
             var member = await _unitOfWork.TeamMembers
@@ -222,7 +222,7 @@ namespace ProjectTracker.Business.Services
                     && tm.IsActive);
 
             if (member == null || (member.Role != TeamRole.Owner && member.Role != TeamRole.Admin))
-                throw new UnauthorizedAccessException("You don't have permission to update this team");
+                throw new UnauthorizedAccessException("Bu takımı güncelleme yetkiniz bulunmuyor");
 
             team.TeamName = updateDto.TeamName;
             team.Description = updateDto.Description;
@@ -261,7 +261,7 @@ namespace ProjectTracker.Business.Services
 
             // Only owner can delete team
             if (team.OwnerId != CurrentUserId)
-                throw new UnauthorizedAccessException("Only team owner can delete the team");
+                throw new UnauthorizedAccessException("Takımı yalnızca takım sahibi silebilir");
 
             team.IsActive = false;
             team.UpdatedAt = DateTime.Now;
@@ -299,7 +299,7 @@ namespace ProjectTracker.Business.Services
                     && tm.IsActive);
 
             if (member == null)
-                throw new InvalidOperationException("You are not a member of this team");
+                throw new InvalidOperationException("Bu takımın üyesi değilsiniz");
 
             _activeTeamByUser[CurrentUserId] = teamId;
         }
@@ -352,11 +352,11 @@ namespace ProjectTracker.Business.Services
                     && tm.IsActive);
 
             if (currentUserMember == null || (currentUserMember.Role != TeamRole.Owner && currentUserMember.Role != TeamRole.Admin))
-                throw new UnauthorizedAccessException("You don't have permission to update member roles");
+                throw new UnauthorizedAccessException("Üye rollerini güncelleme yetkiniz bulunmuyor");
 
             // Owner cannot be changed
             if (member.Role == TeamRole.Owner)
-                throw new InvalidOperationException("Cannot change owner role");
+                throw new InvalidOperationException("Takım sahibinin rolü değiştirilemez");
 
             var oldRole = member.Role;
             var teamId = member.TeamId;
@@ -400,11 +400,11 @@ namespace ProjectTracker.Business.Services
                     && tm.IsActive);
 
             if (currentUserMember == null || (currentUserMember.Role != TeamRole.Owner && currentUserMember.Role != TeamRole.Admin))
-                throw new UnauthorizedAccessException("You don't have permission to remove members");
+                throw new UnauthorizedAccessException("Takımdan üye çıkarma yetkiniz bulunmuyor");
 
             // Owner cannot be removed
             if (member.Role == TeamRole.Owner)
-                throw new InvalidOperationException("Cannot remove team owner");
+                throw new InvalidOperationException("Takım sahibi takımdan çıkarılamaz");
 
             var teamId = member.TeamId;
             member.IsActive = false;

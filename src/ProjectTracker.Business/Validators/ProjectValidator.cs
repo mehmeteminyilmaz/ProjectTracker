@@ -11,32 +11,32 @@ namespace ProjectTracker.Business.Validators
         public ProjectValidator()
         {
             RuleFor(x => x.ProjectName)
-                .NotEmpty().WithMessage("Project name is required")
-                .MaximumLength(200).WithMessage("Project name cannot exceed 200 characters");
+                .NotEmpty().WithMessage("Proje adı zorunludur")
+                .MaximumLength(200).WithMessage("Proje adı en fazla 200 karakter olabilir");
 
             RuleFor(x => x.Description)
-                .MaximumLength(1000).WithMessage("Description cannot exceed 1000 characters");
+                .MaximumLength(1000).WithMessage("Açıklama en fazla 1000 karakter olabilir");
 
             RuleFor(x => x.StartDate)
-                .NotEmpty().WithMessage("Start date is required");
+                .NotEmpty().WithMessage("Başlangıç tarihi zorunludur");
 
             RuleFor(x => x.EndDate)
                 .GreaterThan(x => x.StartDate)
                 .When(x => x.EndDate.HasValue)
-                .WithMessage("End date must be after start date");
+                .WithMessage("Bitiş tarihi başlangıç tarihinden sonra olmalıdır");
 
             RuleFor(x => x.Budget)
                 .GreaterThanOrEqualTo(0)
                 .When(x => x.Budget.HasValue)
-                .WithMessage("Budget cannot be negative");
+                .WithMessage("Bütçe negatif olamaz");
 
             RuleFor(x => x.Status)
-                .NotEmpty().WithMessage("Status is required")
-                .IsInEnum().WithMessage("Invalid project status");
+                .NotEmpty().WithMessage("Proje durumu zorunludur")
+                .IsInEnum().WithMessage("Geçersiz proje durumu");
 
             RuleFor(x => x.CompletionPercentage)
                 .InclusiveBetween(0, 100)
-                .WithMessage("Completion percentage must be between 0 and 100");
+                .WithMessage("Tamamlanma yüzdesi 0 ile 100 arasında olmalıdır");
         }
     }
 }
