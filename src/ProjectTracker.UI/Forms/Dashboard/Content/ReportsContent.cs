@@ -27,10 +27,12 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         private readonly IReportService _reportService;
         private readonly IProjectService _projectService;
         private readonly IAdvancedReportService _advancedReportService;
+        private readonly ITeamService? _teamService;
+        private readonly ITaskService? _taskService;
         
-        private ProjectStatisticsDto _projectStats;
-        private TaskStatisticsDto _taskStats;
-        private IEnumerable<TrendDataDto> _trendData;
+        private ProjectStatisticsDto? _projectStats;
+        private TaskStatisticsDto? _taskStats;
+        private IEnumerable<TrendDataDto>? _trendData;
         
         // Advanced analytics data
         private List<Business.DTOs.ProjectDto>? _allProjects;
@@ -43,15 +45,19 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// Initializes a new instance of ReportsContent
         /// </summary>
-        /// <param name="reportService">Report service instance</param>
-        /// <param name="projectService">Project service instance</param>
-        /// <param name="advancedReportService">Advanced report service instance</param>
-        public ReportsContent(IReportService reportService, IProjectService projectService, IAdvancedReportService advancedReportService)
+        public ReportsContent(
+            IReportService reportService,
+            IProjectService projectService,
+            IAdvancedReportService advancedReportService,
+            ITeamService? teamService = null,
+            ITaskService? taskService = null)
         {
             InitializeComponent();
             _reportService = reportService;
             _projectService = projectService;
             _advancedReportService = advancedReportService;
+            _teamService = teamService;
+            _taskService = taskService;
             
             ApplyColorPalette();
             SetupEventHandlers();
@@ -478,6 +484,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
                 }
                 
                 await CreateVelocityTrendChartAsync();
+                await CreateTeamProductivityChartAsync();
                 CreateCompletionTrendChart();
                 
                 // Update container size for scrolling
@@ -668,51 +675,72 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         }
         
         /// <summary>
-        /// Create team productivity bar chart
+        /// Create team productivity bar chart from live database records
         /// </summary>
-        private void CreateTeamProductivityChart()
+        private async System.Threading.Tasks.Task CreateTeamProductivityChartAsync()
         {
-            var chartControl = new ChartControl
+            if (_teamService == null || _taskService == null) return;
+
+            try
             {
-                Location = GetNextChartPosition(),
-                Size = new Size(ChartWidth, ChartHeight),
-                BackColor = ColorPalette.BackgroundSlateDark
-            };
-            
-            var series = new Series("Tamamlanan Görevler", ViewType.Bar);
-            
-            series.Points.Add(new SeriesPoint("Ürün Ekibi", 45));
-            series.Points.Add(new SeriesPoint("Pazarlama Ekibi", 28));
-            series.Points.Add(new SeriesPoint("Yazılım Ekibi", 62));
-            
-            series.Points[0].Color = ColorPalette.CategoryPurple;
-            series.Points[1].Color = ColorPalette.CategoryTeal;
-            series.Points[2].Color = ColorPalette.AccentRoyalBlue;
-            
-            chartControl.Series.Add(series);
-            
-            var diagram = (XYDiagram)chartControl.Diagram;
-            diagram.AxisX.Label.TextColor = ColorPalette.TextSecondary;
-            diagram.AxisY.Label.TextColor = ColorPalette.TextSecondary;
-            diagram.AxisX.Color = ColorPalette.BorderSlate;
-            diagram.AxisY.Color = ColorPalette.BorderSlate;
-            diagram.AxisX.GridLines.Visible = false;
-            diagram.AxisY.GridLines.Color = ColorPalette.BorderSlate;
-            diagram.DefaultPane.BackColor = Color.Transparent;
-            
-            var title = new ChartTitle
-            {
-                Text = "Takım Verimliliği (Tamamlanan Görevler)",
-                Font = new Font("Segoe UI", 12, FontStyle.Bold),
-                TextColor = ColorPalette.TextPrimary,
-                Dock = ChartTitleDockStyle.Top,
-                Alignment = StringAlignment.Near
-            };
-            chartControl.Titles.Add(title);
-            chartControl.BorderOptions.Visibility = DevExpress.Utils.DefaultBoolean.False;
-            chartControl.Legend.Visibility = DevExpress.Utils.DefaultBoolean.False;
-            
-            pnlChartsContainer.Controls.Add(chartControl);
+                var teams = (await _teamService.GetUserTeamsAsync()).ToList();
+                var allTasks = (await _taskService.GetAllTasksAsync()).ToList();
+                if (!teams.Any()) return;
+
+                var chartControl = new ChartControl
+                {
+                    Location = GetNextChartPosition(),
+                    Size = new Size(ChartWidth, ChartHeight),
+                    BackColor = ColorPalette.BackgroundSlateDark
+                };
+
+                var series = new Series("Tamamlanan Görevler", ViewType.Bar);
+                var palette = new[] { ColorPalette.AccentRoyalBlue, ColorPalette.CategoryPurple, ColorPalette.CategoryTeal, ColorPalette.SuccessGreen };
+                int colorIdx = 0;
+
+                foreach (var team in teams.Take(6))
+                {
+                    var teamProjects = (_allProjects ?? new List<Business.DTOs.ProjectDto>())
+                        .Where(p => p.TeamId == team.TeamId || string.Equals(p.TeamName, team.TeamName, StringComparison.OrdinalIgnoreCase))
+                        .Select(p => p.ProjectId)
+                        .ToHashSet();
+                    int completedCount = allTasks.Count(t => teamProjects.Contains(t.ProjectId) && string.Equals(t.Status, "Completed", StringComparison.OrdinalIgnoreCase));
+                    var pt = new SeriesPoint(team.TeamName, completedCount)
+                    {
+                        Color = palette[colorIdx % palette.Length]
+                    };
+                    series.Points.Add(pt);
+                    colorIdx++;
+                }
+
+                if (series.Points.Count == 0) return;
+
+                chartControl.Series.Add(series);
+
+                var diagram = (XYDiagram)chartControl.Diagram;
+                diagram.AxisX.Label.TextColor = ColorPalette.TextSecondary;
+                diagram.AxisY.Label.TextColor = ColorPalette.TextSecondary;
+                diagram.AxisX.Color = ColorPalette.BorderSlate;
+                diagram.AxisY.Color = ColorPalette.BorderSlate;
+                diagram.AxisX.GridLines.Visible = false;
+                diagram.AxisY.GridLines.Color = ColorPalette.BorderSlate;
+                diagram.DefaultPane.BackColor = Color.Transparent;
+
+                var title = new ChartTitle
+                {
+                    Text = "Takım Verimliliği (Tamamlanan Görevler)",
+                    Font = new Font("Segoe UI", 12, FontStyle.Bold),
+                    TextColor = ColorPalette.TextPrimary,
+                    Dock = ChartTitleDockStyle.Top,
+                    Alignment = StringAlignment.Near
+                };
+                chartControl.Titles.Add(title);
+                chartControl.BorderOptions.Visibility = DevExpress.Utils.DefaultBoolean.False;
+                chartControl.Legend.Visibility = DevExpress.Utils.DefaultBoolean.False;
+
+                pnlChartsContainer.Controls.Add(chartControl);
+            }
+            catch { /* Takım verimlilik verisi yoksa grafiği atla */ }
         }
         
         #region Advanced Analytics Charts
@@ -955,9 +983,21 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         {
             try
             {
-                // Note: ProjectDto doesn't have TeamId, using first team from database (TeamId=1) as fallback
-                // In production, you should query actual team IDs from the team service
-                int teamId = 1; // Fallback to first team
+                int teamId = 1;
+                if (_teamService != null)
+                {
+                    var activeTeam = await _teamService.GetActiveTeamAsync();
+                    if (activeTeam != null)
+                    {
+                        teamId = activeTeam.TeamId;
+                    }
+                    else
+                    {
+                        var firstTeam = (await _teamService.GetUserTeamsAsync()).FirstOrDefault();
+                        if (firstTeam != null)
+                            teamId = firstTeam.TeamId;
+                    }
+                }
                 
                 var velocityData = await _advancedReportService.GetTeamVelocityAsync(teamId, 8);
                 if (!velocityData.WeeklyVelocity.Any()) return;
@@ -1035,7 +1075,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// Export PDF button clicked
         /// </summary>
-        private async void BtnExportPdf_Click(object sender, EventArgs e)
+        private async void BtnExportPdf_Click(object? sender, EventArgs e)
         {
             try
             {
@@ -1080,7 +1120,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// Export Excel button clicked
         /// </summary>
-        private async void BtnExportExcel_Click(object sender, EventArgs e)
+        private async void BtnExportExcel_Click(object? sender, EventArgs e)
         {
             try
             {
