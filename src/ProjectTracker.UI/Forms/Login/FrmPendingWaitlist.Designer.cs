@@ -114,7 +114,7 @@ namespace ProjectTracker.UI.Forms.Login
             lblIcon.Name = "lblIcon";
             lblIcon.Size = new Size(100, 80);
             lblIcon.TabIndex = 0;
-            lblIcon.Text = "⏳";
+            lblIcon.Text = "!";
             // 
             // lblWelcome
             // 
@@ -173,7 +173,7 @@ namespace ProjectTracker.UI.Forms.Login
             btnRefresh.Name = "btnRefresh";
             btnRefresh.Size = new Size(200, 40);
             btnRefresh.TabIndex = 4;
-            btnRefresh.Text = "🔄 Durumu Kontrol Et";
+            btnRefresh.Text = "Durumu Kontrol Et";
             // 
             // btnLogout
             // 

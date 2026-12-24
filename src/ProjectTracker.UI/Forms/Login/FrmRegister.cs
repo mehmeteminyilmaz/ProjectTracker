@@ -34,6 +34,7 @@ namespace ProjectTracker.UI.Forms.Login
         {
             InitializeComponent();
             _userService = userService;
+            pictureEdit1.Image = FormStyleHelper.CreateNavyGradientBitmap(pictureEdit1.Width, pictureEdit1.Height);
         }
         
         /// <summary>

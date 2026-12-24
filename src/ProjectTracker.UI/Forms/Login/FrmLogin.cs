@@ -41,6 +41,9 @@ namespace ProjectTracker.UI.Forms.Login
         /// </summary>
         private void FrmLogin_Load(object? sender, EventArgs e)
         {
+            // Koyu lacivert-mavi kurumsal sol kapak görseli
+            pictureEdit1.Image = FormStyleHelper.CreateNavyGradientBitmap(pictureEdit1.Width, pictureEdit1.Height);
+
             txtUsername.Focus();
             
             // Enter key support for login

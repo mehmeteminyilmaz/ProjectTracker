@@ -118,7 +118,7 @@ namespace ProjectTracker.UI.Forms.Login
             finally
             {
                 btnRefresh.Enabled = true;
-                btnRefresh.Text = "🔄 Durumu Kontrol Et";
+                btnRefresh.Text = "Durumu Kontrol Et";
             }
         }
         
