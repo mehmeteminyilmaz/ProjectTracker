@@ -531,6 +531,76 @@ namespace ProjectTracker.UI.Helpers
             }
         }
 
+        /// <summary>
+        /// Bir kart paneline yuvarlatılmış köşe ve ince 1px Slate kenarlık uygular.
+        /// </summary>
+        public static void ApplyModernCardStyle(Control card, int cornerRadius = 8)
+        {
+            if (card is PanelControl pc)
+            {
+                pc.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+                pc.Appearance.BackColor = ColorPalette.BackgroundSlateDark;
+                pc.Appearance.Options.UseBackColor = true;
+            }
+
+            card.Paint += (s, e) =>
+            {
+                if (card.Width <= 2 || card.Height <= 2) return;
+                e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                var rect = new Rectangle(0, 0, card.Width - 1, card.Height - 1);
+                using var path = CreateRoundedPath(rect, cornerRadius);
+                using var pen = new Pen(ColorPalette.BorderSlate, 1f);
+                e.Graphics.DrawPath(pen, path);
+            };
+        }
+
+        /// <summary>
+        /// Giriş ve Kayıt formları için koyu lacivert-mavi kurumsal degrade kapak görseli üretir.
+        /// </summary>
+        public static Bitmap CreateNavyGradientBitmap(int width, int height)
+        {
+            int w = Math.Max(width, 400);
+            int h = Math.Max(height, 500);
+            var bmp = new Bitmap(w, h);
+            using (var g = Graphics.FromImage(bmp))
+            {
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                var rect = new Rectangle(0, 0, w, h);
+                using (var brush = new System.Drawing.Drawing2D.LinearGradientBrush(
+                    rect,
+                    Color.FromArgb(18, 24, 38),
+                    Color.FromArgb(37, 63, 117),
+                    135f))
+                {
+                    g.FillRectangle(brush, rect);
+                }
+
+                // Dekoratif hafif geometrik halkalar
+                using (var pen1 = new Pen(Color.FromArgb(32, 123, 168, 247), 1.5f))
+                using (var pen2 = new Pen(Color.FromArgb(20, 91, 141, 239), 1.5f))
+                using (var glow = new SolidBrush(Color.FromArgb(22, 91, 141, 239)))
+                {
+                    g.FillEllipse(glow, -80, -80, 320, 320);
+                    g.DrawEllipse(pen1, -40, -40, 260, 260);
+                    g.FillEllipse(glow, w - 180, h - 200, 300, 300);
+                    g.DrawEllipse(pen2, w - 220, h - 240, 360, 360);
+                }
+            }
+            return bmp;
+        }
+
+        private static System.Drawing.Drawing2D.GraphicsPath CreateRoundedPath(Rectangle rect, int radius)
+        {
+            var path = new System.Drawing.Drawing2D.GraphicsPath();
+            int d = radius * 2;
+            path.AddArc(rect.X, rect.Y, d, d, 180, 90);
+            path.AddArc(rect.Right - d, rect.Y, d, d, 270, 90);
+            path.AddArc(rect.Right - d, rect.Bottom - d, d, d, 0, 90);
+            path.AddArc(rect.X, rect.Bottom - d, d, d, 90, 90);
+            path.CloseFigure();
+            return path;
+        }
+
         #endregion
     }
 }

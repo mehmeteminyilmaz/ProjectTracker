@@ -201,7 +201,7 @@ namespace ProjectTracker.UI.Forms.Dashboard
             menu.Font = new Font("Segoe UI", 9F);
             menu.ShowImageMargin = false;
             
-            var logoutItem = new ToolStripMenuItem("🚪 Çıkış Yap");
+            var logoutItem = new ToolStripMenuItem("Çıkış Yap");
             logoutItem.BackColor = ColorPalette.BackgroundSlateDark;
             logoutItem.ForeColor = ColorPalette.TextPrimary;
             logoutItem.Click += (s, args) =>
@@ -443,15 +443,23 @@ namespace ProjectTracker.UI.Forms.Dashboard
             // Reset all buttons
             foreach (var btn in pnlSidebar.Controls.OfType<SimpleButton>())
             {
-                btn.Appearance.ForeColor = ColorPalette.TextSecondary; // Gray
+                btn.Appearance.ForeColor = ColorPalette.TextSecondary;
+                btn.Appearance.BackColor = Color.Transparent;
+                btn.Appearance.Options.UseBackColor = true;
             }
 
             // Highlight active button
-            activeButton.Appearance.ForeColor = ColorPalette.AccentRoyalBlue; // Blue
+            activeButton.Appearance.ForeColor = ColorPalette.TextPrimary;
+            activeButton.Appearance.BackColor = ColorPalette.BackgroundSlateMedium;
+            activeButton.Appearance.Options.UseBackColor = true;
             _activeButton = activeButton;
 
             // Animate indicator to active button position
-            AnimateIndicator(activeButton.Top);
+            pnlActiveIndicator.Height = activeButton.Height - 8;
+            pnlActiveIndicator.Width = 4;
+            pnlActiveIndicator.Left = 0;
+            pnlActiveIndicator.BringToFront();
+            AnimateIndicator(activeButton.Top + 4);
         }
 
         /// <summary>
@@ -542,6 +550,7 @@ namespace ProjectTracker.UI.Forms.Dashboard
         }
 
         private SimpleButton? _btnAI;
+        private SimpleButton? _btnMaximize;
 
         /// <summary>
         /// Üst bar ve sol menü butonlarına koyu tema düz (flat) görünüm uygular (FIX-1)
@@ -569,15 +578,104 @@ namespace ProjectTracker.UI.Forms.Dashboard
                 btn.Cursor = Cursors.Hand;
             }
 
+            // Modern Windows 11 vektör pencere/ikon simgeleri (Segoe MDL2 Assets)
+            lblLogo.Text = "PT";
+            lblLogo.Appearance.ForeColor = ColorPalette.AccentRoyalBlue;
+            lblLogo.Appearance.Options.UseForeColor = true;
+            lblLogoTitle.Appearance.ForeColor = ColorPalette.TextPrimary;
+            lblLogoTitle.Appearance.Options.UseForeColor = true;
+
+            lblSearchIcon.Text = "\uE721";
+            lblSearchIcon.Appearance.Font = new Font("Segoe MDL2 Assets", 10F);
+            lblSearchIcon.Appearance.Options.UseFont = true;
+
+            btnNotification.Text = "\uEA8F";
+            btnNotification.Appearance.Font = new Font("Segoe MDL2 Assets", 12.5F);
+            btnNotification.Appearance.Options.UseFont = true;
+            btnNotification.ToolTip = "Bildirimler ve Davetler";
+
             btnUser.Appearance.ForeColor = ColorPalette.TextPrimary;
             btnUser.Appearance.Options.UseForeColor = true;
             lblNotificationBadge.ForeColor = Color.White;
             lblNotificationBadge.Appearance.ForeColor = Color.White;
             lblNotificationBadge.Appearance.Options.UseForeColor = true;
-            lblLogoTitle.Appearance.ForeColor = ColorPalette.TextPrimary;
-            lblLogoTitle.Appearance.Options.UseForeColor = true;
-            lblLogo.Appearance.ForeColor = ColorPalette.AccentRoyalBlue;
-            lblLogo.Appearance.Options.UseForeColor = true;
+
+            // Tam Ekran (Maximize / Restore) butonu ekle
+            btnMinimize.Text = "\uE921";
+            btnMinimize.Appearance.Font = new Font("Segoe MDL2 Assets", 9.5F);
+            btnMinimize.Appearance.Options.UseFont = true;
+            btnClose.Text = "\uE8BB";
+            btnClose.Appearance.Font = new Font("Segoe MDL2 Assets", 9.5F);
+            btnClose.Appearance.Options.UseFont = true;
+
+            btnMinimize.Location = new Point(btnClose.Left - 80, btnMinimize.Top);
+            _btnMaximize = new SimpleButton
+            {
+                Name = "btnMaximize",
+                Text = "\uE922",
+                ToolTip = "Ekranı Kapla / Geri Yükle",
+                Location = new Point(btnClose.Left - 40, btnMinimize.Top),
+                Size = btnMinimize.Size,
+                Anchor = AnchorStyles.Top | AnchorStyles.Right,
+                ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder,
+                Cursor = Cursors.Hand
+            };
+            _btnMaximize.Appearance.BackColor = Color.Transparent;
+            _btnMaximize.Appearance.BorderColor = Color.Transparent;
+            _btnMaximize.Appearance.ForeColor = ColorPalette.TextSecondary;
+            _btnMaximize.Appearance.Font = new Font("Segoe MDL2 Assets", 9.5F);
+            _btnMaximize.Appearance.Options.UseBackColor = true;
+            _btnMaximize.Appearance.Options.UseBorderColor = true;
+            _btnMaximize.Appearance.Options.UseForeColor = true;
+            _btnMaximize.Appearance.Options.UseFont = true;
+            _btnMaximize.AppearanceHovered.BackColor = ColorPalette.BackgroundSlateMedium;
+            _btnMaximize.AppearanceHovered.Options.UseBackColor = true;
+            _btnMaximize.Click += (s, e) => ToggleMaximize();
+            pnlTopBar.Controls.Add(_btnMaximize);
+            pnlTopBar.DoubleClick += (s, e) => ToggleMaximize();
+
+            // Geniş ve okunabilir etiketli modern sol menü
+            pnlSidebar.Width = 200;
+            StyleSidebarNavButton(btnDashboard, "   Ana Sayfa", 16);
+            StyleSidebarNavButton(btnProjects, "   Projeler", 64);
+            StyleSidebarNavButton(btnTasks, "   Görevler", 112);
+            StyleSidebarNavButton(btnTeam, "   Takımlar", 160);
+            StyleSidebarNavButton(btnReports, "   Raporlar", 208);
+            StyleSidebarNavButton(btnAnalytics, "   GitHub", 256);
+
+            btnSettings.Text = "   Ayarlar";
+            btnSettings.Size = new Size(184, 42);
+            btnSettings.Left = 8;
+            btnSettings.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            btnSettings.Appearance.Options.UseFont = true;
+            btnSettings.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Near;
+            btnSettings.Appearance.Options.UseTextOptions = true;
+        }
+
+        private void StyleSidebarNavButton(SimpleButton btn, string label, int top)
+        {
+            btn.Text = label;
+            btn.Location = new Point(8, top);
+            btn.Size = new Size(184, 42);
+            btn.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            btn.Appearance.Options.UseFont = true;
+            btn.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Near;
+            btn.Appearance.Options.UseTextOptions = true;
+        }
+
+        private void ToggleMaximize()
+        {
+            this.MaximizedBounds = Screen.FromHandle(this.Handle).WorkingArea;
+            if (this.WindowState == FormWindowState.Maximized)
+            {
+                this.WindowState = FormWindowState.Normal;
+                if (_btnMaximize != null) _btnMaximize.Text = "\uE922";
+            }
+            else
+            {
+                this.WindowState = FormWindowState.Maximized;
+                if (_btnMaximize != null) _btnMaximize.Text = "\uE923";
+            }
         }
 
         /// <summary>
@@ -588,21 +686,23 @@ namespace ProjectTracker.UI.Forms.Dashboard
             _btnAI = new SimpleButton
             {
                 Name = "btnAI",
-                Text = "✨",
+                Text = "   Yapay Zeka",
                 ToolTip = "Yapay Zeka Asistanı (Gemini)",
-                Location = new Point(8, 380),
-                Size = new Size(40, 40),
+                Location = new Point(8, 304),
+                Size = new Size(184, 42),
                 ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder,
                 Cursor = Cursors.Hand
             };
             _btnAI.Appearance.BackColor = Color.Transparent;
             _btnAI.Appearance.BorderColor = Color.Transparent;
-            _btnAI.Appearance.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular);
+            _btnAI.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             _btnAI.Appearance.ForeColor = ColorPalette.AccentSkyBlue;
+            _btnAI.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Near;
             _btnAI.Appearance.Options.UseBackColor = true;
             _btnAI.Appearance.Options.UseBorderColor = true;
             _btnAI.Appearance.Options.UseFont = true;
             _btnAI.Appearance.Options.UseForeColor = true;
+            _btnAI.Appearance.Options.UseTextOptions = true;
             _btnAI.AppearanceHovered.BackColor = ColorPalette.BackgroundSlateMedium;
             _btnAI.AppearanceHovered.Options.UseBackColor = true;
             _btnAI.Click += (s, e) =>
