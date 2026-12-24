@@ -81,8 +81,8 @@ C# Windows Forms · DevExpress · Entity Framework Core 8.0 · Google Gemini AI 
 | Kanban Board | Sürükle-bırak ile durum değiştirme | Aktif |
 | Grid View | Filtrelenebilir ve sıralanabilir liste | Aktif |
 | Zaman Takibi | Tahmini ve gerçek süre karşılaştırması | Aktif |
-| Görev Yorumları | Görevlere yorum ekleme | Aktif |
-| Kritik Yol | CPM algoritması ile kritik görev belirleme | Planlandı |
+| Görev Yorumları | Görev detay ekranından yorum ekleme ve listeleme | Aktif |
+| Kritik Yol | CPM algoritması ile kritik görev ve bolluk (slack) hesaplama | Aktif |
 
 ### Takım Yönetimi
 
@@ -132,7 +132,8 @@ C# Windows Forms · DevExpress · Entity Framework Core 8.0 · Google Gemini AI 
 | Özellik | Açıklama | Durum |
 |---------|----------|-------|
 | Rol Tabanlı Erişim | Admin, ProjectManager, Developer, Pending | Aktif |
-| Şifre Hashleme | BCrypt algoritması | Aktif |
+| Şifre Hashleme & Değiştirme | BCrypt algoritması ve kullanıcı ayarlarından şifre güncelleme | Aktif |
+| API Güvenliği | X-Api-Key başlık doğrulaması ve yapılandırılabilir CORS | Aktif |
 | Session Yönetimi | Güvenli oturum kontrolü | Aktif |
 | Takım Bazlı İzinler | Takım üyeliğine göre veri erişimi | Aktif |
 

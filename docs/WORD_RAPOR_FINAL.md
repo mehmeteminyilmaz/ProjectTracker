@@ -1,4 +1,6 @@
 # FIRAT ÜNİVERSİTESİ
+
+**Tarih:** 24 Aralık 2026
 # TEKNOLOJİ FAKÜLTESİ
 ## Yazılım Mühendisliği Bölümü
 
