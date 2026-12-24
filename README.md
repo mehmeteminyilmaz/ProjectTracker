@@ -15,6 +15,7 @@ C# Windows Forms · DevExpress · Entity Framework Core 8.0 · Google Gemini AI 
 
 - [Proje Özeti](#proje-özeti)
 - [Özellikler](#özellikler)
+- [Ekran Görüntüleri](#ekran-görüntüleri)
 - [Sistem Mimarisi](#sistem-mimarisi)
 - [Teknoloji Stack](#teknoloji-stack)
 - [Veritabanı Tasarımı](#veritabanı-tasarımı)
@@ -148,6 +149,40 @@ C# Windows Forms · DevExpress · Entity Framework Core 8.0 · Google Gemini AI 
 | DevExpress Kontrolleri | Profesyonel masaüstü Grid, Kanban ve Chart bileşenleri | Aktif |
 | Özel Mesaj Kutusu | Koyu temalı, hata kodlu mesaj pencereleri | Aktif |
 | WCAG 2.1 Uyumlu | Erişilebilirlik ve kontrast standartları | Aktif |
+
+---
+
+## Ekran Görüntüleri
+
+### Giriş ve Kayıt Modülü
+
+| Giriş Ekranı | Kayıt Ekranı | Onay Bekleme |
+|:---:|:---:|:---:|
+| ![Giriş Ekranı](docs/Screenshots/ProjectTracker.UI_Login.png) | ![Kayıt Ekranı](docs/Screenshots/ProjectTracker.UI_Register.png) | ![Onay Bekleme](docs/Screenshots/ProjectTracker.UI_UserPending.png) |
+
+### Ana Panel (Dashboard)
+
+| Ana Panel |
+|:---:|
+| ![Dashboard](docs/Screenshots/ProjectTracker.UI_Dashboard.png) |
+
+### Proje, Görev ve Takım Yönetimi
+
+| Projeler | Görevler | Takımlar |
+|:---:|:---:|:---:|
+| ![Projeler](docs/Screenshots/ProjectTracker.UI_ProjectsList.png) | ![Görevler](docs/Screenshots/ProjectTracker.UI_TasksList.png) | ![Takımlar](docs/Screenshots/ProjectTracker.UI_Team.png) |
+
+### Yapay Zeka Asistanı (Google Gemini)
+
+| Yapay Zeka Asistanı |
+|:---:|
+| ![Yapay Zeka Asistanı](docs/Screenshots/ProjectTracker.UI_AIAssistant.png) |
+
+### Raporlama, GitHub Analitiği ve Kullanıcı Ayarları
+
+| Raporlar ve Analiz | GitHub Analitiği | Kullanıcı Ayarları & Güvenlik |
+|:---:|:---:|:---:|
+| ![Raporlar](docs/Screenshots/ProjectTracker.UI_Reports1.png) | ![GitHub Analitiği](docs/Screenshots/ProjectTracker.UI_GithubAnalytics1.png) | ![Kullanıcı Ayarları](docs/Screenshots/ProjectTracker.UI_Settings.png) |
 
 ---
 
