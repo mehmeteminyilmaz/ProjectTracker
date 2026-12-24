@@ -15,7 +15,6 @@ C# Windows Forms · DevExpress · Entity Framework Core 8.0 · Google Gemini AI 
 
 - [Proje Özeti](#proje-özeti)
 - [Özellikler](#özellikler)
-- [Ekran Görüntüleri](#ekran-görüntüleri)
 - [Sistem Mimarisi](#sistem-mimarisi)
 - [Teknoloji Stack](#teknoloji-stack)
 - [Veritabanı Tasarımı](#veritabanı-tasarımı)
@@ -51,8 +50,8 @@ C# Windows Forms · DevExpress · Entity Framework Core 8.0 · Google Gemini AI 
 - SOLID Prensipleri
 - Repository & Unit of Work Pattern
 - Dependency Injection
-- Akıllı Algoritmalar (Risk Skoru, Task-Commit Eşleştirme, Kota Korumalı AI Önbellekleme)
-- 183 Birim Testi (15 servis kapsamı)
+- Akıllı Algoritmalar (Risk Skoru, Kritik Yol / CPM, Task-Commit Eşleştirme, Kota Korumalı AI Önbellekleme)
+- 189 Birim Testi (16 servis kapsamı)
 - UML Diyagramları (UseCase, Class, Sequence, Activity, ER)
 - Kapsamlı Teknik Dokümantasyon
 
@@ -141,67 +140,14 @@ C# Windows Forms · DevExpress · Entity Framework Core 8.0 · Google Gemini AI 
 
 | Özellik | Açıklama | Durum |
 |---------|----------|-------|
-| Modern Dark Theme | Slate Blue renk paleti | Aktif |
-| DevExpress Kontrolleri | Profesyonel masaüstü UI bileşenleri | Aktif |
-| Responsive Tasarım | Farklı ekran boyutlarına uyum | Aktif |
+| Modern Dark Theme | Slate Blue renk paleti ve koyu lacivert-mavi kurumsal giriş ekranı | Aktif |
+| Etiketli Sol Menü | 200 px genişliğinde Türkçe etiketli yan menü ve aktif sekme vurgu çubuğu | Aktif |
+| Vektör Pencere Kontrolleri | Windows 11 Segoe MDL2 simgeleri ve Tam Ekran (Maximize/Restore) desteği | Aktif |
+| Responsive Yerleşim | Pencere boyutuna göre otomatik esneyen KPI kartları, ayar panelleri ve grafikler | Aktif |
+| Yuvarlatılmış Kartlar | İnce 1 px Slate kenarlıklı ve yuvarlatılmış köşeli modern kart tasarımı | Aktif |
+| DevExpress Kontrolleri | Profesyonel masaüstü Grid, Kanban ve Chart bileşenleri | Aktif |
 | Özel Mesaj Kutusu | Koyu temalı, hata kodlu mesaj pencereleri | Aktif |
 | WCAG 2.1 Uyumlu | Erişilebilirlik ve kontrast standartları | Aktif |
-
----
-
-## Ekran Görüntüleri
-
-### Giriş Modülü
-
-| Giriş Ekranı | Kayıt Ekranı | Onay Bekleme |
-|:---:|:---:|:---:|
-| ![Login](docs/Screenshots/ProjectTracker.UI_Login.png) | ![Register](docs/Screenshots/ProjectTracker.UI_Register.png) | ![Pending](docs/Screenshots/ProjectTracker.UI_UserPending.png) |
-
-### Dashboard
-
-| Ana Panel |
-|:---:|
-| ![Dashboard](docs/Screenshots/ProjectTracker.UI_Dashboard.png) |
-
-### Proje Yönetimi
-
-| Proje Listesi | Proje Oluşturma | Proje Düzenleme |
-|:---:|:---:|:---:|
-| ![Projects](docs/Screenshots/ProjectTracker.UI_ProjectsList.png) | ![Create](docs/Screenshots/ProjectTracker.UI_ProjectCreate.png) | ![Edit](docs/Screenshots/ProjectTracker.UI_ProjectEdit.png) |
-
-### Görev Yönetimi
-
-| Görev Listesi | Kanban Board | Görev Düzenleme |
-|:---:|:---:|:---:|
-| ![Tasks](docs/Screenshots/ProjectTracker.UI_TasksList.png) | ![Kanban](docs/Screenshots/ProjectTracker.UI_TasksCanban.png) | ![Edit](docs/Screenshots/ProjectTracker.UI_TaskEdit.png) |
-
-### Takım Yönetimi
-
-| Takım Listesi | Takım Oluşturma | Takım Düzenleme |
-|:---:|:---:|:---:|
-| ![Teams](docs/Screenshots/ProjectTracker.UI_Team.png) | ![Create](docs/Screenshots/ProjectTracker.UI_TeamCreate.png) | ![Edit](docs/Screenshots/ProjectTracker.UI_TeamEdit.png) |
-
-| Takım Üyeleri | Davetler | Gelen Davetler |
-|:---:|:---:|:---:|
-| ![Members](docs/Screenshots/ProjectTracker.UI_TeamMember.png) | ![Invitations](docs/Screenshots/ProjectTracker.UI_TeamInvitations.png) | ![My](docs/Screenshots/ProjectTracker.UI_MyInvitations.png) |
-
-### GitHub Analytics
-
-| Commit Listesi | Contributor İstatistikleri | File Hotspots |
-|:---:|:---:|:---:|
-| ![GitHub1](docs/Screenshots/ProjectTracker.UI_GithubAnalytics1.png) | ![GitHub2](docs/Screenshots/ProjectTracker.UI_GithubAnalytics2.png) | ![GitHub3](docs/Screenshots/ProjectTracker.UI_GithubAnalytics3.png) |
-
-### Raporlama
-
-| Proje Raporu | Kullanıcı Raporu | Takım Raporu |
-|:---:|:---:|:---:|
-| ![Report1](docs/Screenshots/ProjectTracker.UI_Reports1.png) | ![Report2](docs/Screenshots/ProjectTracker.UI_Reports2.png) | ![Report3](docs/Screenshots/ProjectTracker.UI_Reports3.png) |
-
-### Ayarlar & Hata Yönetimi
-
-| Kullanıcı Ayarları | Hata Mesajı |
-|:---:|:---:|
-| ![Settings](docs/Screenshots/ProjectTracker.UI_Settings.png) | ![Error](docs/Screenshots/ProjectTracker.UI_Error.png) |
 
 ---
 
@@ -231,22 +177,23 @@ C# Windows Forms · DevExpress · Entity Framework Core 8.0 · Google Gemini AI 
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                      2. İŞ MANTIĞI KATMANI (BUSINESS)                       │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│  Business Layer (15 Service)           │  Web API (ASP.NET Core 8.0)        │
+│  Business Layer (16 Service)           │  Web API (ASP.NET Core 8.0)        │
 │  ├── ProjectService                    │  ├── InvitationsController         │
-│  ├── TaskService                       │  │   ├── POST /create              │
+│  ├── TaskService (Yorum + Süre)        │  │   ├── POST /create              │
 │  ├── TeamService                       │  │   ├── GET /validate             │
-│  ├── UserService                       │  │   ├── POST /accept              │
+│  ├── UserService (Şifre Değiştirme)    │  │   ├── POST /accept              │
 │  ├── InvitationService                 │  │   ├── POST /decline             │
-│  ├── EmailService (Gmail SMTP)         │  │   └── GET /health               │
-│  ├── RemoteInvitationService           │  │                                 │
-│  ├── GeminiAIService (Kota + Önbellek) │  └── Swagger UI (Development)      │
+│  ├── NotificationService               │  │   └── GET /health               │
+│  ├── EmailService (Gmail SMTP)         │  ├── X-Api-Key Güvenlik Katmanı    │
+│  ├── RemoteInvitationService           │  └── Swagger UI (Development)      │
+│  ├── GeminiAIService (Kota + Önbellek) │                                    │
 │  ├── GitHubSyncService                 │                                    │
 │  ├── GitHubAnalyticsService            │                                    │
 │  ├── TokenPoolService                  │                                    │
 │  ├── TaskMatchingService               │                                    │
-│  ├── ReportService                     │                                    │
+│  ├── ReportService (Unicode PDF/Excel) │                                    │
 │  ├── AuditLogService                   │                                    │
-│  └── AdvancedReportService             │                                    │
+│  └── AdvancedReportService (EVM + CPM) │                                    │
 └─────────────────────────────────────────────────────────────────────────────┘
                          │
                          ▼
@@ -532,6 +479,7 @@ ProjectTracker/
 │   │   │   ├── TaskDto.cs, CreateTaskDto.cs, UpdateTaskDto.cs
 │   │   │   ├── TeamDto.cs, CreateTeamDto.cs, UpdateTeamDto.cs
 │   │   │   ├── TeamMemberDto.cs, TeamInvitationDto.cs
+│   │   │   ├── TaskCollaborationDtos.cs       # Yorum, süre kaydı, bildirim ve CPM DTO tanımları
 │   │   │   ├── AIDtos.cs                      # Yapay zeka istek/yanıt DTO tanımları
 │   │   │   ├── GitHubDtos.cs                  # GitHub DTO tanımları
 │   │   │   ├── ActivityDto.cs, RoleDto.cs
@@ -550,6 +498,7 @@ ProjectTracker/
 │   │   │   │   ├── IInvitationService.cs
 │   │   │   │   ├── IEmailService.cs
 │   │   │   │   ├── IAuditLogService.cs
+│   │   │   │   ├── INotificationService.cs
 │   │   │   │   ├── IAIService.cs
 │   │   │   │   └── ICurrentUserService.cs
 │   │   │   ├── IReportService.cs
@@ -565,8 +514,9 @@ ProjectTracker/
 │   │   │   ├── EmailService.cs                # Gmail SMTP (HTML templates)
 │   │   │   ├── RemoteInvitationService.cs     # API'ye davet gönderimi
 │   │   │   ├── AuditLogService.cs             # Aktivite kaydı
-│   │   │   ├── ReportService.cs               # PDF/Excel export
-│   │   │   ├── AdvancedReportService.cs       # Gelişmiş analitik
+│   │   │   ├── NotificationService.cs         # Kullanıcı bildirim servisi
+│   │   │   ├── ReportService.cs               # Türkçe Unicode PDF ve Excel export
+│   │   │   ├── AdvancedReportService.cs       # Gelişmiş analitik (EVM, Velocity, Burndown, CPM)
 │   │   │   ├── GeminiAIService.cs             # Google Gemini AI servisi (kota + önbellek)
 │   │   │   ├── GitHubSyncService.cs           # GitHub senkronizasyonu
 │   │   │   ├── GitHubAnalyticsService.cs      # GitHub analizi
@@ -656,7 +606,8 @@ ProjectTracker/
 │           ├── TokenPoolServiceTests.cs
 │           ├── TaskMatchingServiceTests.cs
 │           ├── RemoteInvitationServiceTests.cs
-│           └── GeminiAIServiceTests.cs
+│           ├── GeminiAIServiceTests.cs
+│           └── NewFeaturesTests.cs
 │
 ├── docs/                                      [Proje Dokümantasyonu]
 │   ├── GELISTIRME_PLANI.md                    # Yapay zeka ve geliştirme yol haritası
@@ -1051,15 +1002,18 @@ var statusColor = ColorPalette.GetProjectStatusColor(project.Status);
 
 ## Sürüm Notları
 
-### v1.3.0 - Yapay Zeka Asistanı & Tam Türkçe Deneyim
+### v1.3.0 - Yapay Zeka Asistanı, Yenilenen Arayüz & Tam Türkçe Deneyim
 
 #### Yeni Özellikler
 - Google Gemini tabanlı Yapay Zeka Asistanı (`GeminiAIService`, `AIAsistanContent`)
-- Canlı ücretsiz model keşfi, dakikalık kota koruma ve SHA-256 yanıt önbelleği
+- Canlı ücretsiz model keşfi, dakikalık kota koruması ve SHA-256 yanıt önbelleği
 - Yapay zeka tarafından önerilen görevleri seçili projeye tek tıkla aktarma
-- Tüm ekranlar, grafikler, doğrulama mesajları, e-posta şablonları ve PDF/Excel raporları için tam Türkçe arayüz
-- PDF rapor çıktılarında Türkçe Unicode font desteği
-- 183 birim testi (15 servis kapsamı)
+- Görev detayında **Görev Yorumları**, **Zaman Takibi (`TimeEntry`)**, **Bildirim Merkezi (`NotificationService`)** ve **Kritik Yol (CPM)** analizi
+- Kullanıcı ayarlarında BCrypt doğrulamalı **Şifre Değiştirme** ve **GitHub Token Silme/Yenileme**
+- Yenilenen masaüstü tasarımı: 200 px Türkçe etiketli sol menü, aktif sekme vurgu çubuğu, Windows 11 vektör pencere simgeleri, Tam Ekran desteği, responsive KPI/Ayar/Grafik kartları ve koyu lacivert-mavi kurumsal giriş ekranı
+- Web API için `X-Api-Key` başlık doğrulaması ve yapılandırılabilir CORS güvenliği
+- Tüm ekranlar, grafikler, doğrulama mesajları, e-posta şablonları ve Unicode PDF/Excel raporları için tam Türkçe arayüz
+- 189 birim testi (16 servis kapsamı)
 
 ### v1.2.0 - Analitik & Dokümantasyon Sürümü
 
