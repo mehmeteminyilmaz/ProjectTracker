@@ -539,6 +539,100 @@ namespace ProjectTracker.Business.Services
             await _unitOfWork.SaveChangesAsync();
         }
         
+        /// <summary>
+        /// Critical Path Method (CPM) forward/backward pass over project tasks
+        /// </summary>
+        public async Task<DTOs.CriticalPathResultDto> CalculateCriticalPathAsync(int projectId)
+        {
+            var project = await _unitOfWork.Projects.GetByIdAsync(projectId);
+            var projectTasks = (await _unitOfWork.Tasks.FindAsync(t => t.ProjectId == projectId)).ToList();
+
+            var result = new DTOs.CriticalPathResultDto
+            {
+                ProjectId = projectId,
+                ProjectName = project?.ProjectName ?? $"Proje #{projectId}"
+            };
+
+            if (projectTasks.Count == 0)
+                return result;
+
+            var byId = projectTasks.ToDictionary(t => t.TaskId);
+            var nodes = projectTasks.ToDictionary(
+                t => t.TaskId,
+                t => new DTOs.CriticalPathTaskDto
+                {
+                    TaskId = t.TaskId,
+                    TaskName = t.TaskName,
+                    ParentTaskId = t.ParentTaskId.HasValue && byId.ContainsKey(t.ParentTaskId.Value) ? t.ParentTaskId : null,
+                    EstimatedHours = (t.EstimatedHours.HasValue && t.EstimatedHours.Value > 0) ? t.EstimatedHours.Value : 8m,
+                    DueDate = t.DueDate
+                });
+
+            // Forward pass (Earliest Start / Earliest Finish)
+            var visited = new HashSet<int>();
+            decimal ComputeEF(int id, HashSet<int> stack)
+            {
+                var node = nodes[id];
+                if (visited.Contains(id)) return node.EarliestFinish;
+                if (!stack.Add(id)) return node.EstimatedHours; // cycle guard
+
+                decimal es = 0m;
+                if (node.ParentTaskId.HasValue && nodes.ContainsKey(node.ParentTaskId.Value))
+                {
+                    es = ComputeEF(node.ParentTaskId.Value, stack);
+                }
+                node.EarliestStart = es;
+                node.EarliestFinish = es + node.EstimatedHours;
+                visited.Add(id);
+                stack.Remove(id);
+                return node.EarliestFinish;
+            }
+
+            foreach (var id in nodes.Keys)
+            {
+                ComputeEF(id, new HashSet<int>());
+            }
+
+            decimal totalDuration = nodes.Values.Max(n => n.EarliestFinish);
+            result.TotalDurationHours = totalDuration;
+
+            // Build children lookup for backward pass
+            var children = nodes.Values
+                .Where(n => n.ParentTaskId.HasValue)
+                .GroupBy(n => n.ParentTaskId!.Value)
+                .ToDictionary(g => g.Key, g => g.Select(x => x.TaskId).ToList());
+
+            var backVisited = new HashSet<int>();
+            decimal ComputeLS(int id, HashSet<int> stack)
+            {
+                var node = nodes[id];
+                if (backVisited.Contains(id)) return node.LatestStart;
+                if (!stack.Add(id)) return totalDuration - node.EstimatedHours;
+
+                decimal lf = totalDuration;
+                if (children.TryGetValue(id, out var childIds) && childIds.Count > 0)
+                {
+                    lf = childIds.Min(cid => ComputeLS(cid, stack));
+                }
+                node.LatestFinish = lf;
+                node.LatestStart = lf - node.EstimatedHours;
+                node.SlackHours = Math.Max(0m, node.LatestStart - node.EarliestStart);
+                node.IsCritical = node.SlackHours <= 0.01m;
+                backVisited.Add(id);
+                stack.Remove(id);
+                return node.LatestStart;
+            }
+
+            foreach (var id in nodes.Keys)
+            {
+                ComputeLS(id, new HashSet<int>());
+            }
+
+            result.AllTasks = nodes.Values.OrderBy(n => n.EarliestStart).ThenBy(n => n.TaskId).ToList();
+            result.CriticalTasks = result.AllTasks.Where(n => n.IsCritical).ToList();
+            return result;
+        }
+
         #endregion
     }
 }

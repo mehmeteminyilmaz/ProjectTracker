@@ -97,6 +97,7 @@ namespace ProjectTracker.UI
             services.AddTransient<IAdvancedReportService, AdvancedReportService>();
             services.AddTransient<IAuditLogService, AuditLogService>();
             services.AddTransient<IEmailService, EmailService>();
+            services.AddTransient<INotificationService, ProjectTracker.Business.Services.NotificationService>();
 
             // ============================================
             // GITHUB INTEGRATION SERVICES

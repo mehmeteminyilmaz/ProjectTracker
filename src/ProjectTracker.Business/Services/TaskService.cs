@@ -296,5 +296,127 @@ namespace ProjectTracker.Business.Services
             var tasks = await _unitOfWork.Tasks.FindAsync(t => projectIds.Contains(t.ProjectId));
             return _mapper.Map<IEnumerable<TaskDto>>(tasks);
         }
+
+        public async Task<IEnumerable<TaskCommentDto>> GetTaskCommentsAsync(int taskId)
+        {
+            var comments = (await _unitOfWork.TaskComments.FindAsync(c => c.TaskId == taskId))
+                .OrderByDescending(c => c.CreatedAt)
+                .ToList();
+
+            var result = new List<TaskCommentDto>();
+            foreach (var c in comments)
+            {
+                var user = await _unitOfWork.Users.GetByIdAsync(c.UserId);
+                result.Add(new TaskCommentDto
+                {
+                    CommentId = c.CommentId,
+                    TaskId = c.TaskId,
+                    UserId = c.UserId,
+                    UserName = user?.FullName ?? "Kullanıcı",
+                    CommentText = c.CommentText,
+                    CreatedAt = c.CreatedAt
+                });
+            }
+            return result;
+        }
+
+        public async Task<TaskCommentDto> AddTaskCommentAsync(int taskId, int userId, string commentText)
+        {
+            if (string.IsNullOrWhiteSpace(commentText))
+                throw new ArgumentException("Yorum metni boş olamaz.", nameof(commentText));
+
+            var task = await _unitOfWork.Tasks.GetByIdAsync(taskId);
+            if (task == null)
+                throw new InvalidOperationException("Görev bulunamadı.");
+
+            var comment = new Core.Entities.TaskComment
+            {
+                TaskId = taskId,
+                UserId = userId,
+                CommentText = commentText.Trim(),
+                CreatedAt = DateTime.Now
+            };
+
+            await _unitOfWork.TaskComments.AddAsync(comment);
+            await _unitOfWork.SaveChangesAsync();
+
+            var user = await _unitOfWork.Users.GetByIdAsync(userId);
+            return new TaskCommentDto
+            {
+                CommentId = comment.CommentId,
+                TaskId = comment.TaskId,
+                UserId = comment.UserId,
+                UserName = user?.FullName ?? "Kullanıcı",
+                CommentText = comment.CommentText,
+                CreatedAt = comment.CreatedAt
+            };
+        }
+
+        public async Task<IEnumerable<TimeEntryDto>> GetTaskTimeEntriesAsync(int taskId)
+        {
+            var entries = (await _unitOfWork.TimeEntries.FindAsync(e => e.TaskId == taskId))
+                .OrderByDescending(e => e.WorkDate)
+                .ThenByDescending(e => e.CreatedAt)
+                .ToList();
+
+            var result = new List<TimeEntryDto>();
+            foreach (var e in entries)
+            {
+                var user = await _unitOfWork.Users.GetByIdAsync(e.UserId);
+                result.Add(new TimeEntryDto
+                {
+                    TimeEntryId = e.TimeEntryId,
+                    TaskId = e.TaskId,
+                    UserId = e.UserId,
+                    UserName = user?.FullName ?? "Kullanıcı",
+                    WorkDate = e.WorkDate,
+                    HoursSpent = e.HoursSpent,
+                    IsBillable = e.IsBillable,
+                    Description = e.Description ?? string.Empty,
+                    CreatedAt = e.CreatedAt
+                });
+            }
+            return result;
+        }
+
+        public async Task<TimeEntryDto> LogTimeAsync(int taskId, int userId, decimal hoursSpent, string? description = null, bool isBillable = true)
+        {
+            if (hoursSpent <= 0 || hoursSpent > 240)
+                throw new ArgumentOutOfRangeException(nameof(hoursSpent), "Harcanan süre 0 ile 240 saat arasında olmalıdır.");
+
+            var task = await _unitOfWork.Tasks.GetByIdAsync(taskId);
+            if (task == null)
+                throw new InvalidOperationException("Görev bulunamadı.");
+
+            var entry = new Core.Entities.TimeEntry
+            {
+                TaskId = taskId,
+                UserId = userId,
+                WorkDate = DateTime.Today,
+                HoursSpent = hoursSpent,
+                IsBillable = isBillable,
+                Description = description?.Trim(),
+                CreatedAt = DateTime.Now
+            };
+
+            await _unitOfWork.TimeEntries.AddAsync(entry);
+            task.ActualHours = (task.ActualHours ?? 0) + (int)Math.Round(hoursSpent, MidpointRounding.AwayFromZero);
+            _unitOfWork.Tasks.Update(task);
+            await _unitOfWork.SaveChangesAsync();
+
+            var user = await _unitOfWork.Users.GetByIdAsync(userId);
+            return new TimeEntryDto
+            {
+                TimeEntryId = entry.TimeEntryId,
+                TaskId = entry.TaskId,
+                UserId = entry.UserId,
+                UserName = user?.FullName ?? "Kullanıcı",
+                WorkDate = entry.WorkDate,
+                HoursSpent = entry.HoursSpent,
+                IsBillable = entry.IsBillable,
+                Description = entry.Description ?? string.Empty,
+                CreatedAt = entry.CreatedAt
+            };
+        }
     }
 }

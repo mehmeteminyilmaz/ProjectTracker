@@ -25,6 +25,16 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         private int? _editingTaskId = null; // Edit mode indicator
         private List<TeamMemberDto>? _teamMembers; // Cache for team members
 
+        // Collaboration UI (Comments & Time Tracking)
+        private DevExpress.XtraEditors.PanelControl? _pnlCollaboration;
+        private ListBox? _lstComments;
+        private DevExpress.XtraEditors.TextEdit? _txtNewComment;
+        private DevExpress.XtraEditors.SimpleButton? _btnAddComment;
+        private DevExpress.XtraEditors.SpinEdit? _spnHours;
+        private DevExpress.XtraEditors.TextEdit? _txtTimeNote;
+        private DevExpress.XtraEditors.SimpleButton? _btnLogTime;
+        private DevExpress.XtraEditors.LabelControl? _lblTotalHours;
+
         public TaskDetailControl(ITaskService taskService, IProjectService projectService, ITeamService teamService, IGitHubAnalyticsService? analyticsService = null)
         {
             InitializeComponent();
@@ -48,6 +58,8 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             
             // Project selection changed - load team members
             lueProject.EditValueChanged += LueProject_EditValueChanged;
+
+            BuildCollaborationPanel();
 
             this.Load += async (s, e) => await LoadDropdownsAsync();
         }
@@ -85,10 +97,10 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
 
                 // Configure Project LookUpEdit columns
                 lueProject.Properties.Columns.Clear();
-                lueProject.Properties.Columns.Add(new DevExpress.XtraEditors.Controls.LookUpColumnInfo("ProjectName", "Project Name", 250));
-                lueProject.Properties.Columns.Add(new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Status", "Status", 80));
-                lueProject.Properties.Columns.Add(new DevExpress.XtraEditors.Controls.LookUpColumnInfo("TeamName", "Team", 120));
-                lueProject.Properties.Columns.Add(new DevExpress.XtraEditors.Controls.LookUpColumnInfo("EndDate", "Due Date", 100) 
+                lueProject.Properties.Columns.Add(new DevExpress.XtraEditors.Controls.LookUpColumnInfo("ProjectName", "Proje Adı", 250));
+                lueProject.Properties.Columns.Add(new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Status", "Durum", 80));
+                lueProject.Properties.Columns.Add(new DevExpress.XtraEditors.Controls.LookUpColumnInfo("TeamName", "Takım", 120));
+                lueProject.Properties.Columns.Add(new DevExpress.XtraEditors.Controls.LookUpColumnInfo("EndDate", "Teslim Tarihi", 100) 
                 { 
                     FormatString = "dd MMM yyyy", 
                     FormatType = DevExpress.Utils.FormatType.DateTime 
@@ -96,8 +108,8 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
 
                 // Configure Assignee LookUpEdit columns
                 lueAssignee.Properties.Columns.Clear();
-                lueAssignee.Properties.Columns.Add(new DevExpress.XtraEditors.Controls.LookUpColumnInfo("UserName", "Name", 180));
-                lueAssignee.Properties.Columns.Add(new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Email", "Email", 200));
+                lueAssignee.Properties.Columns.Add(new DevExpress.XtraEditors.Controls.LookUpColumnInfo("UserName", "Ad Soyad", 180));
+                lueAssignee.Properties.Columns.Add(new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Email", "E-posta", 200));
                 lueAssignee.Properties.Columns.Add(new DevExpress.XtraEditors.Controls.LookUpColumnInfo("RoleName", "Role", 100));
                 lueAssignee.Properties.DisplayMember = "UserName";
                 lueAssignee.Properties.ValueMember = "UserId";
@@ -114,7 +126,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// When project is selected, load team members for assignee dropdown
         /// </summary>
-        private async void LueProject_EditValueChanged(object sender, EventArgs e)
+        private async void LueProject_EditValueChanged(object? sender, EventArgs e)
         {
             await LoadAssigneesForProjectAsync();
         }
@@ -202,6 +214,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
 
                 // Load related commits panel
                 await LoadRelatedCommitsAsync(taskId);
+                await LoadCollaborationDataAsync(taskId);
             }
             catch (Exception ex)
             {
@@ -247,7 +260,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
                         totalDeletions += commit.Deletions;
                     }
 
-                    lblCommitsSummary.Text = $"Total: {commitList.Count} commits, +{totalAdditions} / -{totalDeletions} lines";
+                    lblCommitsSummary.Text = $"Toplam: {commitList.Count} commit, +{totalAdditions} / -{totalDeletions} satır";
                 }
 
                 pnlRelatedCommits.Visible = true;
@@ -364,7 +377,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             return date.ToString("MMM dd");
         }
 
-        private async void BtnSave_Click(object sender, EventArgs e)
+        private async void BtnSave_Click(object? sender, EventArgs e)
         {
             // Validation
             if (string.IsNullOrWhiteSpace(txtTaskName.Text))
@@ -442,7 +455,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
         }
 
-        private void BtnCancel_Click(object sender, EventArgs e)
+        private void BtnCancel_Click(object? sender, EventArgs e)
         {
             GoBack();
         }
@@ -450,7 +463,195 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         private void GoBack()
         {
             var tasksContent = Program.ServiceProvider.GetRequiredService<TasksContent>();
-            ((FrmDashboard)this.ParentForm).LoadContent(tasksContent);
+            ((FrmDashboard)this.ParentForm!).LoadContent(tasksContent);
+        }
+
+        private void BuildCollaborationPanel()
+        {
+            this.AutoScroll = true;
+
+            _pnlCollaboration = new DevExpress.XtraEditors.PanelControl
+            {
+                Name = "pnlCollaboration",
+                BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder,
+                Location = new Point(pnlRelatedCommits.Left, pnlRelatedCommits.Bottom + 16),
+                Size = new Size(Math.Max(pnlRelatedCommits.Width, 680), 255),
+                Visible = false
+            };
+            _pnlCollaboration.Appearance.BackColor = ColorPalette.BackgroundSlateDark;
+            _pnlCollaboration.Appearance.Options.UseBackColor = true;
+
+            var lblCollabTitle = new DevExpress.XtraEditors.LabelControl
+            {
+                Text = "Görev Yorumları ve Süre Kaydı",
+                Location = new Point(16, 12),
+                Size = new Size(320, 22)
+            };
+            lblCollabTitle.Appearance.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            lblCollabTitle.Appearance.ForeColor = ColorPalette.AccentRoyalBlue;
+            lblCollabTitle.Appearance.Options.UseFont = true;
+            lblCollabTitle.Appearance.Options.UseForeColor = true;
+
+            _lblTotalHours = new DevExpress.XtraEditors.LabelControl
+            {
+                Text = "Toplam Kayıtlı Süre: 0 saat",
+                Location = new Point(440, 14),
+                Size = new Size(220, 20)
+            };
+            _lblTotalHours.Appearance.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            _lblTotalHours.Appearance.ForeColor = ColorPalette.SuccessGreen;
+            _lblTotalHours.Appearance.Options.UseFont = true;
+            _lblTotalHours.Appearance.Options.UseForeColor = true;
+
+            _lstComments = new ListBox
+            {
+                Location = new Point(16, 42),
+                Size = new Size(645, 105),
+                BackColor = ColorPalette.BackgroundDeepNavy,
+                ForeColor = ColorPalette.TextPrimary,
+                BorderStyle = BorderStyle.FixedSingle,
+                Font = new Font("Segoe UI", 9F)
+            };
+
+            _txtNewComment = new DevExpress.XtraEditors.TextEdit
+            {
+                Location = new Point(16, 156),
+                Size = new Size(515, 28)
+            };
+            _txtNewComment.Properties.NullValuePrompt = "Görev için yorum yazın...";
+            _txtNewComment.Properties.Appearance.BackColor = ColorPalette.BackgroundSlateMedium;
+            _txtNewComment.Properties.Appearance.ForeColor = Color.White;
+            _txtNewComment.Properties.Appearance.Options.UseBackColor = true;
+            _txtNewComment.Properties.Appearance.Options.UseForeColor = true;
+
+            _btnAddComment = new DevExpress.XtraEditors.SimpleButton
+            {
+                Text = "Yorum Ekle",
+                Location = new Point(540, 156),
+                Size = new Size(120, 28),
+                ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
+            };
+            _btnAddComment.Appearance.BackColor = ColorPalette.AccentRoyalBlue;
+            _btnAddComment.Appearance.ForeColor = Color.White;
+            _btnAddComment.Appearance.Options.UseBackColor = true;
+            _btnAddComment.Appearance.Options.UseForeColor = true;
+            _btnAddComment.Click += async (s, e) => await AddCommentAsync();
+
+            _spnHours = new DevExpress.XtraEditors.SpinEdit
+            {
+                Location = new Point(16, 198),
+                Size = new Size(90, 28),
+                Value = 1.0m
+            };
+            _spnHours.Properties.MinValue = 0.25m;
+            _spnHours.Properties.MaxValue = 100m;
+            _spnHours.Properties.Increment = 0.5m;
+            _spnHours.Properties.Appearance.BackColor = ColorPalette.BackgroundSlateMedium;
+            _spnHours.Properties.Appearance.ForeColor = Color.White;
+            _spnHours.Properties.Appearance.Options.UseBackColor = true;
+            _spnHours.Properties.Appearance.Options.UseForeColor = true;
+
+            _txtTimeNote = new DevExpress.XtraEditors.TextEdit
+            {
+                Location = new Point(116, 198),
+                Size = new Size(415, 28)
+            };
+            _txtTimeNote.Properties.NullValuePrompt = "Çalışma açıklaması (isteğe bağlı)...";
+            _txtTimeNote.Properties.Appearance.BackColor = ColorPalette.BackgroundSlateMedium;
+            _txtTimeNote.Properties.Appearance.ForeColor = Color.White;
+            _txtTimeNote.Properties.Appearance.Options.UseBackColor = true;
+            _txtTimeNote.Properties.Appearance.Options.UseForeColor = true;
+
+            _btnLogTime = new DevExpress.XtraEditors.SimpleButton
+            {
+                Text = "Süre Kaydet",
+                Location = new Point(540, 198),
+                Size = new Size(120, 28),
+                ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
+            };
+            _btnLogTime.Appearance.BackColor = ColorPalette.SuccessGreen;
+            _btnLogTime.Appearance.ForeColor = Color.White;
+            _btnLogTime.Appearance.Options.UseBackColor = true;
+            _btnLogTime.Appearance.Options.UseForeColor = true;
+            _btnLogTime.Click += async (s, e) => await LogTimeAsync();
+
+            _pnlCollaboration.Controls.Add(lblCollabTitle);
+            _pnlCollaboration.Controls.Add(_lblTotalHours);
+            _pnlCollaboration.Controls.Add(_lstComments);
+            _pnlCollaboration.Controls.Add(_txtNewComment);
+            _pnlCollaboration.Controls.Add(_btnAddComment);
+            _pnlCollaboration.Controls.Add(_spnHours);
+            _pnlCollaboration.Controls.Add(_txtTimeNote);
+            _pnlCollaboration.Controls.Add(_btnLogTime);
+
+            this.Controls.Add(_pnlCollaboration);
+        }
+
+        private async System.Threading.Tasks.Task LoadCollaborationDataAsync(int taskId)
+        {
+            if (_pnlCollaboration == null || _lstComments == null || _lblTotalHours == null) return;
+
+            _pnlCollaboration.Visible = true;
+            try
+            {
+                var comments = (await _taskService.GetTaskCommentsAsync(taskId)).ToList();
+                var timeEntries = (await _taskService.GetTaskTimeEntriesAsync(taskId)).ToList();
+
+                _lstComments.Items.Clear();
+                if (comments.Count == 0)
+                {
+                    _lstComments.Items.Add("Henüz yorum eklenmemiş.");
+                }
+                else
+                {
+                    foreach (var c in comments)
+                    {
+                        _lstComments.Items.Add($"[{c.CreatedAt:dd.MM.yyyy HH:mm}] {c.UserName}: {c.CommentText}");
+                    }
+                }
+
+                var totalHours = timeEntries.Sum(e => e.HoursSpent);
+                _lblTotalHours.Text = $"Toplam Kayıtlı Süre: {totalHours:0.##} saat ({timeEntries.Count} kayıt)";
+            }
+            catch { /* Yorum/süre paneli ana formu engellemesin */ }
+        }
+
+        private async System.Threading.Tasks.Task AddCommentAsync()
+        {
+            if (!_editingTaskId.HasValue || _txtNewComment == null) return;
+            var text = _txtNewComment.Text?.Trim();
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                FormStyleHelper.ShowWarning("Lütfen bir yorum yazın.");
+                return;
+            }
+
+            try
+            {
+                await _taskService.AddTaskCommentAsync(_editingTaskId.Value, SessionManager.CurrentUserId, text);
+                _txtNewComment.Text = string.Empty;
+                await LoadCollaborationDataAsync(_editingTaskId.Value);
+            }
+            catch (Exception ex)
+            {
+                FormStyleHelper.ShowError($"Yorum eklenemedi: {ex.Message}");
+            }
+        }
+
+        private async System.Threading.Tasks.Task LogTimeAsync()
+        {
+            if (!_editingTaskId.HasValue || _spnHours == null || _txtTimeNote == null) return;
+            try
+            {
+                await _taskService.LogTimeAsync(_editingTaskId.Value, SessionManager.CurrentUserId, _spnHours.Value, _txtTimeNote.Text);
+                _txtTimeNote.Text = string.Empty;
+                await LoadCollaborationDataAsync(_editingTaskId.Value);
+                FormStyleHelper.ShowSuccess("Çalışma süresi kaydedildi.");
+            }
+            catch (Exception ex)
+            {
+                FormStyleHelper.ShowError($"Süre kaydedilemedi: {ex.Message}");
+            }
         }
     }
 }

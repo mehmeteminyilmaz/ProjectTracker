@@ -222,7 +222,7 @@ namespace ProjectTracker.UI.Forms.Dashboard
         /// <summary>
         /// Paint rounded search container
         /// </summary>
-        private void PnlSearchContainer_Paint(object sender, PaintEventArgs e)
+        private void PnlSearchContainer_Paint(object? sender, PaintEventArgs e)
         {
             // Draw rounded rectangle
             e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
@@ -304,7 +304,7 @@ namespace ProjectTracker.UI.Forms.Dashboard
         /// <summary>
         /// Sidebar button hover enter
         /// </summary>
-        private void SidebarButton_MouseEnter(object sender, EventArgs e)
+        private void SidebarButton_MouseEnter(object? sender, EventArgs e)
         {
             var btn = sender as SimpleButton;
             if (btn == null) return;
@@ -319,7 +319,7 @@ namespace ProjectTracker.UI.Forms.Dashboard
         /// <summary>
         /// Sidebar button hover leave
         /// </summary>
-        private void SidebarButton_MouseLeave(object sender, EventArgs e)
+        private void SidebarButton_MouseLeave(object? sender, EventArgs e)
         {
             var btn = sender as SimpleButton;
             if (btn == null) return;
@@ -353,7 +353,7 @@ namespace ProjectTracker.UI.Forms.Dashboard
         /// <summary>
         /// Dashboard button click
         /// </summary>
-        private void btnDashboard_Click(object sender, EventArgs e)
+        private void btnDashboard_Click(object? sender, EventArgs e)
         {
             var dashboardContent = _serviceProvider.GetRequiredService<Content.DashboardContent>();
             LoadContent(dashboardContent);
@@ -363,7 +363,7 @@ namespace ProjectTracker.UI.Forms.Dashboard
         /// <summary>
         /// Projects button click
         /// </summary>
-        private void btnProjects_Click(object sender, EventArgs e)
+        private void btnProjects_Click(object? sender, EventArgs e)
         {
             var projectsContent = _serviceProvider.GetRequiredService<Content.ProjectsContent>();
             LoadContent(projectsContent);
@@ -388,7 +388,7 @@ namespace ProjectTracker.UI.Forms.Dashboard
         /// <summary>
         /// Tasks button click
         /// </summary>
-        private void btnTasks_Click(object sender, EventArgs e)
+        private void btnTasks_Click(object? sender, EventArgs e)
         {
             var tasksContent = _serviceProvider.GetRequiredService<Content.TasksContent>();
             LoadContent(tasksContent);
@@ -398,7 +398,7 @@ namespace ProjectTracker.UI.Forms.Dashboard
         /// <summary>
         /// Team button click
         /// </summary>
-        private void btnTeam_Click(object sender, EventArgs e)
+        private void btnTeam_Click(object? sender, EventArgs e)
         {
             var teamsContent = Program.ServiceProvider.GetRequiredService<Content.TeamsContent>();
             LoadContent(teamsContent);
@@ -408,7 +408,7 @@ namespace ProjectTracker.UI.Forms.Dashboard
         /// <summary>
         /// Reports button click
         /// </summary>
-        private void btnReports_Click(object sender, EventArgs e)
+        private void btnReports_Click(object? sender, EventArgs e)
         {
             var reportsContent = _serviceProvider.GetRequiredService<Content.ReportsContent>();
             LoadContent(reportsContent);
@@ -418,7 +418,7 @@ namespace ProjectTracker.UI.Forms.Dashboard
         /// <summary>
         /// GitHub Analytics button click
         /// </summary>
-        private void btnAnalytics_Click(object sender, EventArgs e)
+        private void btnAnalytics_Click(object? sender, EventArgs e)
         {
             var gitHubContent = _serviceProvider.GetRequiredService<Content.GitHubContent>();
             LoadContent(gitHubContent);
@@ -428,7 +428,7 @@ namespace ProjectTracker.UI.Forms.Dashboard
         /// <summary>
         /// Settings button click
         /// </summary>
-        private void btnSettings_Click(object sender, EventArgs e)
+        private void btnSettings_Click(object? sender, EventArgs e)
         {
             var settingsContent = _serviceProvider.GetRequiredService<Content.UserSettingsContent>();
             LoadContent(settingsContent);
@@ -509,7 +509,7 @@ namespace ProjectTracker.UI.Forms.Dashboard
         /// <summary>
         /// Mouse down - Start dragging
         /// </summary>
-        private void FrmDashboard_MouseDown(object sender, MouseEventArgs e)
+        private void FrmDashboard_MouseDown(object? sender, MouseEventArgs e)
         {
             _dragging = true;
             _dragCursorPoint = Cursor.Position;
@@ -519,7 +519,7 @@ namespace ProjectTracker.UI.Forms.Dashboard
         /// <summary>
         /// Mouse move - Dragging
         /// </summary>
-        private void FrmDashboard_MouseMove(object sender, MouseEventArgs e)
+        private void FrmDashboard_MouseMove(object? sender, MouseEventArgs e)
         {
             if (_dragging)
             {
@@ -531,12 +531,12 @@ namespace ProjectTracker.UI.Forms.Dashboard
         /// <summary>
         /// Mouse up - Stop dragging
         /// </summary>
-        private void FrmDashboard_MouseUp(object sender, MouseEventArgs e)
+        private void FrmDashboard_MouseUp(object? sender, MouseEventArgs e)
         {
             _dragging = false;
         }
 
-        private void btnDashboard_Click_1(object sender, EventArgs e)
+        private void btnDashboard_Click_1(object? sender, EventArgs e)
         {
 
         }
@@ -632,6 +632,12 @@ namespace ProjectTracker.UI.Forms.Dashboard
                 var invitationService = _serviceProvider.GetRequiredService<IInvitationService>();
                 var pending = await invitationService.GetUserPendingInvitationsAsync(SessionManager.CurrentUser.Email);
                 var count = pending.Count();
+
+                var notificationService = _serviceProvider.GetService<INotificationService>();
+                if (notificationService != null && SessionManager.CurrentUserId > 0)
+                {
+                    count += await notificationService.GetUnreadCountAsync(SessionManager.CurrentUserId);
+                }
 
                 lblNotificationBadge.Text = count > 9 ? "9+" : count.ToString();
                 lblNotificationBadge.Visible = count > 0;

@@ -1,3 +1,4 @@
+using ProjectTracker.Business.DTOs;
 using ProjectTracker.Business.DTOs.Analytics;
 using System;
 using System.Collections.Generic;
@@ -105,5 +106,10 @@ namespace ProjectTracker.Business.Interfaces
         /// </summary>
         /// <param name="projectId">Project ID</param>
         Task RecalculateProjectMetricsAsync(int projectId);
+
+        /// <summary>
+        /// Calculate Critical Path Method (CPM) schedule and critical tasks for a project
+        /// </summary>
+        Task<CriticalPathResultDto> CalculateCriticalPathAsync(int projectId);
     }
 }
