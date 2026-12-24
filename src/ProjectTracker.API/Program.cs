@@ -8,12 +8,15 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// CORS - Web sitesinden erişim için
+// CORS - Yapılandırılabilir izinli kaynaklar
+var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
+    ?? new[] { "http://localhost:5000", "https://localhost:5001" };
+
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAll", policy =>
+    options.AddPolicy("ConfiguredOrigins", policy =>
     {
-        policy.AllowAnyOrigin()
+        policy.WithOrigins(allowedOrigins)
               .AllowAnyMethod()
               .AllowAnyHeader();
     });
@@ -47,7 +50,29 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseCors("AllowAll");
+app.UseCors("ConfiguredOrigins");
+
+// API Key doğrulama katmanı (POST davet işlemleri için)
+app.Use(async (context, next) =>
+{
+    if (HttpMethods.IsPost(context.Request.Method) &&
+        context.Request.Path.StartsWithSegments("/api/invitations"))
+    {
+        var configuredKey = builder.Configuration["ApiSecurity:ApiKey"];
+        if (!string.IsNullOrWhiteSpace(configuredKey))
+        {
+            if (!context.Request.Headers.TryGetValue("X-Api-Key", out var providedKey) ||
+                !string.Equals(providedKey.ToString(), configuredKey, StringComparison.Ordinal))
+            {
+                context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+                await context.Response.WriteAsJsonAsync(new { error = "Geçersiz veya eksik API anahtarı (X-Api-Key)." });
+                return;
+            }
+        }
+    }
+    await next();
+});
+
 app.MapControllers();
 
 // Root endpoint
