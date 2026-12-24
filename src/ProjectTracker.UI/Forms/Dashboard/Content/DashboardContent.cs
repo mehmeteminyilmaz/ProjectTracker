@@ -78,7 +78,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// Paint card with rounded corners and shadow
         /// </summary>
-        private void Card_Paint(object sender, PaintEventArgs e)
+        private void Card_Paint(object? sender, PaintEventArgs e)
         {
             var panel = sender as PanelControl;
             if (panel == null) return;
@@ -142,7 +142,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// New Project button click
         /// </summary>
-        private void btnNewProject_Click(object sender, EventArgs e)
+        private void btnNewProject_Click(object? sender, EventArgs e)
         {
             // Navigate to Projects page
             var dashboard = this.FindForm() as FrmDashboard;

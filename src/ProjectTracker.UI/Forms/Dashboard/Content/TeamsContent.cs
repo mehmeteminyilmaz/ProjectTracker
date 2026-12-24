@@ -370,7 +370,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// Create Team button clicked
         /// </summary>
-        private void BtnCreateTeam_Click(object sender, EventArgs e)
+        private void BtnCreateTeam_Click(object? sender, EventArgs e)
         {
             try
             {
@@ -386,7 +386,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// Refresh button clicked
         /// </summary>
-        private void BtnRefresh_Click(object sender, EventArgs e)
+        private void BtnRefresh_Click(object? sender, EventArgs e)
         {
             LoadTeamsAsync();
         }
@@ -394,7 +394,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// Search text changed
         /// </summary>
-        private void TxtSearch_EditValueChanged(object sender, EventArgs e)
+        private void TxtSearch_EditValueChanged(object? sender, EventArgs e)
         {
             ApplyFilter();
         }
@@ -402,7 +402,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// Active team changed from dropdown
         /// </summary>
-        private void LueActiveTeam_EditValueChanged(object sender, EventArgs e)
+        private void LueActiveTeam_EditValueChanged(object? sender, EventArgs e)
         {
             // Active team seçimi artık kullanılmıyor
         }

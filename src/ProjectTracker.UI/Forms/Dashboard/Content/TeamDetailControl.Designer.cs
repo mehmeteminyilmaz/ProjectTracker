@@ -1,4 +1,4 @@
-﻿using ProjectTracker.UI.Helpers;
+using ProjectTracker.UI.Helpers;
 
 namespace ProjectTracker.UI.Forms.Dashboard.Content
 {

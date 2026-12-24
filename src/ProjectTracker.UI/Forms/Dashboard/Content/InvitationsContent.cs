@@ -324,7 +324,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         
         #region Actions
         
-        private async void BtnSend_Click(object sender, EventArgs e)
+        private async void BtnSend_Click(object? sender, EventArgs e)
         {
             if (!ValidateInvitation())
                 return;

@@ -60,7 +60,7 @@ namespace ProjectTracker.UI.Forms.Login
         /// <summary>
         /// Form load event - set focus to username field
         /// </summary>
-        private void FrmRegister_Load(object sender, EventArgs e)
+        private void FrmRegister_Load(object? sender, EventArgs e)
         {
             txtUsername.Focus();
             
@@ -75,7 +75,7 @@ namespace ProjectTracker.UI.Forms.Login
         /// <summary>
         /// Handles Enter key press to trigger registration
         /// </summary>
-        private void TxtInput_KeyDown(object sender, KeyEventArgs e)
+        private void TxtInput_KeyDown(object? sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
             {
@@ -87,7 +87,7 @@ namespace ProjectTracker.UI.Forms.Login
         /// <summary>
         /// Register button click event
         /// </summary>
-        private async void btnRegister_Click(object sender, EventArgs e)
+        private async void btnRegister_Click(object? sender, EventArgs e)
         {
             try
             {
@@ -136,7 +136,7 @@ namespace ProjectTracker.UI.Forms.Login
         /// <summary>
         /// Back to Login button click
         /// </summary>
-        private void btnBackToLogin_Click(object sender, EventArgs e)
+        private void btnBackToLogin_Click(object? sender, EventArgs e)
         {
             NavigateToLogin();
         }
@@ -144,7 +144,7 @@ namespace ProjectTracker.UI.Forms.Login
         /// <summary>
         /// Close button click
         /// </summary>
-        private void btnClose_Click(object sender, EventArgs clickArgs)
+        private void btnClose_Click(object? sender, EventArgs clickArgs)
         {
             Application.Exit();
         }
@@ -161,7 +161,7 @@ namespace ProjectTracker.UI.Forms.Login
 
         #region Form Dragging
 
-        private void FrmRegister_MouseDown(object sender, MouseEventArgs e)
+        private void FrmRegister_MouseDown(object? sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Left)
             {
@@ -171,7 +171,7 @@ namespace ProjectTracker.UI.Forms.Login
             }
         }
 
-        private void FrmRegister_MouseMove(object sender, MouseEventArgs e)
+        private void FrmRegister_MouseMove(object? sender, MouseEventArgs e)
         {
             if (_isDragging)
             {
@@ -180,7 +180,7 @@ namespace ProjectTracker.UI.Forms.Login
             }
         }
 
-        private void FrmRegister_MouseUp(object sender, MouseEventArgs e)
+        private void FrmRegister_MouseUp(object? sender, MouseEventArgs e)
         {
             _isDragging = false;
         }

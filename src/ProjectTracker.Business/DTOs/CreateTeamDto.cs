@@ -5,7 +5,7 @@ namespace ProjectTracker.Business.DTOs
     /// </summary>
     public class CreateTeamDto
     {
-        public string TeamName { get; set; }
+        public string TeamName { get; set; } = string.Empty;
         public string? Description { get; set; }
     }
 }

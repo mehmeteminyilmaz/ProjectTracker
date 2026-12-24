@@ -74,7 +74,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             gridViewHotspots.CustomDrawCell += GridViewHotspots_CustomDrawCell;
         }
 
-        private void GridViewCommits_CustomDrawCell(object sender, DevExpress.XtraGrid.Views.Base.RowCellCustomDrawEventArgs e)
+        private void GridViewCommits_CustomDrawCell(object? sender, DevExpress.XtraGrid.Views.Base.RowCellCustomDrawEventArgs e)
         {
             var cellValue = e.CellValue?.ToString() ?? "";
 
@@ -125,7 +125,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
         }
 
-        private void GridViewHotspots_CustomDrawCell(object sender, DevExpress.XtraGrid.Views.Base.RowCellCustomDrawEventArgs e)
+        private void GridViewHotspots_CustomDrawCell(object? sender, DevExpress.XtraGrid.Views.Base.RowCellCustomDrawEventArgs e)
         {
             var cellValue = e.CellValue?.ToString() ?? "";
 

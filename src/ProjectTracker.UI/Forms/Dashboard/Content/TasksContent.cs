@@ -208,14 +208,14 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         }
 
         // --- Event Handlers ---
-        private void BtnClearFilters_Click(object sender, EventArgs e)
+        private void BtnClearFilters_Click(object? sender, EventArgs e)
         {
             txtSearch.Text = "";
             cmbProjectFilter.SelectedIndex = 0; // Reset to "All Projects"
             cmbPriorityFilter.SelectedIndex = 0;
         }
 
-        private void BtnViewSwitcher_Click(object sender, EventArgs e)
+        private void BtnViewSwitcher_Click(object? sender, EventArgs e)
         {
             _isKanbanView = !_isKanbanView;
 
@@ -239,14 +239,14 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
         }
 
-        private void BtnNewTask_Click(object sender, EventArgs e)
+        private void BtnNewTask_Click(object? sender, EventArgs e)
         {
             // Open TaskDetailControl
             var detailControl = Program.ServiceProvider.GetRequiredService<TaskDetailControl>();
             ((FrmDashboard)this.ParentForm).LoadContent(detailControl);
         }
 
-        private async void ActionButtonsRepository_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
+        private async void ActionButtonsRepository_ButtonClick(object? sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
         {
             try
             {
@@ -290,7 +290,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         }
 
         // --- Custom Drawing (Badges) ---
-        private void GridView1_CustomDrawCell(object sender, DevExpress.XtraGrid.Views.Base.RowCellCustomDrawEventArgs e)
+        private void GridView1_CustomDrawCell(object? sender, DevExpress.XtraGrid.Views.Base.RowCellCustomDrawEventArgs e)
         {
             if (e.Column.FieldName == "Status")
             {
@@ -406,7 +406,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// Handles tile drop event before drop completes (drag & drop)
         /// </summary>
-        private async void TileViewKanban_BeforeItemDrop(object sender, EventArgs e)
+        private async void TileViewKanban_BeforeItemDrop(object? sender, EventArgs e)
         {
             try
             {
@@ -486,7 +486,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// Handles tile double-click event
         /// </summary>
-        private void TileViewKanban_ItemDoubleClick(object sender, TileViewItemClickEventArgs e)
+        private void TileViewKanban_ItemDoubleClick(object? sender, TileViewItemClickEventArgs e)
         {
             var task = tileViewKanban.GetFocusedRow() as TaskDto;
             if (task != null)
@@ -498,7 +498,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// Customizes tile appearance based on task properties
         /// </summary>
-        private void TileViewKanban_ItemCustomize(object sender, DevExpress.XtraGrid.Views.Tile.TileViewItemCustomizeEventArgs e)
+        private void TileViewKanban_ItemCustomize(object? sender, DevExpress.XtraGrid.Views.Tile.TileViewItemCustomizeEventArgs e)
         {
             var task = tileViewKanban.GetRow(e.RowHandle) as TaskDto;
             if (task == null) return;
@@ -565,7 +565,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// Grid row click event - double click to edit
         /// </summary>
-        private void GridView1_RowClick(object sender, DevExpress.XtraGrid.Views.Grid.RowClickEventArgs e)
+        private void GridView1_RowClick(object? sender, DevExpress.XtraGrid.Views.Grid.RowClickEventArgs e)
         {
             if (e.Clicks == 2 && e.RowHandle >= 0)
             {

@@ -292,7 +292,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// New Project button click
         /// </summary>
-        private void btnNewProject_Click(object sender, EventArgs e)
+        private void btnNewProject_Click(object? sender, EventArgs e)
         {
             OpenProjectDetail(null); // null = new project
         }
@@ -300,7 +300,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// Search text changed
         /// </summary>
-        private void txtSearch_EditValueChanged(object sender, EventArgs e)
+        private void txtSearch_EditValueChanged(object? sender, EventArgs e)
         {
             ApplyFilters();
         }
@@ -308,7 +308,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// Clear filters button click
         /// </summary>
-        private void btnClearFilters_Click(object sender, EventArgs e)
+        private void btnClearFilters_Click(object? sender, EventArgs e)
         {
             txtSearch.Text = "";
             cmbStatusFilter.SelectedIndex = 0; // "All Status"
@@ -319,7 +319,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// Grid row click event
         /// </summary>
-        private void gridView1_RowClick(object sender, RowClickEventArgs e)
+        private void gridView1_RowClick(object? sender, RowClickEventArgs e)
         {
             // Double click to edit
             if (e.Clicks == 2 && e.RowHandle >= 0)
@@ -375,7 +375,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// Custom draw cell for Status column (colored badges)
         /// </summary>
-        private void gridView1_CustomDrawCell(object sender, DevExpress.XtraGrid.Views.Base.RowCellCustomDrawEventArgs e)
+        private void gridView1_CustomDrawCell(object? sender, DevExpress.XtraGrid.Views.Base.RowCellCustomDrawEventArgs e)
         {
             if (e.Column.FieldName != "Status") return;
 

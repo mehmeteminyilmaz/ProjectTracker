@@ -39,7 +39,7 @@ namespace ProjectTracker.UI.Forms.Login
         /// <summary>
         /// Handles form load event, sets initial focus
         /// </summary>
-        private void FrmLogin_Load(object sender, EventArgs e)
+        private void FrmLogin_Load(object? sender, EventArgs e)
         {
             txtUsername.Focus();
             
@@ -51,7 +51,7 @@ namespace ProjectTracker.UI.Forms.Login
         /// <summary>
         /// Handles Enter key press to trigger login
         /// </summary>
-        private void TxtInput_KeyDown(object sender, KeyEventArgs e)
+        private void TxtInput_KeyDown(object? sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
             {
@@ -65,7 +65,7 @@ namespace ProjectTracker.UI.Forms.Login
         /// Handles close button click event
         /// Closes the login form
         /// </summary>
-        private void btnClose_Click(object sender, EventArgs e)
+        private void btnClose_Click(object? sender, EventArgs e)
         {
             Application.Exit();
         }
@@ -74,7 +74,7 @@ namespace ProjectTracker.UI.Forms.Login
         /// Handles cancel button click event
         /// Exits the application
         /// </summary>
-        private void btnCancel_Click(object sender, EventArgs e)
+        private void btnCancel_Click(object? sender, EventArgs e)
         {
             Application.Exit();
         }
@@ -83,7 +83,7 @@ namespace ProjectTracker.UI.Forms.Login
         /// Handles login button click event
         /// Validates credentials and authenticates user
         /// </summary>
-        private async void btnLogin_Click(object sender, EventArgs e)
+        private async void btnLogin_Click(object? sender, EventArgs e)
         {
             try
             {
@@ -168,7 +168,7 @@ namespace ProjectTracker.UI.Forms.Login
         /// <summary>
         /// Handles form mouse down event for drag-to-move functionality
         /// </summary>
-        private void FrmLogin_MouseDown(object sender, MouseEventArgs e)
+        private void FrmLogin_MouseDown(object? sender, MouseEventArgs e)
         {
             _dragging = true;
             _dragCursorPoint = Cursor.Position;
@@ -178,7 +178,7 @@ namespace ProjectTracker.UI.Forms.Login
         /// <summary>
         /// Handles form mouse move event for drag-to-move functionality
         /// </summary>
-        private void FrmLogin_MouseMove(object sender, MouseEventArgs e)
+        private void FrmLogin_MouseMove(object? sender, MouseEventArgs e)
         {
             if (_dragging)
             {
@@ -190,7 +190,7 @@ namespace ProjectTracker.UI.Forms.Login
         /// <summary>
         /// Handles form mouse up event for drag-to-move functionality
         /// </summary>
-        private void FrmLogin_MouseUp(object sender, MouseEventArgs e)
+        private void FrmLogin_MouseUp(object? sender, MouseEventArgs e)
         {
             _dragging = false;
         }
@@ -199,7 +199,7 @@ namespace ProjectTracker.UI.Forms.Login
         /// Handles register link click event
         /// Navigates to registration form
         /// </summary>
-        private void lblRegisterLink_Click(object sender, EventArgs e)
+        private void lblRegisterLink_Click(object? sender, EventArgs e)
         {
             var registerForm = Program.ServiceProvider.GetRequiredService<FrmRegister>();
             registerForm.Show();

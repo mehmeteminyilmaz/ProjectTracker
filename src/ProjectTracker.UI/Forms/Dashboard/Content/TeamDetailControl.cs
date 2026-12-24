@@ -99,7 +99,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// Back button click
         /// </summary>
-        private void btnBack_Click(object sender, EventArgs e)
+        private void btnBack_Click(object? sender, EventArgs e)
         {
             var teamsContent = Program.ServiceProvider.GetRequiredService<TeamsContent>();
             ((FrmDashboard)this.ParentForm)?.LoadContent(teamsContent);
@@ -108,7 +108,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// Save button click
         /// </summary>
-        private async void btnSave_Click(object sender, EventArgs e)
+        private async void btnSave_Click(object? sender, EventArgs e)
         {
             try
             {
@@ -168,7 +168,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// Cancel button click
         /// </summary>
-        private void btnCancel_Click(object sender, EventArgs e)
+        private void btnCancel_Click(object? sender, EventArgs e)
         {
             btnBack_Click(sender, e);
         }
@@ -176,7 +176,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// Delete button click
         /// </summary>
-        private async void btnDelete_Click(object sender, EventArgs e)
+        private async void btnDelete_Click(object? sender, EventArgs e)
         {
             try
             {
@@ -208,7 +208,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// View Members button click
         /// </summary>
-        private void btnViewMembers_Click(object sender, EventArgs e)
+        private void btnViewMembers_Click(object? sender, EventArgs e)
         {
             if (!_editTeamId.HasValue)
             {
@@ -230,7 +230,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <summary>
         /// View Invitations button click
         /// </summary>
-        private void btnViewInvitations_Click(object sender, EventArgs e)
+        private void btnViewInvitations_Click(object? sender, EventArgs e)
         {
             if (!_editTeamId.HasValue)
             {

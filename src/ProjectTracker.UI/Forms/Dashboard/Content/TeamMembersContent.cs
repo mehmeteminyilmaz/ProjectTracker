@@ -148,7 +148,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         
         #region Role Editing
         
-        private async void RoleComboBox_EditValueChanged(object sender, EventArgs e)
+        private async void RoleComboBox_EditValueChanged(object? sender, EventArgs e)
         {
             try
             {
@@ -194,7 +194,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         
         #region Custom Drawing
         
-        private void GridView_CustomDrawCell(object sender, DevExpress.XtraGrid.Views.Base.RowCellCustomDrawEventArgs e)
+        private void GridView_CustomDrawCell(object? sender, DevExpress.XtraGrid.Views.Base.RowCellCustomDrawEventArgs e)
         {
             if (e.Column.FieldName == "Initials")
             {
