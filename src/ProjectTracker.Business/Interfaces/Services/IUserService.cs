@@ -66,5 +66,10 @@ namespace ProjectTracker.Business.Interfaces
         /// Update user profile (settings page)
         /// </summary>
         Task<UserDto> UpdateUserProfileAsync(int userId, UpdateUserDto dto);
+
+        /// <summary>
+        /// Change user password after verifying current password
+        /// </summary>
+        Task<bool> ChangePasswordAsync(int userId, string currentPassword, string newPassword);
     }
 }

@@ -372,5 +372,33 @@ namespace ProjectTracker.Business.Services
 
             return _mapper.Map<UserDto>(user);
         }
+
+        /// <summary>
+        /// Change user password after verifying current password
+        /// </summary>
+        public async Task<bool> ChangePasswordAsync(int userId, string currentPassword, string newPassword)
+        {
+            if (string.IsNullOrWhiteSpace(currentPassword))
+                throw new InvalidOperationException("Mevcut şifre zorunludur.");
+
+            if (string.IsNullOrWhiteSpace(newPassword) || newPassword.Length < 6)
+                throw new InvalidOperationException("Yeni şifre en az 6 karakter olmalıdır.");
+
+            var user = await _unitOfWork.Users.GetByIdAsync(userId);
+            if (user == null)
+                throw new InvalidOperationException("Kullanıcı bulunamadı.");
+
+            if (!BCrypt.Net.BCrypt.Verify(currentPassword, user.PasswordHash))
+                throw new InvalidOperationException("Mevcut şifreniz hatalı.");
+
+            if (BCrypt.Net.BCrypt.Verify(newPassword, user.PasswordHash))
+                throw new InvalidOperationException("Yeni şifre mevcut şifrenizle aynı olamaz.");
+
+            user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(newPassword, 11);
+            _unitOfWork.Users.Update(user);
+            await _unitOfWork.SaveChangesAsync();
+
+            return true;
+        }
     }
 }
