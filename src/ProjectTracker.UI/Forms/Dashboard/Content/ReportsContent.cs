@@ -431,8 +431,8 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         
         #region Chart Creation
         
-        // Chart layout constants
-        private const int ChartWidth = 510;
+        // Chart layout constants (responsive width)
+        private int ChartWidth => Math.Max(460, (pnlChartsContainer.ClientSize.Width - (ChartMargin * 3) - 24) / 2);
         private const int ChartHeight = 350;
         private const int ChartMargin = 20;
         private int _currentChartRow = 0;

@@ -1,4 +1,4 @@
-﻿using Octokit;
+using Octokit;
 using ProjectTracker.Business.DTOs;
 using ProjectTracker.Business.Interfaces;
 using ProjectTracker.UI.Helpers;
@@ -143,6 +143,32 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             _pnlSecuritySection.Controls.Add(_btnChangePassword);
 
             pnlContent.Controls.Add(_pnlSecuritySection);
+
+            // Modern kart kenarlığı ve responsive genişlik
+            lblTitle.Text = "Kullanıcı Ayarları";
+            lblProfileTitle.Text = "Profil Bilgileri";
+            btnSaveChanges.Text = "Değişiklikleri Kaydet";
+            btnToggleToken.Text = "Göster";
+            btnToggleToken.Width = 65;
+
+            var cards = new Control[] { pnlProfileSection, pnlGitHubSection, _pnlSecuritySection };
+            foreach (var c in cards)
+            {
+                FormStyleHelper.ApplyModernCardStyle(c, 8);
+                c.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            }
+
+            void StretchCards()
+            {
+                int w = Math.Max(620, Math.Min(920, pnlContent.ClientSize.Width - 40));
+                foreach (var c in cards)
+                {
+                    c.Width = w;
+                    c.Invalidate();
+                }
+            }
+            pnlContent.Resize += (s, e) => StretchCards();
+            this.Load += (s, e) => StretchCards();
         }
 
         /// <summary>
@@ -172,7 +198,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         {
             _isTokenVisible = !_isTokenVisible;
             txtGitHubToken.Properties.UseSystemPasswordChar = !_isTokenVisible;
-            btnToggleToken.Text = _isTokenVisible ? "🙈" : "👁️";
+            btnToggleToken.Text = _isTokenVisible ? "Gizle" : "Göster";
         }
 
         #endregion
@@ -419,7 +445,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             try
             {
                 btnSaveChanges.Enabled = false;
-                btnSaveChanges.Text = "💾 Kaydediliyor...";
+                btnSaveChanges.Text = "Kaydediliyor...";
 
                 var userId = _currentUserService.CurrentUserId;
 
@@ -468,7 +494,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             finally
             {
                 btnSaveChanges.Enabled = true;
-                btnSaveChanges.Text = "💾 Değişiklikleri Kaydet";
+                btnSaveChanges.Text = "Değişiklikleri Kaydet";
             }
         }
 

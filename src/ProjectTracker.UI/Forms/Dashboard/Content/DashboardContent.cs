@@ -48,6 +48,9 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             // Setup card shadows
             SetupCardShadows();
 
+            // Responsive layout on resize / maximize
+            SetupResponsiveLayout();
+
             // Setup grid
             SetupGrid();
 
@@ -73,6 +76,32 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             {
                 card.Paint += Card_Paint;
             }
+        }
+
+        private void SetupResponsiveLayout()
+        {
+            pnlWelcomeHeader.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            pnlKPIContainer.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            pnlActivitiesHeader.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            gridRecentActivities.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+
+            void LayoutKpiCards()
+            {
+                int gap = 16;
+                int available = pnlKPIContainer.ClientSize.Width - (gap * 3);
+                if (available < 400) return;
+                int cardW = available / 4;
+                var cards = new[] { pnlCardProjects, pnlCardTasks, pnlCardTeam, pnlCardCompletion };
+                for (int i = 0; i < cards.Length; i++)
+                {
+                    cards[i].Left = i * (cardW + gap);
+                    cards[i].Width = cardW;
+                    cards[i].Invalidate();
+                }
+            }
+
+            pnlKPIContainer.Resize += (s, e) => LayoutKpiCards();
+            this.Load += (s, e) => LayoutKpiCards();
         }
 
         /// <summary>
