@@ -211,8 +211,8 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         // --- Event Handlers ---
         private void BtnClearFilters_Click(object? sender, EventArgs e)
         {
-            txtSearch.Text = "";
-            cmbProjectFilter.SelectedIndex = 0; // Reset to "All Projects"
+            txtSearch.EditValue = null;
+            cmbProjectFilter.SelectedIndex = 0;
             cmbPriorityFilter.SelectedIndex = 0;
         }
 

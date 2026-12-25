@@ -245,9 +245,18 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
 
             // Status filter
             string statusFilter = cmbStatusFilter.Text;
-            if (!string.IsNullOrEmpty(statusFilter) && statusFilter != "All Status")
+            if (!string.IsNullOrEmpty(statusFilter) && statusFilter != "Tüm Durumlar" && statusFilter != "All Status")
             {
-                if (Enum.TryParse<ProjectStatus>(statusFilter.Replace(" ", ""), out var status))
+                string mappedStatus = statusFilter switch
+                {
+                    "Planlandı" or "Planning" => "Planned",
+                    "Aktif" => "Active",
+                    "Beklemede" or "On Hold" => "OnHold",
+                    "Tamamlandı" => "Completed",
+                    "İptal Edildi" => "Cancelled",
+                    _ => statusFilter.Replace(" ", "")
+                };
+                if (Enum.TryParse<ProjectStatus>(mappedStatus, out var status))
                 {
                     _filteredProjects = _filteredProjects
                         .Where(p => p.Status == status)
@@ -257,9 +266,17 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
 
             // Priority filter
             string priorityFilter = cmbPriorityFilter.Text;
-            if (!string.IsNullOrEmpty(priorityFilter) && priorityFilter != "All Priority")
+            if (!string.IsNullOrEmpty(priorityFilter) && priorityFilter != "Tüm Öncelikler" && priorityFilter != "All Priority")
             {
-                if (Enum.TryParse<Priority>(priorityFilter, out var priority))
+                string mappedPriority = priorityFilter switch
+                {
+                    "Kritik" => "Critical",
+                    "Yüksek" => "High",
+                    "Orta" => "Medium",
+                    "Düşük" => "Low",
+                    _ => priorityFilter
+                };
+                if (Enum.TryParse<Priority>(mappedPriority, out var priority))
                 {
                     _filteredProjects = _filteredProjects
                         .Where(p => p.Priority == priority)
@@ -311,9 +328,9 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// </summary>
         private void btnClearFilters_Click(object? sender, EventArgs e)
         {
-            txtSearch.Text = "";
-            cmbStatusFilter.SelectedIndex = 0; // "All Status"
-            cmbPriorityFilter.SelectedIndex = 0; // "All Priority"
+            txtSearch.EditValue = null;
+            cmbStatusFilter.SelectedIndex = 0;
+            cmbPriorityFilter.SelectedIndex = 0;
             ApplyFilters();
         }
 

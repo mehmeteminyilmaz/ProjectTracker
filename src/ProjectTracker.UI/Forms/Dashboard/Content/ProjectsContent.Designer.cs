@@ -173,7 +173,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             cmbPriorityFilter.Properties.Appearance.Options.UseForeColor = true;
             cmbPriorityFilter.Properties.AutoHeight = false;
             cmbPriorityFilter.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            cmbPriorityFilter.Properties.Items.AddRange(new object[] { "All Priority", "Critical", "High", "Medium", "Low" });
+            cmbPriorityFilter.Properties.Items.AddRange(new object[] { "Tüm Öncelikler", "Kritik", "Yüksek", "Orta", "Düşük" });
             cmbPriorityFilter.Properties.NullText = "Tüm Öncelikler";
             cmbPriorityFilter.Size = new Size(160, 30);
             cmbPriorityFilter.TabIndex = 2;
@@ -190,14 +190,14 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             cmbStatusFilter.Properties.Appearance.Options.UseForeColor = true;
             cmbStatusFilter.Properties.AutoHeight = false;
             cmbStatusFilter.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            cmbStatusFilter.Properties.Items.AddRange(new object[] { "All Status", "Planning", "Active", "On Hold", "Completed", "Cancelled" });
+            cmbStatusFilter.Properties.Items.AddRange(new object[] { "Tüm Durumlar", "Planlandı", "Aktif", "Beklemede", "Tamamlandı", "İptal Edildi" });
             cmbStatusFilter.Properties.NullText = "Tüm Durumlar";
             cmbStatusFilter.Size = new Size(160, 30);
             cmbStatusFilter.TabIndex = 1;
             // 
             // txtSearch
             // 
-            txtSearch.EditValue = "";
+            txtSearch.EditValue = null;
             txtSearch.Location = new Point(15, 15);
             txtSearch.Name = "txtSearch";
             txtSearch.Properties.Appearance.BackColor = Color.FromArgb(30, 42, 58);
@@ -208,7 +208,9 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             txtSearch.Properties.Appearance.Options.UseForeColor = true;
             txtSearch.Properties.AutoHeight = false;
             txtSearch.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple;
-            txtSearch.Properties.NullText = "🔍 Proje ara...";
+            txtSearch.Properties.NullText = "Proje ara...";
+            txtSearch.Properties.NullValuePrompt = "Proje ara...";
+            txtSearch.Properties.NullValuePromptShowForEmptyValue = true;
             txtSearch.Size = new Size(300, 30);
             txtSearch.TabIndex = 0;
             txtSearch.EditValueChanged += txtSearch_EditValueChanged;

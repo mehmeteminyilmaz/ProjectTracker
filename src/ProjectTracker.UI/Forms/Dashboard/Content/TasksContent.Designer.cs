@@ -202,7 +202,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             cmbPriorityFilter.Properties.AutoHeight = false;
             cmbPriorityFilter.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple;
             cmbPriorityFilter.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            cmbPriorityFilter.Properties.Items.AddRange(new object[] { "All Priority", "Critical", "High", "Medium", "Low" });
+            cmbPriorityFilter.Properties.Items.AddRange(new object[] { "Tüm Öncelikler", "Kritik", "Yüksek", "Orta", "Düşük" });
             cmbPriorityFilter.Properties.NullText = "Tüm Öncelikler";
             cmbPriorityFilter.Size = new Size(160, 30);
             cmbPriorityFilter.TabIndex = 2;
