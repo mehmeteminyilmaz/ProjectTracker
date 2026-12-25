@@ -279,13 +279,13 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             lblGitHubUsername.Appearance.Options.UseForeColor = true;
             lblGitHubUsername.Location = new Point(20, 55);
             lblGitHubUsername.Name = "lblGitHubUsername";
-            lblGitHubUsername.Size = new Size(110, 20);
+            lblGitHubUsername.Size = new Size(148, 20);
             lblGitHubUsername.TabIndex = 1;
             lblGitHubUsername.Text = "GitHub Kullanıcı Adı:";
             // 
             // txtGitHubUsername
             // 
-            txtGitHubUsername.Location = new Point(140, 52);
+            txtGitHubUsername.Location = new Point(175, 52);
             txtGitHubUsername.Name = "txtGitHubUsername";
             txtGitHubUsername.Properties.Appearance.BackColor = Color.FromArgb(30, 42, 58);
             txtGitHubUsername.Properties.Appearance.BorderColor = Color.FromArgb(51, 65, 85);
@@ -307,13 +307,13 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             lblGitHubToken.Appearance.Options.UseForeColor = true;
             lblGitHubToken.Location = new Point(20, 95);
             lblGitHubToken.Name = "lblGitHubToken";
-            lblGitHubToken.Size = new Size(110, 20);
+            lblGitHubToken.Size = new Size(148, 20);
             lblGitHubToken.TabIndex = 3;
             lblGitHubToken.Text = "GitHub Token:";
             // 
             // txtGitHubToken
             // 
-            txtGitHubToken.Location = new Point(140, 92);
+            txtGitHubToken.Location = new Point(175, 92);
             txtGitHubToken.Name = "txtGitHubToken";
             txtGitHubToken.Properties.Appearance.BackColor = Color.FromArgb(30, 42, 58);
             txtGitHubToken.Properties.Appearance.BorderColor = Color.FromArgb(51, 65, 85);
@@ -336,7 +336,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             btnToggleToken.Appearance.Options.UseBackColor = true;
             btnToggleToken.Appearance.Options.UseBorderColor = true;
             btnToggleToken.Appearance.Options.UseForeColor = true;
-            btnToggleToken.Location = new Point(515, 90);
+            btnToggleToken.Location = new Point(550, 90);
             btnToggleToken.Name = "btnToggleToken";
             btnToggleToken.Size = new Size(45, 32);
             btnToggleToken.TabIndex = 5;
@@ -349,7 +349,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             lblTokenStatus.Appearance.Options.UseFont = true;
             lblTokenStatus.Appearance.Options.UseForeColor = true;
             lblTokenStatus.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblTokenStatus.Location = new Point(140, 130);
+            lblTokenStatus.Location = new Point(175, 130);
             lblTokenStatus.Name = "lblTokenStatus";
             lblTokenStatus.Size = new Size(300, 20);
             lblTokenStatus.TabIndex = 6;

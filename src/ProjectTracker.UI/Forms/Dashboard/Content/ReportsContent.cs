@@ -155,10 +155,21 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         /// <param name="valueColor">Color for the value</param>
         private void ApplyKPICardColors(PanelControl card, LabelControl value, LabelControl title, Color valueColor)
         {
+            card.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            card.LookAndFeel.UseDefaultLookAndFeel = false;
+            card.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Flat;
             card.Appearance.BackColor = ColorPalette.BackgroundSlateDark;
             card.Appearance.BorderColor = ColorPalette.BorderSlate;
+            card.Appearance.Options.UseBackColor = true;
+            card.Appearance.Options.UseBorderColor = true;
+
             value.Appearance.ForeColor = valueColor;
+            value.Appearance.Options.UseForeColor = true;
+
             title.Appearance.ForeColor = ColorPalette.TextSecondary;
+            title.Appearance.Options.UseForeColor = true;
+
+            FormStyleHelper.ApplyModernCardStyle(card, 8);
         }
         
         /// <summary>

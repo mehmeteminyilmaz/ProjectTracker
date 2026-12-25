@@ -167,7 +167,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             // 
             // progressCompletion
             // 
-            progressCompletion.Location = new Point(16, 84);
+            progressCompletion.Location = new Point(16, 94);
             progressCompletion.Name = "progressCompletion";
             progressCompletion.Properties.Appearance.BackColor = Color.FromArgb(51, 65, 85);
             progressCompletion.Properties.Appearance.ForeColor = Color.FromArgb(91, 141, 239);
@@ -183,7 +183,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             lblCard4Label.Appearance.Options.UseFont = true;
             lblCard4Label.Appearance.Options.UseForeColor = true;
             lblCard4Label.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblCard4Label.Location = new Point(16, 56);
+            lblCard4Label.Location = new Point(16, 64);
             lblCard4Label.Name = "lblCard4Label";
             lblCard4Label.Size = new Size(200, 20);
             lblCard4Label.TabIndex = 2;
@@ -194,9 +194,9 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             lblCard4Value.Appearance.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblCard4Value.Appearance.Options.UseFont = true;
             lblCard4Value.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblCard4Value.Location = new Point(56, 16);
+            lblCard4Value.Location = new Point(56, 12);
             lblCard4Value.Name = "lblCard4Value";
-            lblCard4Value.Size = new Size(100, 32);
+            lblCard4Value.Size = new Size(160, 44);
             lblCard4Value.TabIndex = 1;
             lblCard4Value.Text = "87%";
             // 
@@ -233,7 +233,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             lblCard3Trend.Appearance.Options.UseFont = true;
             lblCard3Trend.Appearance.Options.UseForeColor = true;
             lblCard3Trend.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblCard3Trend.Location = new Point(16, 84);
+            lblCard3Trend.Location = new Point(16, 92);
             lblCard3Trend.Name = "lblCard3Trend";
             lblCard3Trend.Size = new Size(150, 18);
             lblCard3Trend.TabIndex = 3;
@@ -246,7 +246,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             lblCard3Label.Appearance.Options.UseFont = true;
             lblCard3Label.Appearance.Options.UseForeColor = true;
             lblCard3Label.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblCard3Label.Location = new Point(16, 56);
+            lblCard3Label.Location = new Point(16, 64);
             lblCard3Label.Name = "lblCard3Label";
             lblCard3Label.Size = new Size(200, 20);
             lblCard3Label.TabIndex = 2;
@@ -257,9 +257,9 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             lblCard3Value.Appearance.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblCard3Value.Appearance.Options.UseFont = true;
             lblCard3Value.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblCard3Value.Location = new Point(56, 16);
+            lblCard3Value.Location = new Point(56, 12);
             lblCard3Value.Name = "lblCard3Value";
-            lblCard3Value.Size = new Size(100, 32);
+            lblCard3Value.Size = new Size(160, 44);
             lblCard3Value.TabIndex = 1;
             lblCard3Value.Text = "12";
             // 
@@ -296,7 +296,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             lblCard2Trend.Appearance.Options.UseFont = true;
             lblCard2Trend.Appearance.Options.UseForeColor = true;
             lblCard2Trend.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblCard2Trend.Location = new Point(16, 84);
+            lblCard2Trend.Location = new Point(16, 92);
             lblCard2Trend.Name = "lblCard2Trend";
             lblCard2Trend.Size = new Size(150, 18);
             lblCard2Trend.TabIndex = 3;
@@ -309,7 +309,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             lblCard2Label.Appearance.Options.UseFont = true;
             lblCard2Label.Appearance.Options.UseForeColor = true;
             lblCard2Label.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblCard2Label.Location = new Point(16, 56);
+            lblCard2Label.Location = new Point(16, 64);
             lblCard2Label.Name = "lblCard2Label";
             lblCard2Label.Size = new Size(200, 20);
             lblCard2Label.TabIndex = 2;
@@ -320,9 +320,9 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             lblCard2Value.Appearance.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblCard2Value.Appearance.Options.UseFont = true;
             lblCard2Value.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblCard2Value.Location = new Point(56, 16);
+            lblCard2Value.Location = new Point(56, 12);
             lblCard2Value.Name = "lblCard2Value";
-            lblCard2Value.Size = new Size(100, 32);
+            lblCard2Value.Size = new Size(160, 44);
             lblCard2Value.TabIndex = 1;
             lblCard2Value.Text = "156";
             // 
@@ -359,7 +359,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             lblCard1Trend.Appearance.Options.UseFont = true;
             lblCard1Trend.Appearance.Options.UseForeColor = true;
             lblCard1Trend.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblCard1Trend.Location = new Point(16, 84);
+            lblCard1Trend.Location = new Point(16, 92);
             lblCard1Trend.Name = "lblCard1Trend";
             lblCard1Trend.Size = new Size(150, 18);
             lblCard1Trend.TabIndex = 3;
@@ -372,7 +372,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             lblCard1Label.Appearance.Options.UseFont = true;
             lblCard1Label.Appearance.Options.UseForeColor = true;
             lblCard1Label.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblCard1Label.Location = new Point(16, 56);
+            lblCard1Label.Location = new Point(16, 64);
             lblCard1Label.Name = "lblCard1Label";
             lblCard1Label.Size = new Size(200, 20);
             lblCard1Label.TabIndex = 2;
@@ -383,9 +383,9 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             lblCard1Value.Appearance.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblCard1Value.Appearance.Options.UseFont = true;
             lblCard1Value.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
-            lblCard1Value.Location = new Point(56, 16);
+            lblCard1Value.Location = new Point(56, 12);
             lblCard1Value.Name = "lblCard1Value";
-            lblCard1Value.Size = new Size(100, 32);
+            lblCard1Value.Size = new Size(160, 44);
             lblCard1Value.TabIndex = 1;
             lblCard1Value.Text = "24";
             // 
@@ -555,13 +555,13 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             colActivityIcon.AppearanceHeader.ForeColor = Color.FromArgb(180, 190, 200);
             colActivityIcon.AppearanceHeader.Options.UseFont = true;
             colActivityIcon.AppearanceHeader.Options.UseForeColor = true;
-            colActivityIcon.Caption = "";
+            colActivityIcon.Caption = "Simge";
             colActivityIcon.FieldName = "Icon";
             colActivityIcon.Name = "colActivityIcon";
             colActivityIcon.OptionsColumn.AllowEdit = false;
             colActivityIcon.Visible = true;
             colActivityIcon.VisibleIndex = 0;
-            colActivityIcon.Width = 40;
+            colActivityIcon.Width = 55;
             // 
             // colActivityDescription
             // 

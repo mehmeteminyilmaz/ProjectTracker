@@ -57,11 +57,11 @@ namespace ProjectTracker.Business.DTOs
         private string GetRelativeTime()
         {
             var diff = DateTime.Now - PerformedAt;
-            if (diff.TotalMinutes < 1) return "just now";
-            if (diff.TotalMinutes < 60) return $"{(int)diff.TotalMinutes} min ago";
-            if (diff.TotalHours < 24) return $"{(int)diff.TotalHours} hours ago";
-            if (diff.TotalDays < 7) return $"{(int)diff.TotalDays} days ago";
-            return PerformedAt.ToString("dd MMM yyyy");
+            if (diff.TotalMinutes < 1) return "az önce";
+            if (diff.TotalMinutes < 60) return $"{(int)diff.TotalMinutes} dk önce";
+            if (diff.TotalHours < 24) return $"{(int)diff.TotalHours} saat önce";
+            if (diff.TotalDays < 7) return $"{(int)diff.TotalDays} gün önce";
+            return PerformedAt.ToString("dd.MM.yyyy");
         }
     }
 }

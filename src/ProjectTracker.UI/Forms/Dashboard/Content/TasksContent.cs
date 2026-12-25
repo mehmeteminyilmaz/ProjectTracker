@@ -152,12 +152,12 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
 
                 // Add project names to ComboBox
                 cmbProjectFilter.Properties.Items.Clear();
-                cmbProjectFilter.Properties.Items.Add("All Projects");
+                cmbProjectFilter.Properties.Items.Add("Tüm Projeler");
                 foreach (var project in _userProjects)
                 {
                     cmbProjectFilter.Properties.Items.Add(project.ProjectName);
                 }
-                cmbProjectFilter.SelectedIndex = 0; // Default to "All Projects"
+                cmbProjectFilter.SelectedIndex = 0; // Default to "Tüm Projeler"
             }
             catch (Exception ex)
             {
@@ -181,24 +181,24 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             }
 
             // Project Filter
-            if (cmbProjectFilter.SelectedIndex > 0 && cmbProjectFilter.Text != "All Projects")
+            if (cmbProjectFilter.SelectedIndex > 0 && cmbProjectFilter.Text != "Tüm Projeler" && cmbProjectFilter.Text != "All Projects")
             {
                 string selectedProjectName = cmbProjectFilter.Text;
                 filtered = filtered.Where(t => t.ProjectName == selectedProjectName);
             }
 
             // Priority Filter
-            if (cmbPriorityFilter.SelectedIndex > 0 && cmbPriorityFilter.Text != "All Priority")
+            if (cmbPriorityFilter.SelectedIndex > 0 && cmbPriorityFilter.Text != "All Priority" && cmbPriorityFilter.Text != "Tüm Öncelikler")
             {
                 string priorityValue = cmbPriorityFilter.Text;
-                filtered = filtered.Where(t => t.Priority == priorityValue);
+                filtered = filtered.Where(t => t.Priority == priorityValue || TurkishTextHelper.TranslatePriority(t.Priority) == priorityValue);
             }
 
             var resultList = filtered.ToList();
 
             // Update Grid
             grdTasks.DataSource = resultList;
-            lblRecordCount.Text = $"Showing {resultList.Count} of {_allTasks.Count} tasks";
+            lblRecordCount.Text = $"Toplam {_allTasks.Count} görevden {resultList.Count} tanesi gösteriliyor";
 
             // Update Kanban if visible
             if (_isKanbanView)
@@ -272,11 +272,11 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
                     // YETKİ KONTROLÜ: Developer task silemez
                     if (SessionManager.IsDeveloper)
                     {
-                        FormStyleHelper.ShowWarning("You don't have permission to delete tasks.");
+                        FormStyleHelper.ShowWarning("Görev silme yetkiniz bulunmuyor.");
                         return;
                     }
 
-                    if (FormStyleHelper.ShowQuestion($"Are you sure you want to delete '{task.TaskName}'?"))
+                    if (FormStyleHelper.ShowQuestion($"'{task.TaskName}' görevini silmek istediğinize emin misiniz?"))
                     {
                         await _taskService.DeleteTaskAsync(task.TaskId);
                         await LoadDataAsync();
@@ -296,15 +296,18 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             {
                 e.Appearance.DrawBackground(e.Cache, e.Bounds);
                 string status = e.CellValue?.ToString() ?? "";
-                Color color = status == "Done" ? Color.ForestGreen :
-                              status == "InProgress" ? Color.Orange :
-                              status == "ToDo" ? Color.Gray : Color.Red;
+                Color color = (status == "Completed" || status == "Done") ? ColorPalette.SuccessGreen :
+                              status == "InProgress" ? ColorPalette.WarningAmber :
+                              (status == "Pending" || status == "ToDo") ? ColorPalette.AccentRoyalBlue :
+                              ColorPalette.DangerRed;
+
+                string statusTr = TurkishTextHelper.TranslateStatus(status);
 
                 // Draw badge (Circle)
-                e.Cache.FillEllipse(color, new Rectangle(e.Bounds.X + 5, e.Bounds.Y + 8, 10, 10));
+                e.Cache.FillEllipse(color, new Rectangle(e.Bounds.X + 6, e.Bounds.Y + (e.Bounds.Height - 10) / 2, 10, 10));
 
-                // Draw text
-                e.Appearance.DrawString(e.Cache, status, new Rectangle(e.Bounds.X + 20, e.Bounds.Y, e.Bounds.Width - 20, e.Bounds.Height));
+                // Draw Turkish text
+                e.Appearance.DrawString(e.Cache, statusTr, new Rectangle(e.Bounds.X + 22, e.Bounds.Y, e.Bounds.Width - 22, e.Bounds.Height));
 
                 e.Handled = true;
             }
@@ -312,9 +315,11 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             {
                 string priority = e.CellValue?.ToString() ?? "";
                 Color color = ColorPalette.GetPriorityColor(Enum.TryParse<Priority>(priority, out var p) ? p : Priority.Medium);
+                string priorityTr = TurkishTextHelper.TranslatePriority(priority);
 
                 e.Appearance.DrawBackground(e.Cache, e.Bounds);
-                e.Cache.DrawString(priority, e.Appearance.Font, new SolidBrush(color), e.Bounds, e.Appearance.GetStringFormat());
+                using var brush = new SolidBrush(color);
+                e.Cache.DrawString(priorityTr, e.Appearance.Font, brush, e.Bounds, e.Appearance.GetStringFormat());
                 e.Handled = true;
             }
         }
@@ -530,7 +535,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             elements.Add(titleElement);
 
             // Bottom: Priority + Due Date
-            var bottomText = task.Priority;
+            var bottomText = TurkishTextHelper.TranslatePriority(task.Priority);
             if (task.DueDate.HasValue)
             {
                 bottomText += "  •  " + task.DueDate.Value.ToString("dd MMM");

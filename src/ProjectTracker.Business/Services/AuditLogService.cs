@@ -142,7 +142,7 @@ namespace ProjectTracker.Business.Services
                 {
                     LogId = log.LogId,
                     UserId = log.PerformedByUserId ?? 0,
-                    UserName = user?.FullName ?? "System",
+                    UserName = user?.FullName ?? "Sistem",
                     ActionType = log.Action,
                     PerformedAt = log.PerformedAt
                 };
@@ -162,7 +162,7 @@ namespace ProjectTracker.Business.Services
             {
                 case "Tasks":
                     var task = await _unitOfWork.Tasks.GetByIdAsync(log.RecordId);
-                    activity.TargetName = task?.TaskName ?? $"Task #{log.RecordId}";
+                    activity.TargetName = task?.TaskName ?? $"Görev #{log.RecordId}";
                     if (task != null)
                     {
                         var project = await _unitOfWork.Projects.GetByIdAsync(task.ProjectId);
@@ -175,7 +175,7 @@ namespace ProjectTracker.Business.Services
 
                 case "Projects":
                     var proj = await _unitOfWork.Projects.GetByIdAsync(log.RecordId);
-                    activity.TargetName = proj?.ProjectName ?? $"Project #{log.RecordId}";
+                    activity.TargetName = proj?.ProjectName ?? $"Proje #{log.RecordId}";
                     activity.ProjectName = proj?.ProjectName;
                     activity.TeamId = proj?.TeamId;
                     activity.Icon = GetProjectIcon(log.Action);
@@ -184,7 +184,7 @@ namespace ProjectTracker.Business.Services
 
                 case "Teams":
                     var team = await _unitOfWork.Teams.GetByIdAsync(log.RecordId);
-                    activity.TargetName = team?.TeamName ?? $"Team #{log.RecordId}";
+                    activity.TargetName = team?.TeamName ?? $"Takım #{log.RecordId}";
                     activity.TeamId = log.RecordId;
                     activity.Icon = GetTeamIcon(log.Action);
                     activity.ActionDescription = GetTeamActionDescription(log.Action);
@@ -211,15 +211,15 @@ namespace ProjectTracker.Business.Services
 
         private string GetTaskActionDescription(string action) => action switch
         {
-            "TaskCompleted" => "completed task",
-            "TaskCreated" => "created task",
-            "TaskAssigned" => "assigned task",
-            "TaskUnassigned" => "unassigned task",
-            "TaskDeleted" => "deleted task",
-            "TaskStatusChanged" => "changed task status",
-            "TaskPriorityChanged" => "changed task priority",
-            "TaskUpdated" => "updated task",
-            _ => "modified task"
+            "TaskCompleted" => "görevi tamamladı",
+            "TaskCreated" => "yeni görev oluşturdu",
+            "TaskAssigned" => "görevi atadı",
+            "TaskUnassigned" => "görev atamasını kaldırdı",
+            "TaskDeleted" => "görevi sildi",
+            "TaskStatusChanged" => "görev durumunu değiştirdi",
+            "TaskPriorityChanged" => "görev önceliğini değiştirdi",
+            "TaskUpdated" => "görevi güncelledi",
+            _ => "görevi düzenledi"
         };
 
         private string GetProjectIcon(string action) => action switch
@@ -233,12 +233,12 @@ namespace ProjectTracker.Business.Services
 
         private string GetProjectActionDescription(string action) => action switch
         {
-            "ProjectCompleted" => "completed project",
-            "ProjectCreated" => "created project",
-            "ProjectDeleted" => "deleted project",
-            "ProjectStatusChanged" => "changed project status",
-            "ProjectUpdated" => "updated project",
-            _ => "modified project"
+            "ProjectCompleted" => "projeyi tamamladı",
+            "ProjectCreated" => "yeni proje oluşturdu",
+            "ProjectDeleted" => "projeyi sildi",
+            "ProjectStatusChanged" => "proje durumunu değiştirdi",
+            "ProjectUpdated" => "projeyi güncelledi",
+            _ => "projeyi düzenledi"
         };
 
         private string GetTeamIcon(string action) => action switch
@@ -252,12 +252,12 @@ namespace ProjectTracker.Business.Services
 
         private string GetTeamActionDescription(string action) => action switch
         {
-            "TeamCreated" => "created team",
-            "TeamUpdated" => "updated team",
-            "TeamDeleted" => "deleted team",
-            "MemberAdded" => "added member to team",
-            "MemberRemoved" => "removed member from team",
-            "MemberRoleChanged" => "changed member role",
+            "TeamCreated" => "yeni takım oluşturdu",
+            "TeamUpdated" => "takımı güncelledi",
+            "TeamDeleted" => "takımı sildi",
+            "MemberAdded" => "takıma üye ekledi",
+            "MemberRemoved" => "takımdan üye çıkardı",
+            "MemberRoleChanged" => "üye rolünü değiştirdi",
             _ => "modified team"
         };
     }

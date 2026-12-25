@@ -91,7 +91,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
 
             DevExpress.XtraEditors.LabelControl MakeLabel(string text, int y)
             {
-                var lbl = new DevExpress.XtraEditors.LabelControl { Text = text, Location = new Point(20, y), Size = new Size(115, 20) };
+                var lbl = new DevExpress.XtraEditors.LabelControl { Text = text, Location = new Point(20, y), Size = new Size(148, 20) };
                 lbl.Appearance.Font = new Font("Segoe UI", 9F);
                 lbl.Appearance.ForeColor = Color.FromArgb(203, 213, 225);
                 lbl.Appearance.Options.UseFont = true;
@@ -101,7 +101,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
 
             DevExpress.XtraEditors.TextEdit MakePassInput(string name, int y)
             {
-                var txt = new DevExpress.XtraEditors.TextEdit { Name = name, Location = new Point(140, y - 3), Size = new Size(420, 28) };
+                var txt = new DevExpress.XtraEditors.TextEdit { Name = name, Location = new Point(175, y - 3), Size = new Size(420, 28) };
                 txt.Properties.Appearance.BackColor = Color.FromArgb(30, 42, 58);
                 txt.Properties.Appearance.BorderColor = Color.FromArgb(51, 65, 85);
                 txt.Properties.Appearance.ForeColor = Color.White;
@@ -122,7 +122,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             {
                 Name = "btnChangePassword",
                 Text = "Şifreyi Güncelle",
-                Location = new Point(140, 178),
+                Location = new Point(175, 178),
                 Size = new Size(160, 34),
                 ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
             };
@@ -147,9 +147,21 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             // Modern kart kenarlığı ve responsive genişlik
             lblTitle.Text = "Kullanıcı Ayarları";
             lblProfileTitle.Text = "Profil Bilgileri";
+            lblGitHubTitle.Text = "GitHub Entegrasyonu";
             btnSaveChanges.Text = "Değişiklikleri Kaydet";
             btnToggleToken.Text = "Göster";
             btnToggleToken.Width = 65;
+
+            // Tüm kartlardaki inputları 175px dikey çizgisine hizala
+            txtFullName.Left = 175;
+            txtEmail.Left = 175;
+            txtDepartment.Left = 175;
+            txtGitHubUsername.Left = 175;
+            txtGitHubToken.Left = 175;
+            btnToggleToken.Left = txtGitHubToken.Right + 8;
+            lblTokenStatus.Left = 175;
+            btnValidateToken.Left = 175;
+            _btnDeleteToken.Left = btnValidateToken.Right + 10;
 
             var cards = new Control[] { pnlProfileSection, pnlGitHubSection, _pnlSecuritySection };
             foreach (var c in cards)
