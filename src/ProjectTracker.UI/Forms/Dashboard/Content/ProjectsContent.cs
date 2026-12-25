@@ -282,7 +282,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         {
             int showing = _filteredProjects?.Count ?? 0;
             int total = _allProjects?.Count ?? 0;
-            lblRecordCount.Text = $"Showing {showing} of {total} projects";
+            lblRecordCount.Text = $"Toplam {total} projeden {showing} tanesi gösteriliyor";
         }
 
         #endregion
@@ -419,8 +419,8 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
                 e.Graphics.FillEllipse(brush, circleX, circleY, circleSize, circleSize);
             }
 
-            // Draw text
-            string statusText = project.Status.ToString();
+            // Draw text (Turkish)
+            string statusText = TurkishTextHelper.TranslateStatus(project.Status.ToString());
             using (var brush = new SolidBrush(badgeColor))
             using (var font = new Font("Segoe UI", 8.5f, FontStyle.Bold))
             {

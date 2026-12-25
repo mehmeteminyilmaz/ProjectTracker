@@ -60,7 +60,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             // Header
             var lblTitle = new LabelControl
             {
-                Text = "✨ Yapay Zeka Asistanı (Gemini Ücretsiz Katman)",
+                Text = "Yapay Zeka Asistanı (Gemini Ücretsiz Katman)",
                 Location = new Point(0, 4),
                 AutoSizeMode = LabelAutoSizeMode.None,
                 Size = new Size(760, 32)
@@ -95,26 +95,25 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             var pnlConfig = new PanelControl
             {
                 Location = new Point(0, 92),
-                Size = new Size(1120, 64),
+                Size = new Size(980, 64),
                 Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
                 BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
             };
-            pnlConfig.Appearance.BackColor = ColorPalette.BackgroundSlateDark;
-            pnlConfig.Appearance.Options.UseBackColor = true;
+            FormStyleHelper.ApplyModernCardStyle(pnlConfig, 8);
             Controls.Add(pnlConfig);
 
             var lblKey = new LabelControl
             {
                 Text = "Gemini API Anahtarı:",
-                Location = new Point(16, 22),
+                Location = new Point(14, 22),
                 ForeColor = ColorPalette.TextSecondary
             };
             pnlConfig.Controls.Add(lblKey);
 
             _txtApiKey = new TextEdit
             {
-                Location = new Point(148, 18),
-                Size = new Size(340, 26)
+                Location = new Point(142, 18),
+                Size = new Size(220, 26)
             };
             _txtApiKey.Properties.PasswordChar = '*';
             _txtApiKey.Properties.NullText = "aistudio.google.com/apikey adresinden ücretsiz alın...";
@@ -124,15 +123,15 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             var lblModel = new LabelControl
             {
                 Text = "Model:",
-                Location = new Point(500, 22),
+                Location = new Point(372, 22),
                 ForeColor = ColorPalette.TextSecondary
             };
             pnlConfig.Controls.Add(lblModel);
 
             _cmbModel = new ComboBoxEdit
             {
-                Location = new Point(545, 18),
-                Size = new Size(195, 26)
+                Location = new Point(416, 18),
+                Size = new Size(175, 26)
             };
             _cmbModel.Properties.Items.AddRange(new object[]
             {
@@ -147,16 +146,16 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             FormStyleHelper.ApplyComboBoxStyle(_cmbModel);
             pnlConfig.Controls.Add(_cmbModel);
 
-            var btnLoadModels = CreateButton("Modelleri Yenile", new Point(748, 16), new Size(118, 30), ColorPalette.BackgroundSlateLight);
+            var btnLoadModels = CreateButton("Modelleri Yenile", new Point(600, 16), new Size(116, 30), ColorPalette.BackgroundSlateLight);
             btnLoadModels.ToolTip = "API anahtarınızla erişilebilen güncel Gemini modellerini Google'dan çeker";
             btnLoadModels.Click += async (s, e) => await RefreshModelsFromApiAsync(showFeedback: true);
             pnlConfig.Controls.Add(btnLoadModels);
 
-            _btnSaveKey = CreateButton("Anahtarı Kaydet", new Point(874, 16), new Size(118, 30), ColorPalette.AccentRoyalBlue);
+            _btnSaveKey = CreateButton("Anahtarı Kaydet", new Point(724, 16), new Size(116, 30), ColorPalette.AccentRoyalBlue);
             _btnSaveKey.Click += BtnSaveKey_Click;
             pnlConfig.Controls.Add(_btnSaveKey);
 
-            _btnClearCache = CreateButton("Önbellek Temizle", new Point(998, 16), new Size(112, 30), ColorPalette.BorderSlate);
+            _btnClearCache = CreateButton("Önbellek Temizle", new Point(848, 16), new Size(118, 30), ColorPalette.BorderSlate);
             _btnClearCache.Click += (s, e) =>
             {
                 _aiService.ClearCache();
@@ -168,19 +167,18 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             // Action & Prompt Panel
             var pnlPrompt = new PanelControl
             {
-                Location = new Point(0, 170),
-                Size = new Size(1120, 108),
+                Location = new Point(0, 168),
+                Size = new Size(980, 108),
                 Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
                 BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder
             };
-            pnlPrompt.Appearance.BackColor = ColorPalette.BackgroundSlateDark;
-            pnlPrompt.Appearance.Options.UseBackColor = true;
+            FormStyleHelper.ApplyModernCardStyle(pnlPrompt, 8);
             Controls.Add(pnlPrompt);
 
             _txtPrompt = new TextEdit
             {
-                Location = new Point(16, 16),
-                Size = new Size(920, 32)
+                Location = new Point(14, 16),
+                Size = new Size(810, 32)
             };
             _txtPrompt.Properties.NullText = "Sorunuzu veya görev önerisi istediğiniz proje fikrini yazın... (Örn: Hangi görevler öncelikli?)";
             _txtPrompt.KeyDown += async (s, e) =>
@@ -194,19 +192,19 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             FormStyleHelper.ApplyTextEditStyle(_txtPrompt);
             pnlPrompt.Controls.Add(_txtPrompt);
 
-            _btnAsk = CreateButton("Gönder", new Point(950, 16), new Size(154, 32), ColorPalette.AccentRoyalBlue);
+            _btnAsk = CreateButton("Gönder", new Point(834, 16), new Size(132, 32), ColorPalette.AccentRoyalBlue);
             _btnAsk.Click += async (s, e) => await RunAskAsync();
             pnlPrompt.Controls.Add(_btnAsk);
 
-            _btnRisk = CreateButton("⚠️ Risk Analizi Oluştur", new Point(16, 60), new Size(210, 34), ColorPalette.WarningOrange);
+            _btnRisk = CreateButton("Risk Analizi Oluştur", new Point(14, 60), new Size(172, 34), ColorPalette.WarningOrange);
             _btnRisk.Click += async (s, e) => await RunRiskAnalysisAsync();
             pnlPrompt.Controls.Add(_btnRisk);
 
-            _btnSuggest = CreateButton("📋 Görev Önerisi Al", new Point(240, 60), new Size(190, 34), ColorPalette.SuccessGreen);
+            _btnSuggest = CreateButton("Görev Önerisi Al", new Point(196, 60), new Size(156, 34), ColorPalette.SuccessGreen);
             _btnSuggest.Click += async (s, e) => await RunTaskSuggestionAsync();
             pnlPrompt.Controls.Add(_btnSuggest);
 
-            _btnAddSuggested = CreateButton("➕ Önerileri Projeye Ekle", new Point(442, 60), new Size(200, 34), ColorPalette.AccentBlueGlow);
+            _btnAddSuggested = CreateButton("Önerileri Projeye Ekle", new Point(362, 60), new Size(176, 34), ColorPalette.AccentBlueGlow);
             _btnAddSuggested.ToolTip = "Gemini'nin önerdiği alt görevleri seçilen projeye gerçek görev olarak kaydeder";
             _btnAddSuggested.Enabled = false;
             _btnAddSuggested.Click += async (s, e) => await AddSuggestedTasksToProjectAsync();
@@ -215,34 +213,26 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
             var lblTarget = new LabelControl
             {
                 Text = "Hedef:",
-                Location = new Point(656, 69),
+                Location = new Point(550, 69),
                 ForeColor = ColorPalette.TextSecondary
             };
             pnlPrompt.Controls.Add(lblTarget);
 
             _cmbTargetProject = new ComboBoxEdit
             {
-                Location = new Point(700, 64),
-                Size = new Size(235, 26)
+                Location = new Point(596, 64),
+                Size = new Size(370, 26)
             };
             _cmbTargetProject.Properties.NullText = "Hedef proje seçin...";
             _cmbTargetProject.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
             FormStyleHelper.ApplyComboBoxStyle(_cmbTargetProject);
             pnlPrompt.Controls.Add(_cmbTargetProject);
 
-            var lblTip = new LabelControl
-            {
-                Text = "💡 Önbellek aktif.",
-                Location = new Point(950, 69),
-                ForeColor = ColorPalette.TextTertiary
-            };
-            pnlPrompt.Controls.Add(lblTip);
-
             // Output Area
             _memoOutput = new MemoEdit
             {
-                Location = new Point(0, 294),
-                Size = new Size(1120, 370),
+                Location = new Point(0, 290),
+                Size = new Size(980, 370),
                 Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
                 Properties = { ReadOnly = true }
             };
@@ -255,6 +245,42 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
                 "• Ya da doğrudan Türkçe sorularınızı yazıp 'Gönder' deyin.";
             FormStyleHelper.ApplyMemoEditStyle(_memoOutput);
             Controls.Add(_memoOutput);
+
+            void LayoutResponsive()
+            {
+                int w = Math.Max(780, this.ClientSize.Width - 16);
+                pnlConfig.Width = w;
+                pnlPrompt.Width = w;
+                _memoOutput.Width = w;
+                _memoOutput.Height = Math.Max(200, this.ClientSize.Height - _memoOutput.Top - 12);
+
+                // Config satırı sağdan sola hizalama (normal ve tam ekranda taşma olmaz)
+                int right = w - 14;
+                _btnClearCache.Left = right - _btnClearCache.Width;
+                _btnSaveKey.Left = _btnClearCache.Left - 8 - _btnSaveKey.Width;
+                btnLoadModels.Left = _btnSaveKey.Left - 8 - btnLoadModels.Width;
+                _cmbModel.Left = btnLoadModels.Left - 10 - _cmbModel.Width;
+                lblModel.Left = _cmbModel.Left - 44;
+                _txtApiKey.Left = 142;
+                _txtApiKey.Width = Math.Max(120, lblModel.Left - _txtApiKey.Left - 12);
+
+                // Prompt satırı üst (soru kutusu + Gönder)
+                _btnAsk.Left = w - 14 - _btnAsk.Width;
+                _txtPrompt.Left = 14;
+                _txtPrompt.Width = Math.Max(200, _btnAsk.Left - _txtPrompt.Left - 10);
+
+                // Prompt satırı alt (aksiyon butonları + hedef proje seçici)
+                lblTarget.Left = _btnAddSuggested.Right + 14;
+                _cmbTargetProject.Left = lblTarget.Left + 46;
+                _cmbTargetProject.Width = Math.Max(150, w - 14 - _cmbTargetProject.Left);
+
+                pnlConfig.Invalidate();
+                pnlPrompt.Invalidate();
+            }
+
+            this.Resize += (s, e) => LayoutResponsive();
+            this.Load += (s, e) => LayoutResponsive();
+            LayoutResponsive();
         }
 
         private SimpleButton CreateButton(string text, Point loc, Size size, Color bg)

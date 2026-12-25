@@ -646,10 +646,39 @@ namespace ProjectTracker.UI.Forms.Dashboard
             btnSettings.Text = "   Ayarlar";
             btnSettings.Size = new Size(184, 42);
             btnSettings.Left = 8;
+            btnSettings.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnSettings.Top = pnlSidebar.ClientSize.Height - 58;
             btnSettings.Appearance.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
             btnSettings.Appearance.Options.UseFont = true;
             btnSettings.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Near;
             btnSettings.Appearance.Options.UseTextOptions = true;
+
+            pnlSidebar.Resize += (s, e) =>
+            {
+                btnSettings.Top = pnlSidebar.ClientSize.Height - 58;
+            };
+
+            void LayoutTopBarButtons()
+            {
+                int w = pnlTopBar.ClientSize.Width;
+                if (w < 400) return;
+                btnClose.Left = w - 44;
+                if (_btnMaximize != null)
+                {
+                    _btnMaximize.Left = w - 84;
+                    _btnMaximize.Top = btnClose.Top;
+                    _btnMaximize.BringToFront();
+                }
+                btnMinimize.Left = w - 124;
+                btnUser.Left = w - 134 - btnUser.Width;
+                btnNotification.Left = btnUser.Left - 50;
+                lblNotificationBadge.Left = btnNotification.Right - 14;
+                lblNotificationBadge.Top = btnNotification.Top + 2;
+            }
+
+            pnlTopBar.Resize += (s, e) => LayoutTopBarButtons();
+            this.Load += (s, e) => LayoutTopBarButtons();
+            LayoutTopBarButtons();
         }
 
         private void StyleSidebarNavButton(SimpleButton btn, string label, int top)
