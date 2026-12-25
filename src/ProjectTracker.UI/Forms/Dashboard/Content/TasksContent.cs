@@ -198,6 +198,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
 
             // Update Grid
             grdTasks.DataSource = resultList;
+            lblRecordCount.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.Default;
             lblRecordCount.Text = $"Toplam {_allTasks.Count} görevden {resultList.Count} tanesi gösteriliyor";
 
             // Update Kanban if visible

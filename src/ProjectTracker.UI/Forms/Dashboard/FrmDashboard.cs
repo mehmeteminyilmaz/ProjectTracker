@@ -348,6 +348,24 @@ namespace ProjectTracker.UI.Forms.Dashboard
             pnlContent.Controls.Add(content);
 
             _currentContent = content;
+
+            // Sol menü aktif sekmesini yüklenen ekrana göre otomatik senkronize et
+            SimpleButton? targetBtn = content switch
+            {
+                Content.DashboardContent => btnDashboard,
+                Content.ProjectsContent or Content.ProjectDetailControl => btnProjects,
+                Content.TasksContent or Content.TaskDetailControl => btnTasks,
+                Content.TeamsContent or Content.TeamDetailControl or Content.TeamMembersContent or Content.InvitationsContent or Content.MyInvitationsContent => btnTeam,
+                Content.ReportsContent => btnReports,
+                Content.GitHubContent => btnAnalytics,
+                Content.AIAsistanContent => _btnAI,
+                Content.UserSettingsContent => btnSettings,
+                _ => null
+            };
+            if (targetBtn != null && targetBtn != _activeButton)
+            {
+                UpdateSidebarSelection(targetBtn);
+            }
         }
 
         /// <summary>

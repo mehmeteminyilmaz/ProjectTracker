@@ -282,6 +282,7 @@ namespace ProjectTracker.UI.Forms.Dashboard.Content
         {
             int showing = _filteredProjects?.Count ?? 0;
             int total = _allProjects?.Count ?? 0;
+            lblRecordCount.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.Default;
             lblRecordCount.Text = $"Toplam {total} projeden {showing} tanesi gösteriliyor";
         }
 
